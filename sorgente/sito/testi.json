@@ -8,7 +8,7 @@
   "bottone": "Scarica la ISO (%d MB)",
   "man": "Manuale d’uso",
   "sic": "Hai trovato un problema di sicurezza? Scrivi a <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a> con oggetto «Sicurezza» e il nome del prodotto. Rispondiamo appena possibile. Ti chiediamo di non rendere pubblico il problema finché la correzione non è disponibile.",
-  "lic": "Scaricando e avviando accetti la <a href=\"https://github.com/wolmuti/universal-clone-releases/blob/main/v0.1.0-beta.1/LICENZA-LICENSE.txt\" target=\"_blank\" rel=\"noopener\">licenza d’uso e le condizioni della beta</a>, mostrate anche al primo avvio. I componenti di terze parti restano sotto le loro licenze. Assistenza e segnalazioni: <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a>",
+  "lic": "Scaricando e avviando accetti la <a href=\"https://github.com/wolmuti/wolmuti-clone-releases/blob/main/v0.1.0-beta.2/LICENZA-LICENSE.txt\" target=\"_blank\" rel=\"noopener\">licenza d’uso e le condizioni della beta</a>, mostrate anche al primo avvio. I componenti di terze parti restano sotto le loro licenze. Assistenza e segnalazioni: <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a>",
   "js": {
    "corso": "Scarico la ISO: %s. Lascia aperta questa pagina.",
    "fine": "ISO completa e verificata: la trovi tra i download.",
@@ -58,7 +58,7 @@
   "bottone": "Download the ISO (%d MB)",
   "man": "User guide",
   "sic": "Found a security problem? Write to <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a> with the subject “Security” and the product name. We reply as soon as possible. Please do not make the problem public until the fix is available.",
-  "lic": "By downloading and starting it you accept the <a href=\"https://github.com/wolmuti/universal-clone-releases/blob/main/v0.1.0-beta.1/LICENZA-LICENSE.txt\" target=\"_blank\" rel=\"noopener\">licence and beta conditions</a>, also shown at first start. Third-party components stay under their own licences. Support and reports: <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a>",
+  "lic": "By downloading and starting it you accept the <a href=\"https://github.com/wolmuti/wolmuti-clone-releases/blob/main/v0.1.0-beta.2/LICENZA-LICENSE.txt\" target=\"_blank\" rel=\"noopener\">licence and beta conditions</a>, also shown at first start. Third-party components stay under their own licences. Support and reports: <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a>",
   "js": {
    "corso": "Downloading the ISO: %s. Keep this page open.",
    "fine": "ISO complete and verified: you will find it in your downloads.",
@@ -108,7 +108,7 @@
   "bottone": "Télécharger l’ISO (%d Mo)",
   "man": "Guide d’utilisation",
   "sic": "Vous avez trouvé un problème de sécurité ? Écrivez à <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a> avec pour objet « Sécurité » et le nom du produit. Nous répondons dès que possible. Merci de ne pas rendre le problème public tant que la correction n’est pas disponible.",
-  "lic": "En le téléchargeant et en le démarrant, vous acceptez la <a href=\"https://github.com/wolmuti/universal-clone-releases/blob/main/v0.1.0-beta.1/LICENZA-LICENSE.txt\" target=\"_blank\" rel=\"noopener\">licence et les conditions de la bêta</a>, également affichées au premier démarrage. Les composants tiers restent sous leurs propres licences. Assistance et signalements : <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a>",
+  "lic": "En le téléchargeant et en le démarrant, vous acceptez la <a href=\"https://github.com/wolmuti/wolmuti-clone-releases/blob/main/v0.1.0-beta.2/LICENZA-LICENSE.txt\" target=\"_blank\" rel=\"noopener\">licence et les conditions de la bêta</a>, également affichées au premier démarrage. Les composants tiers restent sous leurs propres licences. Assistance et signalements : <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a>",
   "js": {
    "corso": "Téléchargement de l'ISO : %s. Gardez cette page ouverte.",
    "fine": "ISO complète et vérifiée : vous la trouverez dans vos téléchargements.",
@@ -158,7 +158,7 @@
   "bottone": "Transferir a ISO (%d MB)",
   "man": "Guia do utilizador",
   "sic": "Encontrou um problema de segurança? Escreva para <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a> com o assunto «Segurança» e o nome do produto. Respondemos logo que possível. Pedimos que não torne o problema público enquanto a correção não estiver disponível.",
-  "lic": "Ao transferir e arrancar, aceita a <a href=\"https://github.com/wolmuti/universal-clone-releases/blob/main/v0.1.0-beta.1/LICENZA-LICENSE.txt\" target=\"_blank\" rel=\"noopener\">licença e as condições da beta</a>, também mostradas no primeiro arranque. Os componentes de terceiros mantêm as suas próprias licenças. Suporte e relatórios: <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a>",
+  "lic": "Ao transferir e arrancar, aceita a <a href=\"https://github.com/wolmuti/wolmuti-clone-releases/blob/main/v0.1.0-beta.2/LICENZA-LICENSE.txt\" target=\"_blank\" rel=\"noopener\">licença e as condições da beta</a>, também mostradas no primeiro arranque. Os componentes de terceiros mantêm as suas próprias licenças. Suporte e relatórios: <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a>",
   "js": {
    "corso": "A transferir a ISO: %s. Mantenha esta página aberta.",
    "fine": "ISO completa e verificada: vai encontrá-la nas suas transferências.",
@@ -208,7 +208,7 @@
   "bottone": "Descargar la ISO (%d MB)",
   "man": "Guía de usuario",
   "sic": "¿Has encontrado un problema de seguridad? Escribe a <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a> con el asunto «Seguridad» y el nombre del producto. Respondemos lo antes posible. Te pedimos que no hagas público el problema hasta que la corrección esté disponible.",
-  "lic": "Al descargarlo y arrancarlo aceptas la <a href=\"https://github.com/wolmuti/universal-clone-releases/blob/main/v0.1.0-beta.1/LICENZA-LICENSE.txt\" target=\"_blank\" rel=\"noopener\">licencia y las condiciones de la beta</a>, que también se muestran en el primer arranque. Los componentes de terceros mantienen sus propias licencias. Soporte e informes: <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a>",
+  "lic": "Al descargarlo y arrancarlo aceptas la <a href=\"https://github.com/wolmuti/wolmuti-clone-releases/blob/main/v0.1.0-beta.2/LICENZA-LICENSE.txt\" target=\"_blank\" rel=\"noopener\">licencia y las condiciones de la beta</a>, que también se muestran en el primer arranque. Los componentes de terceros mantienen sus propias licencias. Soporte e informes: <a href=\"mailto:support@wolmuti.com\">support@wolmuti.com</a>",
   "js": {
    "corso": "Descargando la ISO: %s. Mantén esta página abierta.",
    "fine": "ISO completa y verificada: la encontrarás en tus descargas.",

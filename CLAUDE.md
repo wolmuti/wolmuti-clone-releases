@@ -1,6 +1,6 @@
 # Wolmuti Clone: note per chi lavora sul repository
 - Policy ufficiali Wolmuti: https://claude.ai/artifact/8S5HisVaovg9Sp9y5Gu7rC . Pubblicare o cambiare il sito solo dopo il sì di Alex.
-- Codice interno `universal-clone`: API `wolmuti/v1`, statistiche, cartella `/opt/universal-clone`, etichetta della ISO `UNIVERSAL_CLONE` e indirizzi delle pagine non cambiano.
+- Codice interno `universal-clone`: API `wolmuti/v1`, statistiche, cartella `/opt/universal-clone`, etichetta della ISO `UNIVERSAL_CLONE` non cambiano. Le pagine del sito sono `/<lingua>/wolmuti-clone...`; i vecchi indirizzi `universal-clone` rimandano a quelle (snippet 38, da non togliere).
 - Una versione pubblicata non si modifica: si crea `v<versione>/` nuova e, nel ramo `iso`, le parti da 90 MB.
 - `v<versione>/`: cinque manuali, `LICENZA-LICENSE.txt`, `SHA256.txt`, `COMPONENTI.txt`, `NOVITA.md`, `schermate/<lingua>/` (usate dalla demo del sito).
 - Prima di pubblicare: `python3 sorgente/prove/controlli.py`, `sorgente/prove/vulnerabilita.py`, prove in QEMU (vedi `sorgente/README.md`).

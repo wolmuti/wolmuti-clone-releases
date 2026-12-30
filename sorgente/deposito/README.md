@@ -6,7 +6,7 @@
 
 ISO avviabile gratuita per clonare dischi e partizioni, in cinque lingue. Fino alla versione 0.1.0-beta.1 si chiamava Universal Clone.
 
-**Scarica dal sito:** https://wolmuti.com/it/universal-clone/
+**Scarica dal sito:** https://wolmuti.com/it/wolmuti-clone/
 
 > **BETA**: versione di prova gratuita, senza garanzie; può contenere errori. Finora è stata provata in macchine virtuali, non su computer reali. La clonazione cancella il disco di destinazione: prima fai una copia dei dati importanti.
 
@@ -20,7 +20,7 @@ I nomi di altri prodotti sono citati solo per indicare la compatibilità e appar
 
 Free bootable ISO to clone disks and partitions, in five languages. Up to version 0.1.0-beta.1 it was called Universal Clone.
 
-**Download from the website:** https://wolmuti.com/en/universal-clone-en/
+**Download from the website:** https://wolmuti.com/en/wolmuti-clone-en/
 
 > **BETA**: free test version, without warranty; it may contain errors. So far it has been tested in virtual machines, not on real computers. Cloning erases the destination disk: back up important data first.
 
@@ -34,7 +34,7 @@ Names of other products are mentioned only to indicate compatibility and belong 
 
 ISO amorçable gratuite pour cloner disques et partitions, en cinq langues. Jusqu'à la version 0.1.0-beta.1, elle s'appelait Universal Clone.
 
-**Télécharger depuis le site:** https://wolmuti.com/fr/universal-clone-fr/
+**Télécharger depuis le site:** https://wolmuti.com/fr/wolmuti-clone-fr/
 
 > **BETA**: version d'essai gratuite, sans garantie ; elle peut contenir des erreurs. Jusqu'ici, elle a été testée sur des machines virtuelles, pas sur de vrais ordinateurs. Le clonage efface le disque de destination : sauvegardez d'abord vos données importantes.
 
@@ -48,7 +48,7 @@ Les noms d'autres produits sont cités uniquement pour indiquer la compatibilit�
 
 ISO de arranque gratuita para clonar discos e partições, em cinco idiomas. Até à versão 0.1.0-beta.1 chamava-se Universal Clone.
 
-**Transferir do site:** https://wolmuti.com/pt/universal-clone-pt/
+**Transferir do site:** https://wolmuti.com/pt/wolmuti-clone-pt/
 
 > **BETA**: versão de teste gratuita, sem garantias; pode conter erros. Até agora foi testada em máquinas virtuais, não em computadores reais. A clonagem apaga o disco de destino: faça primeiro uma cópia dos dados importantes.
 
@@ -62,7 +62,7 @@ Os nomes de outros produtos são citados apenas para indicar a compatibilidade e
 
 ISO de arranque gratuita para clonar discos y particiones, en cinco idiomas. Hasta la versión 0.1.0-beta.1 se llamaba Universal Clone.
 
-**Descargar desde el sitio:** https://wolmuti.com/es/universal-clone-es/
+**Descargar desde el sitio:** https://wolmuti.com/es/wolmuti-clone-es/
 
 > **BETA**: versión de prueba gratuita, sin garantías; puede contener errores. Hasta ahora se ha probado en máquinas virtuales, no en ordenadores reales. La clonación borra el disco de destino: haz antes una copia de los datos importantes.
 

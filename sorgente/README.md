@@ -17,6 +17,7 @@ ISO avviabile per clonare dischi e partizioni. Cinque lingue: i testi stanno in 
 1. `pubblica.sh ISO FIGURE MANUALI USCITA` prepara tutto: contenuto dei rami `main` e `iso` di `wolmuti/wolmuti-clone-releases` e pagine del sito (`sito/pagine.py`).
 2. Sul sito: immagini nella Libreria media, le cinque pagine come blocco HTML, voce `universal-clone` in Bacheca > Software wolmuti > Impostazioni (versione, repository, cinque manuali). Le altre voci non si toccano.
 3. Controllo: `https://wolmuti.com/wp-json/wolmuti/v1/versione?app=universal-clone`.
+   Pagine: `/<lingua>/wolmuti-clone...`; i vecchi indirizzi `universal-clone` rimandano a quelle con lo snippet 38.
 4. Le statistiche (`motore/statistiche.py`) usano `POST /installazione`: un messaggio per avvio, perché la ISO non conserva nulla fra un avvio e l'altro.
 
 ## Come funziona
