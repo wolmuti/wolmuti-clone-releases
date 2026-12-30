@@ -2,7 +2,6 @@
  "it": {
   "lead": "Clona dischi e partizioni avviando il computer da una chiavetta USB, anche se il sistema non parte più. Copia dischi SATA, NVMe, USB e RAID software di Linux con Windows 7 o successivo, Linux e Mac con processore Intel, su un disco più grande o più piccolo, e rende avviabile il disco nuovo. Prima di partire scegli se ignorare i settori danneggiati e continuare: alla fine vedi quali file sono stati colpiti. Controlla la salute dei dischi, ripara l’avvio, crea e ripristina immagini su disco USB o cartella di rete. Ti ferma se stai per copiare un disco vuoto su uno pieno.",
   "beta": "<strong>BETA.</strong> Questa è una versione di prova gratuita: può contenere errori. È fornita senza garanzie e wolmuti non si assume responsabilità per problemi o danni al computer o ai dati, nei limiti di legge. La clonazione cancella tutto il contenuto del disco di destinazione: prima fai una copia dei dati importanti e tieni il disco originale finché non hai controllato il clone. Finora è stato provato solo in macchine virtuali, con dischi Linux: i cloni di Windows e Mac e l’uso su computer reali non sono ancora stati verificati. A ogni avvio, se c’è la rete via cavo, invia un messaggio anonimo per le nostre statistiche interne (disattivabile).",
-  "video": "Video in arrivo",
   "iso_t": "ISO avviabile",
   "iso": "Una sola ISO per PC a 64 bit e Mac Intel, con BIOS, UEFI e Secure Boot. Scrivila su una chiavetta USB con Rufus (modalità DD) o balenaEtcher e avvia il computer da lì. Non funziona sui Mac con chip Apple. Scaricala da un computer, non dal telefono.",
   "bottone": "Scarica la ISO (%d MB)",
@@ -47,12 +46,15 @@
   "C_v": "Nome, versione, autori e licenza di ogni componente:",
   "H": "Assistenza",
   "H_v": "Usa «Guida e video» nel programma oppure scrivi a support@wolmuti.com, allegando il rapporto della copia.",
-  "accetti": "Scaricando e avviando accetti la licenza d’uso e le condizioni della beta."
+  "accetti": "Scaricando e avviando accetti la licenza d’uso e le condizioni della beta.",
+  "video_t": "Video",
+  "video_p": "Presentazione",
+  "video_c": "Come iniziare",
+  "video_n": "Senza audio, con le spiegazioni scritte. Partono solo quando premi."
  },
  "en": {
   "lead": "Clone disks and partitions by starting the computer from a USB stick, even if the system no longer boots. It copies SATA, NVMe and USB disks and Linux software RAID, with Windows 7 or later, Linux and Intel Macs, to a larger or smaller disk, and makes the new disk bootable. Before starting, choose whether to ignore bad sectors and continue: at the end you see which files were affected. It checks disk health, fixes boot, and creates and restores images on a USB disk or network folder. It stops you if you are about to copy an empty disk onto a full one.",
   "beta": "<strong>BETA.</strong> This is a free trial version and it may contain errors. It is provided without warranty, and wolmuti accepts no liability for problems or damage to your computer or data, to the extent permitted by law. Cloning erases everything on the destination disk: back up important data first and keep the original disk until you have checked the clone. So far it has been tested only in virtual machines, with Linux disks: Windows and Mac clones and use on real computers have not been verified yet. At every start, if there is a wired network, it sends an anonymous message for our internal statistics (can be turned off).",
-  "video": "Video coming soon",
   "iso_t": "Bootable ISO",
   "iso": "One ISO for 64-bit PCs and Intel Macs, with BIOS, UEFI and Secure Boot. Write it to a USB stick with Rufus (DD mode) or balenaEtcher and start the computer from it. It does not work on Macs with Apple chips. Download it on a computer, not on a phone.",
   "bottone": "Download the ISO (%d MB)",
@@ -97,12 +99,15 @@
   "C_v": "Name, version, authors and licence of every component:",
   "H": "Support",
   "H_v": "Use “Guide and videos” in the program or write to support@wolmuti.com, attaching the copy report.",
-  "accetti": "By downloading and starting it you accept the licence and beta conditions."
+  "accetti": "By downloading and starting it you accept the licence and beta conditions.",
+  "video_t": "Videos",
+  "video_p": "Presentation",
+  "video_c": "Getting started",
+  "video_n": "No sound, with written explanations. They only play when you press."
  },
  "fr": {
   "lead": "Clonez disques et partitions en démarrant l’ordinateur depuis une clé USB, même si le système ne démarre plus. Il copie les disques SATA, NVMe et USB et le RAID logiciel Linux, avec Windows 7 ou ultérieur, Linux et Mac Intel, vers un disque plus grand ou plus petit, et rend le nouveau disque amorçable. Avant de commencer, choisissez d’ignorer ou non les secteurs défectueux et de continuer : à la fin, vous voyez quels fichiers ont été touchés. Il vérifie l’état des disques, répare le démarrage, et crée et restaure des images sur un disque USB ou un dossier réseau. Il vous arrête si vous allez copier un disque vide sur un disque plein.",
   "beta": "<strong>BÊTA.</strong> Il s’agit d’une version d’essai gratuite qui peut contenir des erreurs. Elle est fournie sans garantie et wolmuti décline toute responsabilité pour les problèmes ou dommages causés à votre ordinateur ou à vos données, dans les limites prévues par la loi. Le clonage efface tout le contenu du disque de destination : sauvegardez d’abord les données importantes et gardez le disque d’origine jusqu’à avoir vérifié le clone. Pour l’instant, il n’a été testé qu’en machines virtuelles, avec des disques Linux : les clones Windows et Mac et l’utilisation sur de vrais ordinateurs n’ont pas encore été vérifiés. À chaque démarrage, s’il y a un réseau filaire, il envoie un message anonyme pour nos statistiques internes (désactivable).",
-  "video": "Vidéo bientôt disponible",
   "iso_t": "ISO amorçable",
   "iso": "Une seule ISO pour PC 64 bits et Mac Intel, avec BIOS, UEFI et Secure Boot. Écrivez-la sur une clé USB avec Rufus (mode DD) ou balenaEtcher et démarrez l’ordinateur dessus. Elle ne fonctionne pas sur les Mac à puce Apple. Téléchargez-la sur un ordinateur, pas sur un téléphone.",
   "bottone": "Télécharger l’ISO (%d Mo)",
@@ -147,12 +152,15 @@
   "C_v": "Nom, version, auteurs et licence de chaque composant :",
   "H": "Assistance",
   "H_v": "Utilisez « Guide et vidéos » dans le programme ou écrivez à support@wolmuti.com en joignant le rapport de la copie.",
-  "accetti": "En téléchargeant et en démarrant le programme, vous acceptez la licence et les conditions de la bêta."
+  "accetti": "En téléchargeant et en démarrant le programme, vous acceptez la licence et les conditions de la bêta.",
+  "video_t": "Vidéos",
+  "video_p": "Présentation",
+  "video_c": "Pour commencer",
+  "video_n": "Sans son, avec des explications écrites. Elles ne démarrent que lorsque vous cliquez."
  },
  "pt": {
   "lead": "Clone discos e partições arrancando o computador a partir de uma pen USB, mesmo que o sistema já não arranque. Copia discos SATA, NVMe e USB e RAID por software Linux, com Windows 7 ou posterior, Linux e Mac Intel, para um disco maior ou menor, e torna o novo disco arrancável. Antes de começar, escolha se quer ignorar os setores danificados e continuar: no fim vê quais os ficheiros afetados. Verifica a saúde dos discos, repara o arranque e cria e restaura imagens num disco USB ou numa pasta de rede. Impede-o de continuar se estiver prestes a copiar um disco vazio para um cheio.",
   "beta": "<strong>BETA.</strong> Esta é uma versão de teste gratuita e pode conter erros. É fornecida sem garantia e a wolmuti não assume qualquer responsabilidade por problemas ou danos no seu computador ou nos seus dados, nos limites da lei. A clonagem apaga tudo no disco de destino: faça primeiro uma cópia dos dados importantes e guarde o disco original até verificar o clone. Até agora foi testado apenas em máquinas virtuais, com discos Linux: os clones Windows e Mac e o uso em computadores reais ainda não foram verificados. Em cada arranque, se houver rede por cabo, envia uma mensagem anónima para as nossas estatísticas internas (pode ser desativada).",
-  "video": "Vídeo em breve",
   "iso_t": "ISO de arranque",
   "iso": "Uma única ISO para PC de 64 bits e Mac Intel, com BIOS, UEFI e Secure Boot. Grave-a numa pen USB com o Rufus (modo DD) ou o balenaEtcher e arranque o computador a partir dela. Não funciona em Mac com chip Apple. Transfira-a num computador, não num telemóvel.",
   "bottone": "Transferir a ISO (%d MB)",
@@ -197,12 +205,15 @@
   "C_v": "Nome, versão, autores e licença de cada componente:",
   "H": "Assistência",
   "H_v": "Use «Guia e vídeos» no programa ou escreva para support@wolmuti.com, anexando o relatório da cópia.",
-  "accetti": "Ao transferir e arrancar, aceita a licença e as condições da beta."
+  "accetti": "Ao transferir e arrancar, aceita a licença e as condições da beta.",
+  "video_t": "Vídeos",
+  "video_p": "Apresentação",
+  "video_c": "Como começar",
+  "video_n": "Sem som, com explicações escritas. Só começam quando prime."
  },
  "es": {
   "lead": "Clona discos y particiones arrancando el ordenador desde una memoria USB, aunque el sistema ya no arranque. Copia discos SATA, NVMe y USB y RAID por software de Linux, con Windows 7 o posterior, Linux y Mac Intel, a un disco más grande o más pequeño, y hace que el nuevo disco sea arrancable. Antes de empezar, elige si ignorar los sectores dañados y continuar: al final ves qué archivos se han visto afectados. Comprueba el estado de los discos, repara el arranque y crea y restaura imágenes en un disco USB o en una carpeta de red. Te detiene si vas a copiar un disco vacío sobre uno lleno.",
   "beta": "<strong>BETA.</strong> Esta es una versión de prueba gratuita y puede contener errores. Se ofrece sin garantía y wolmuti no asume ninguna responsabilidad por problemas o daños en tu ordenador o en tus datos, dentro de los límites de la ley. La clonación borra todo el contenido del disco de destino: haz antes una copia de los datos importantes y conserva el disco original hasta haber comprobado el clon. Por ahora solo se ha probado en máquinas virtuales, con discos Linux: los clones de Windows y Mac y el uso en ordenadores reales aún no se han verificado. En cada arranque, si hay red por cable, envía un mensaje anónimo para nuestras estadísticas internas (se puede desactivar).",
-  "video": "Vídeo próximamente",
   "iso_t": "ISO de arranque",
   "iso": "Una sola ISO para PC de 64 bits y Mac Intel, con BIOS, UEFI y Secure Boot. Grábala en una memoria USB con Rufus (modo DD) o balenaEtcher y arranca el ordenador desde ella. No funciona en Mac con chip de Apple. Descárgala en un ordenador, no en un móvil.",
   "bottone": "Descargar la ISO (%d MB)",
@@ -247,6 +258,10 @@
   "C_v": "Nombre, versión, autores y licencia de cada componente:",
   "H": "Asistencia",
   "H_v": "Usa «Guía y vídeos» en el programa o escribe a support@wolmuti.com y adjunta el informe de la copia.",
-  "accetti": "Al descargarlo y arrancarlo aceptas la licencia y las condiciones de la beta."
+  "accetti": "Al descargarlo y arrancarlo aceptas la licencia y las condiciones de la beta.",
+  "video_t": "Vídeos",
+  "video_p": "Presentación",
+  "video_c": "Cómo empezar",
+  "video_n": "Sin sonido, con explicaciones escritas. Solo empiezan cuando pulsas."
  }
 }

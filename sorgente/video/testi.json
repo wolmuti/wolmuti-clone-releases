@@ -1,0 +1,432 @@
+{
+ "it": {
+  "presentazione": [
+   [
+    "titolo",
+    "Wolmuti Clone",
+    "Copia un disco su un altro, anche se il computer non parte più."
+   ],
+   [
+    "standard",
+    "Scegli i dischi",
+    "A sinistra il disco da copiare, a destra quello nuovo."
+   ],
+   [
+    "conferma",
+    "Prima di cancellare, chiede conferma",
+    "Vedi nome e contenuto del disco che sarà cancellato."
+   ],
+   [
+    "copia",
+    "Settori danneggiati? Continua",
+    "Se lo scegli prima di partire, li salta e va avanti."
+   ],
+   [
+    "esito",
+    "Alla fine sai com’è andata",
+    "Rilegge i dati copiati e ti dice quali file sono stati colpiti."
+   ],
+   [
+    "avanzata",
+    "Vista avanzata",
+    "Partizioni, tipo di lettura e opzioni in una sola schermata."
+   ],
+   [
+    "fine",
+    "Gratis, in cinque lingue",
+    "Versione BETA senza garanzie: prima fai una copia dei dati importanti."
+   ]
+  ],
+  "come-iniziare": [
+   [
+    "titolo",
+    "Come iniziare",
+    "Dalla chiavetta al disco nuovo, in sette passi."
+   ],
+   [
+    "testo",
+    "1. Prepara la chiavetta",
+    "Scarica la ISO da wolmuti.com e scrivila su una chiavetta da almeno 1 GB, con Rufus in modalità DD o con balenaEtcher. Il contenuto della chiavetta si cancella."
+   ],
+   [
+    "testo",
+    "2. Avvia dalla chiavetta",
+    "Riavvia il computer e apri il menu di avvio, di solito con F12, F11, F8 o Esc. Poi scegli la chiavetta."
+   ],
+   [
+    "condizioni",
+    "3. Leggi le condizioni",
+    "Se sei d’accordo, accettale e continua."
+   ],
+   [
+    "standard",
+    "4. Scegli i due dischi",
+    "Quello a destra sarà cancellato."
+   ],
+   [
+    "standard",
+    "5. Scegli che cosa fare dei settori danneggiati",
+    "Poi avvia la copia con il pulsante blu."
+   ],
+   [
+    "conferma",
+    "6. Controlla il disco e conferma",
+    "Dopo la conferma il contenuto non si recupera."
+   ],
+   [
+    "esito",
+    "7. Spegni e scollega uno dei due dischi",
+    "Prova il disco nuovo prima di cancellare quello vecchio."
+   ],
+   [
+    "fine",
+    "Serve aiuto?",
+    "Scrivi a support@wolmuti.com. Il manuale completo è su wolmuti.com."
+   ]
+  ]
+ },
+ "en": {
+  "presentazione": [
+   [
+    "titolo",
+    "Wolmuti Clone",
+    "Copy one disk to another, even if the computer no longer starts."
+   ],
+   [
+    "standard",
+    "Choose the disks",
+    "The disk to copy on the left, the new one on the right."
+   ],
+   [
+    "conferma",
+    "It asks before erasing",
+    "You see the name and contents of the disk that will be erased."
+   ],
+   [
+    "copia",
+    "Bad sectors? It carries on",
+    "If you choose so before starting, it skips them and continues."
+   ],
+   [
+    "esito",
+    "At the end you know how it went",
+    "It reads the copied data again and lists the files that were affected."
+   ],
+   [
+    "avanzata",
+    "Advanced view",
+    "Partitions, reading mode and options on one screen."
+   ],
+   [
+    "fine",
+    "Free, in five languages",
+    "BETA version without warranty: back up important data first."
+   ]
+  ],
+  "come-iniziare": [
+   [
+    "titolo",
+    "Getting started",
+    "From the USB stick to the new disk, in seven steps."
+   ],
+   [
+    "testo",
+    "1. Prepare the USB stick",
+    "Download the ISO from wolmuti.com and write it to a stick of at least 1 GB, with Rufus in DD mode or with balenaEtcher. The contents of the stick will be erased."
+   ],
+   [
+    "testo",
+    "2. Start from the stick",
+    "Restart the computer and open the boot menu, usually with F12, F11, F8 or Esc. Then choose the stick."
+   ],
+   [
+    "condizioni",
+    "3. Read the conditions",
+    "If you agree, accept them and continue."
+   ],
+   [
+    "standard",
+    "4. Choose the two disks",
+    "The one on the right will be erased."
+   ],
+   [
+    "standard",
+    "5. Choose what to do with bad sectors",
+    "Then start the copy with the blue button."
+   ],
+   [
+    "conferma",
+    "6. Check the disk and confirm",
+    "After you confirm, its contents cannot be recovered."
+   ],
+   [
+    "esito",
+    "7. Shut down and unplug one of the two disks",
+    "Try the new disk before erasing the old one."
+   ],
+   [
+    "fine",
+    "Need help?",
+    "Write to support@wolmuti.com. The full manual is on wolmuti.com."
+   ]
+  ]
+ },
+ "fr": {
+  "presentazione": [
+   [
+    "titolo",
+    "Wolmuti Clone",
+    "Copiez un disque sur un autre, même si l’ordinateur ne démarre plus."
+   ],
+   [
+    "standard",
+    "Choisissez les disques",
+    "À gauche le disque à copier, à droite le nouveau."
+   ],
+   [
+    "conferma",
+    "Il demande avant d’effacer",
+    "Vous voyez le nom et le contenu du disque qui sera effacé."
+   ],
+   [
+    "copia",
+    "Secteurs défectueux ? Il continue",
+    "Si vous le choisissez avant de démarrer, il les ignore et poursuit."
+   ],
+   [
+    "esito",
+    "À la fin, vous savez ce qui s’est passé",
+    "Il relit les données copiées et indique les fichiers touchés."
+   ],
+   [
+    "avanzata",
+    "Vue avancée",
+    "Partitions, type de lecture et options sur un seul écran."
+   ],
+   [
+    "fine",
+    "Gratuit, en cinq langues",
+    "Version BÊTA sans garantie : sauvegardez d’abord vos données importantes."
+   ]
+  ],
+  "come-iniziare": [
+   [
+    "titolo",
+    "Pour commencer",
+    "De la clé USB au nouveau disque, en sept étapes."
+   ],
+   [
+    "testo",
+    "1. Préparez la clé USB",
+    "Téléchargez l’ISO sur wolmuti.com et écrivez-la sur une clé d’au moins 1 Go, avec Rufus en mode DD ou avec balenaEtcher. Le contenu de la clé sera effacé."
+   ],
+   [
+    "testo",
+    "2. Démarrez depuis la clé",
+    "Redémarrez l’ordinateur et ouvrez le menu de démarrage, en général avec F12, F11, F8 ou Échap. Choisissez ensuite la clé."
+   ],
+   [
+    "condizioni",
+    "3. Lisez les conditions",
+    "Si vous êtes d’accord, acceptez-les et continuez."
+   ],
+   [
+    "standard",
+    "4. Choisissez les deux disques",
+    "Celui de droite sera effacé."
+   ],
+   [
+    "standard",
+    "5. Choisissez que faire des secteurs défectueux",
+    "Démarrez ensuite la copie avec le bouton bleu."
+   ],
+   [
+    "conferma",
+    "6. Vérifiez le disque et confirmez",
+    "Après la confirmation, son contenu ne peut plus être récupéré."
+   ],
+   [
+    "esito",
+    "7. Éteignez et débranchez l’un des deux disques",
+    "Testez le nouveau disque avant d’effacer l’ancien."
+   ],
+   [
+    "fine",
+    "Besoin d’aide ?",
+    "Écrivez à support@wolmuti.com. Le manuel complet est sur wolmuti.com."
+   ]
+  ]
+ },
+ "pt": {
+  "presentazione": [
+   [
+    "titolo",
+    "Wolmuti Clone",
+    "Copie um disco para outro, mesmo que o computador já não arranque."
+   ],
+   [
+    "standard",
+    "Escolha os discos",
+    "À esquerda o disco a copiar, à direita o novo."
+   ],
+   [
+    "conferma",
+    "Pergunta antes de apagar",
+    "Vê o nome e o conteúdo do disco que será apagado."
+   ],
+   [
+    "copia",
+    "Setores danificados? Continua",
+    "Se o escolher antes de começar, ignora-os e segue em frente."
+   ],
+   [
+    "esito",
+    "No fim sabe como correu",
+    "Volta a ler os dados copiados e indica os ficheiros afetados."
+   ],
+   [
+    "avanzata",
+    "Vista avançada",
+    "Partições, tipo de leitura e opções num só ecrã."
+   ],
+   [
+    "fine",
+    "Grátis, em cinco idiomas",
+    "Versão BETA sem garantias: faça primeiro uma cópia dos dados importantes."
+   ]
+  ],
+  "come-iniziare": [
+   [
+    "titolo",
+    "Como começar",
+    "Da pen USB ao disco novo, em sete passos."
+   ],
+   [
+    "testo",
+    "1. Prepare a pen USB",
+    "Transfira a ISO de wolmuti.com e grave-a numa pen com pelo menos 1 GB, com o Rufus em modo DD ou com o balenaEtcher. O conteúdo da pen será apagado."
+   ],
+   [
+    "testo",
+    "2. Arranque a partir da pen",
+    "Reinicie o computador e abra o menu de arranque, normalmente com F12, F11, F8 ou Esc. Depois escolha a pen."
+   ],
+   [
+    "condizioni",
+    "3. Leia as condições",
+    "Se concordar, aceite-as e continue."
+   ],
+   [
+    "standard",
+    "4. Escolha os dois discos",
+    "O da direita será apagado."
+   ],
+   [
+    "standard",
+    "5. Escolha o que fazer aos setores danificados",
+    "Depois inicie a cópia com o botão azul."
+   ],
+   [
+    "conferma",
+    "6. Verifique o disco e confirme",
+    "Depois de confirmar, o conteúdo não se recupera."
+   ],
+   [
+    "esito",
+    "7. Desligue e retire um dos dois discos",
+    "Experimente o disco novo antes de apagar o antigo."
+   ],
+   [
+    "fine",
+    "Precisa de ajuda?",
+    "Escreva para support@wolmuti.com. O manual completo está em wolmuti.com."
+   ]
+  ]
+ },
+ "es": {
+  "presentazione": [
+   [
+    "titolo",
+    "Wolmuti Clone",
+    "Copia un disco en otro, aunque el ordenador ya no arranque."
+   ],
+   [
+    "standard",
+    "Elige los discos",
+    "A la izquierda el disco que quieres copiar, a la derecha el nuevo."
+   ],
+   [
+    "conferma",
+    "Pregunta antes de borrar",
+    "Ves el nombre y el contenido del disco que se borrará."
+   ],
+   [
+    "copia",
+    "¿Sectores dañados? Continúa",
+    "Si lo eliges antes de empezar, los omite y sigue adelante."
+   ],
+   [
+    "esito",
+    "Al final sabes cómo ha ido",
+    "Vuelve a leer los datos copiados e indica los archivos afectados."
+   ],
+   [
+    "avanzata",
+    "Vista avanzada",
+    "Particiones, tipo de lectura y opciones en una sola pantalla."
+   ],
+   [
+    "fine",
+    "Gratis, en cinco idiomas",
+    "Versión BETA sin garantías: haz antes una copia de los datos importantes."
+   ]
+  ],
+  "come-iniziare": [
+   [
+    "titolo",
+    "Cómo empezar",
+    "De la memoria USB al disco nuevo, en siete pasos."
+   ],
+   [
+    "testo",
+    "1. Prepara la memoria USB",
+    "Descarga la ISO de wolmuti.com y grábala en una memoria de al menos 1 GB, con Rufus en modo DD o con balenaEtcher. El contenido de la memoria se borrará."
+   ],
+   [
+    "testo",
+    "2. Arranca desde la memoria",
+    "Reinicia el ordenador y abre el menú de arranque, normalmente con F12, F11, F8 o Esc. Después elige la memoria."
+   ],
+   [
+    "condizioni",
+    "3. Lee las condiciones",
+    "Si estás de acuerdo, acéptalas y continúa."
+   ],
+   [
+    "standard",
+    "4. Elige los dos discos",
+    "El de la derecha se borrará."
+   ],
+   [
+    "standard",
+    "5. Elige qué hacer con los sectores dañados",
+    "Después inicia la copia con el botón azul."
+   ],
+   [
+    "conferma",
+    "6. Comprueba el disco y confirma",
+    "Después de confirmar, su contenido no se recupera."
+   ],
+   [
+    "esito",
+    "7. Apaga y desconecta uno de los dos discos",
+    "Prueba el disco nuevo antes de borrar el antiguo."
+   ],
+   [
+    "fine",
+    "¿Necesitas ayuda?",
+    "Escribe a support@wolmuti.com. El manual completo está en wolmuti.com."
+   ]
+  ]
+ }
+}

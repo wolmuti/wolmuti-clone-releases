@@ -18,6 +18,7 @@ jobs:
       - run: python3 sorgente/prove/vulnerabilita.py "v$(cat sorgente/VERSIONE)/COMPONENTI.txt"
   antivirus:
     runs-on: ubuntu-24.04
+    strategy: {fail-fast: false, matrix: {cpu: [x64]}}
     steps:
       - uses: actions/checkout@v4
         with: {path: principale}
@@ -26,8 +27,8 @@ jobs:
       - run: |
           sudo apt-get update -q && sudo apt-get install -yq clamav squashfs-tools p7zip-full
           sudo systemctl stop clamav-freshclam || true; sudo freshclam
-          v="v$(cat principale/sorgente/VERSIONE)"; cat iso/$v/*.iso.0* > "$RUNNER_TEMP/clone.iso"; rm -rf iso
-          (cd "$RUNNER_TEMP" && grep '\.iso$' "$GITHUB_WORKSPACE/principale/$v/SHA256.txt" | awk '{print $1"  clone.iso"}' | sha256sum -c)
+          v="v$(cat principale/sorgente/VERSIONE)"; cat iso/$v/*_${{ matrix.cpu }}.iso.0* > "$RUNNER_TEMP/clone.iso"; rm -rf iso
+          (cd "$RUNNER_TEMP" && grep '_${{ matrix.cpu }}\.iso$' "$GITHUB_WORKSPACE/principale/$v/SHA256.txt" | awk '{print $1"  clone.iso"}' | sha256sum -c)
           7z x -y -o"$RUNNER_TEMP/iso" "$RUNNER_TEMP/clone.iso" > /dev/null
           sudo unsquashfs -q -no-xattrs -d "$RUNNER_TEMP/radice" "$RUNNER_TEMP/iso/casper/filesystem.squashfs" > /dev/null
           sudo clamscan -r -i "$RUNNER_TEMP/iso" "$RUNNER_TEMP/radice" principale

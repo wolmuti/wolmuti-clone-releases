@@ -52,6 +52,10 @@ class Licenza(unittest.TestCase):
 
 
 class Colori(unittest.TestCase):
+    def test_nomi_che_si_vedono(self):
+        self.assertNotRegex(leggi("iso/crea-iso.sh").replace("/opt/universal-clone", ""), r"(?i)universal")
+        self.assertIn('"WOLMUTI_CLONE"', leggi("motore/uclone.py"))
+
     def test_contrasto(self):
         def luce(h):
             c = [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]
@@ -110,6 +114,18 @@ class Motore(unittest.TestCase):
             f.write("# commento\n0x0 ? 1\n0x00 0x1000 +\n0x1000 0x200 -\n"); f.flush()
             self.assertEqual(uclone.leggi_mappa(f.name), [(0, 4096, "+"), (4096, 512, "-")])
         self.assertEqual(uclone.leggi_mappa("/non/esiste"), [])
+
+    def test_avvio_efi_per_ogni_processore(self):
+        def pe(cpu):
+            return b"MZ".ljust(0x3c, b"\0") + (0x40).to_bytes(4, "little") + b"PE\0\0" + cpu.to_bytes(2, "little")
+        casi = (({"Microsoft/Boot/bootmgfw.efi": pe(0x8664)}, {"BOOTX64.EFI"}), ({"Microsoft/Boot/bootmgfw.efi": pe(0xaa64)}, {"BOOTAA64.EFI"}),
+                ({"ubuntu/shimx64.efi": b"s", "ubuntu/grubx64.efi": b"g"}, {"BOOTX64.EFI", "grubx64.efi"}),
+                ({"ubuntu/shimaa64.efi": b"s", "ubuntu/grubaa64.efi": b"g"}, {"BOOTAA64.EFI", "grubaa64.efi"}), ({"BOOT/bootaa64.efi": b"b"}, {"bootaa64.efi"}))
+        for prima, dopo in casi:
+            with tempfile.TemporaryDirectory() as d:
+                for nome, dati in prima.items():
+                    f = pathlib.Path(d, "EFI", nome); f.parent.mkdir(parents=True, exist_ok=True); f.write_bytes(dati)
+                self.assertTrue(uclone.ripara_efi(d)); self.assertEqual(set(os.listdir(d + "/EFI/BOOT")), dopo)
 
 
 if __name__ == "__main__":

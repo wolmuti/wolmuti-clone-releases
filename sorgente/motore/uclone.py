@@ -108,7 +108,7 @@ def dischi():
         elenco.append({"dev": n["path"], "modello": (n["model"] or "").strip(), "seriale": n["serial"], "bus": n["tran"],
                        "raid": n["type"] if n["type"].startswith("raid") else None, "membri": dentro,
                        "byte": int(n["size"]), "settore": int(n["log-sec"]), "tabella": n["pttype"], "fs": n["fstype"],
-                       "smart_buono": salute.get("buono"), "settori_danneggiati": salute.get("settori"), "smart": salute, "avvio": n["path"] == avvio or n["label"] == "UNIVERSAL_CLONE",
+                       "smart_buono": salute.get("buono"), "settori_danneggiati": salute.get("settori"), "smart": salute, "avvio": n["path"] == avvio or n["label"] in ("WOLMUTI_CLONE", "UNIVERSAL_CLONE"),
                        "in_uso": bool(montati(n)), "partizioni": parti})
 
     def scendi(n, sopra):
@@ -554,23 +554,40 @@ def _cerca(radice, *parti):
     return radice
 
 
+def cpu_efi(file):
+    """Processore di un programma EFI: "x64", "aa64" (ARM a 64 bit) oppure None."""
+    try:
+        with open(file, "rb") as f:
+            f.seek(0x3c)
+            f.seek(struct.unpack("<I", f.read(4))[0])
+            t = f.read(6)
+    except (OSError, struct.error):
+        return None
+    return {0x8664: "x64", 0xaa64: "aa64"}.get(struct.unpack("<H", t[4:])[0]) if len(t) == 6 and t[:4] == b"PE\0\0" else None
+
+
 def ripara_efi(punto):
     """Mette un avvio nel percorso standard, quello che ogni PC prova anche se non conosce il disco."""
     efi = _cerca(punto, "EFI")
     if not efi:
         return False
-    if _cerca(efi, "BOOT", "BOOTX64.EFI"):
+    if _cerca(efi, "BOOT", "BOOTX64.EFI") or _cerca(efi, "BOOT", "BOOTAA64.EFI"):
         return True
     cartella = os.path.join(efi, "BOOT")
     win = _cerca(efi, "Microsoft", "Boot", "bootmgfw.efi")
+    if win:
+        os.makedirs(cartella, exist_ok=True)
+        shutil.copyfile(win, os.path.join(cartella, f"BOOT{(cpu_efi(win) or 'x64').upper()}.EFI"))
+        return True
     for d in os.listdir(efi):
-        shim, grub = _cerca(efi, d, "shimx64.efi"), _cerca(efi, d, "grubx64.efi")
-        if win or shim or grub:
-            os.makedirs(cartella, exist_ok=True)
-            shutil.copyfile(win or shim or grub, os.path.join(cartella, "BOOTX64.EFI"))
-            if not win and shim and grub:
-                shutil.copyfile(grub, os.path.join(cartella, "grubx64.efi"))
-            return True
+        for cpu in ("x64", "aa64"):
+            shim, grub = _cerca(efi, d, f"shim{cpu}.efi"), _cerca(efi, d, f"grub{cpu}.efi")
+            if shim or grub:
+                os.makedirs(cartella, exist_ok=True)
+                shutil.copyfile(shim or grub, os.path.join(cartella, f"BOOT{cpu.upper()}.EFI"))
+                if shim and grub:
+                    shutil.copyfile(grub, os.path.join(cartella, f"grub{cpu}.efi"))
+                return True
     return False
 
 
