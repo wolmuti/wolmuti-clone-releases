@@ -8,6 +8,7 @@
 
 ## Prepare the USB stick
 <p>You need a stick of at least 1 GB. <b>Its contents will be erased.</b></p>
+<p>There are two ISOs: <code>x64</code> for Intel and AMD processors, the one for ordinary PCs and Intel Macs, and <code>arm64</code> for ARM computers.</p>
 <table><tr><th>Windows</th><td>Open Rufus, choose the stick and the ISO file, press Start. When asked for the mode, choose <b>Write in DD Image mode</b>.</td></tr>
 <tr><th>Windows, Mac, Linux</th><td>Or use balenaEtcher: choose the file, the stick and press Flash.</td></tr>
 <tr><th>Linux</th><td><code>sudo dd if=WolmutiClone_%V_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code><br>Replace <code>sdX</code> with the stick, checking it carefully with <code>lsblk</code>.</td></tr></table>
@@ -54,6 +55,7 @@
 
 ## Limits to know
 <table><tr><th>Mac</th><td>Macs with Apple chips (M1 and later) cannot start Wolmuti Clone. On Intel Macs with the T2 chip you must allow booting from external disks, and the internal disk stays encrypted.</td></tr>
+<tr><th>ARM computers</th><td>You need the <code>WolmutiClone_%V_arm64.iso</code> file and UEFI boot. It has only been tested in a virtual machine: on Windows laptops with an ARM processor the keyboard, screen or disk may not work.</td></tr>
 <tr><th>Windows 7 on NVMe</th><td>It has no NVMe driver: install Microsoft update KB2990941 first, then clone.</td></tr>
 <tr><th>Encrypted disks</th><td>BitLocker, FileVault and LUKS are copied in full, without resizing. Keep the recovery key at hand.</td></tr>
 <tr><th>512 and 4096 byte sectors</th><td>If the two disks use different logical sectors the copy does not start.</td></tr>

@@ -8,6 +8,7 @@
 
 ## Préparer la clé USB
 <p>Il faut une clé d'au moins 1 Go. <b>Son contenu sera effacé.</b></p>
+<p>Il y a deux ISO : <code>x64</code> pour les processeurs Intel et AMD, celle des PC courants et des Mac Intel, et <code>arm64</code> pour les ordinateurs ARM.</p>
 <table><tr><th>Windows</th><td>Ouvrez Rufus, choisissez la clé et le fichier ISO, puis démarrez l'écriture. Quand le mode est demandé, choisissez l'écriture en mode <b>Image DD</b>.</td></tr>
 <tr><th>Windows, Mac, Linux</th><td>Vous pouvez aussi utiliser balenaEtcher : choisissez le fichier, la clé et appuyez sur Flash.</td></tr>
 <tr><th>Linux</th><td><code>sudo dd if=WolmutiClone_%V_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code><br>Remplacez <code>sdX</code> par la clé, après l'avoir bien vérifiée avec <code>lsblk</code>.</td></tr></table>
@@ -54,6 +55,7 @@
 
 ## Limites à connaître
 <table><tr><th>Mac</th><td>Les Mac à puce Apple (M1 et suivants) ne peuvent pas démarrer Wolmuti Clone. Sur les Mac Intel à puce T2, il faut autoriser le démarrage depuis des disques externes, et le disque interne reste chiffré.</td></tr>
+<tr><th>Ordinateurs ARM</th><td>Il faut l'ISO <code>WolmutiClone_%V_arm64.iso</code> et le démarrage UEFI. Elle n'a été testée que sur une machine virtuelle : sur les portables Windows à processeur ARM, le clavier, l'écran ou le disque peuvent ne pas fonctionner.</td></tr>
 <tr><th>Windows 7 sur NVMe</th><td>Il n'a pas de pilote NVMe : installez d'abord la mise à jour Microsoft KB2990941, puis clonez.</td></tr>
 <tr><th>Disques chiffrés</th><td>BitLocker, FileVault et LUKS sont copiés en entier, sans changement de taille. Gardez la clé de récupération à portée de main.</td></tr>
 <tr><th>Secteurs de 512 et 4096 octets</th><td>Si les deux disques utilisent des secteurs logiques différents, la copie ne démarre pas.</td></tr>

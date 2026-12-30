@@ -16,9 +16,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 sorgente/prove/vulnerabilita.py "v$(cat sorgente/VERSIONE)/COMPONENTI.txt"
+      - run: python3 sorgente/prove/vulnerabilita.py "v$(cat sorgente/VERSIONE)/COMPONENTI-ARM64.txt"
   antivirus:
     runs-on: ubuntu-24.04
-    strategy: {fail-fast: false, matrix: {cpu: [x64]}}
+    strategy: {fail-fast: false, matrix: {cpu: [x64, arm64]}}
     steps:
       - uses: actions/checkout@v4
         with: {path: principale}

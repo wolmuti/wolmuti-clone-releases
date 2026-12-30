@@ -8,6 +8,7 @@
 
 ## Preparar a pen USB
 <p>É preciso uma pen com pelo menos 1 GB. <b>O seu conteúdo será apagado.</b></p>
+<p>Há duas ISO: <code>x64</code> para processadores Intel e AMD, a dos PC comuns e dos Mac Intel, e <code>arm64</code> para computadores ARM.</p>
 <table><tr><th>Windows</th><td>Abra o Rufus, escolha a pen e o ficheiro ISO e inicie a gravação. Quando for pedido o modo, escolha a gravação em modo <b>Imagem DD</b>.</td></tr>
 <tr><th>Windows, Mac, Linux</th><td>Em alternativa, use o balenaEtcher: escolha o ficheiro, a pen e prima Flash.</td></tr>
 <tr><th>Linux</th><td><code>sudo dd if=WolmutiClone_%V_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code><br>Em vez de <code>sdX</code> indique a pen, verificando-a bem com <code>lsblk</code>.</td></tr></table>
@@ -54,6 +55,7 @@
 
 ## Limites a conhecer
 <table><tr><th>Mac</th><td>Os Mac com chip Apple (M1 e seguintes) não conseguem arrancar o Wolmuti Clone. Nos Mac Intel com chip T2 é preciso permitir o arranque a partir de discos externos, e o disco interno continua cifrado.</td></tr>
+<tr><th>Computadores ARM</th><td>É precisa a ISO <code>WolmutiClone_%V_arm64.iso</code> e arranque UEFI. Só foi testada numa máquina virtual: nos portáteis Windows com processador ARM, o teclado, o ecrã ou o disco podem não funcionar.</td></tr>
 <tr><th>Windows 7 em NVMe</th><td>Não tem o controlador NVMe: instale primeiro a atualização Microsoft KB2990941 e depois clone.</td></tr>
 <tr><th>Discos cifrados</th><td>BitLocker, FileVault e LUKS são copiados por inteiro, sem mudar de tamanho. Tenha à mão a chave de recuperação.</td></tr>
 <tr><th>Setores de 512 e 4096 bytes</th><td>Se os dois discos usarem setores lógicos diferentes, a cópia não começa.</td></tr>

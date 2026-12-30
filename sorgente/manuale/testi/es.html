@@ -8,6 +8,7 @@
 
 ## Preparar la memoria USB
 <p>Hace falta una memoria de al menos 1 GB. <b>Su contenido se borrará.</b></p>
+<p>Hay dos ISO: <code>x64</code> para procesadores Intel y AMD, la de los PC habituales y los Mac Intel, y <code>arm64</code> para ordenadores ARM.</p>
 <table><tr><th>Windows</th><td>Abre Rufus, elige la memoria y el archivo ISO e inicia la escritura. Cuando pregunte el modo, elige escribir en modo <b>Imagen DD</b>.</td></tr>
 <tr><th>Windows, Mac, Linux</th><td>También puedes usar balenaEtcher: elige el archivo, la memoria y pulsa Flash.</td></tr>
 <tr><th>Linux</th><td><code>sudo dd if=WolmutiClone_%V_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code><br>En lugar de <code>sdX</code> pon la memoria, comprobándola bien con <code>lsblk</code>.</td></tr></table>
@@ -54,6 +55,7 @@
 
 ## Límites que debes conocer
 <table><tr><th>Mac</th><td>Los Mac con chip Apple (M1 y posteriores) no pueden arrancar Wolmuti Clone. En los Mac Intel con chip T2 hay que permitir el arranque desde discos externos, y el disco interno sigue cifrado.</td></tr>
+<tr><th>Ordenadores ARM</th><td>Hace falta la ISO <code>WolmutiClone_%V_arm64.iso</code> y arranque UEFI. Solo se ha probado en una máquina virtual: en los portátiles Windows con procesador ARM, el teclado, la pantalla o el disco podrían no funcionar.</td></tr>
 <tr><th>Windows 7 en NVMe</th><td>No tiene el controlador NVMe: instala antes la actualización de Microsoft KB2990941 y después clona.</td></tr>
 <tr><th>Discos cifrados</th><td>BitLocker, FileVault y LUKS se copian enteros, sin cambiar de tamaño. Ten a mano la clave de recuperación.</td></tr>
 <tr><th>Sectores de 512 y 4096 bytes</th><td>Si los dos discos usan sectores lógicos distintos, la copia no empieza.</td></tr>

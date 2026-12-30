@@ -8,6 +8,7 @@
 
 ## Preparare la chiavetta
 <p>Serve una chiavetta da almeno 1 GB. <b>Il suo contenuto viene cancellato.</b></p>
+<p>Ci sono due ISO: <code>x64</code> per i processori Intel e AMD, che è quella dei PC comuni e dei Mac Intel, e <code>arm64</code> per i computer ARM.</p>
 <table><tr><th>Windows</th><td>Apri Rufus, scegli la chiavetta e il file ISO, premi Avvia. Quando chiede il modo, scegli <b>Scrivi in modalità Immagine DD</b>.</td></tr>
 <tr><th>Windows, Mac, Linux</th><td>In alternativa usa balenaEtcher: scegli il file, la chiavetta e premi Flash.</td></tr>
 <tr><th>Linux</th><td><code>sudo dd if=WolmutiClone_%V_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code><br>Al posto di <code>sdX</code> metti la chiavetta, controllandola bene con <code>lsblk</code>.</td></tr></table>
@@ -54,6 +55,7 @@
 
 ## Limiti da conoscere
 <table><tr><th>Mac</th><td>I Mac con chip Apple (M1 e successivi) non possono avviare Wolmuti Clone. Sui Mac Intel con chip T2 va consentito l'avvio da dischi esterni, e il disco interno resta cifrato.</td></tr>
+<tr><th>Computer ARM</th><td>Serve la ISO <code>WolmutiClone_%V_arm64.iso</code> e l’avvio UEFI. È stata provata solo in una macchina virtuale: sui portatili Windows con processore ARM tastiera, schermo o disco potrebbero non funzionare.</td></tr>
 <tr><th>Windows 7 su NVMe</th><td>Non ha il driver NVMe: installa prima l'aggiornamento Microsoft KB2990941, poi clona.</td></tr>
 <tr><th>Dischi cifrati</th><td>BitLocker, FileVault e LUKS si copiano per intero, senza cambiare dimensione. Tieni pronta la chiave di ripristino.</td></tr>
 <tr><th>Settori da 512 e 4096 byte</th><td>Se i due dischi usano settori logici diversi la copia non parte.</td></tr>
