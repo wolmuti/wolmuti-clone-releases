@@ -1,0 +1,69 @@
+## Che cosa fa
+<p>Wolmuti Clone si avvia da chiavetta USB o da DVD, al posto del sistema installato, e copia un disco intero o singole partizioni su un altro disco. Il disco nuovo parte come quello vecchio.</p>
+<ul><li>Dischi SATA, NVMe, USB e SAS/SCSI. I RAID software di Linux si vedono come un disco solo; quelli Intel (RST, VROC) sono previsti ma non ancora provati; i controller RAID hardware mostrano i loro volumi.</li>
+<li>Copia veloce dei soli dati per NTFS, FAT, exFAT, ext2/3/4, XFS, Btrfs, F2FS, HFS+ e altri. Tutto il resto, anche APFS e le partizioni cifrate, si copia settore per settore.</li>
+<li>Il disco nuovo può essere più grande e, se i dati ci stanno, anche più piccolo.</li>
+<li>Settori danneggiati: scegli prima di partire se ignorarli e continuare. Alla fine vedi quali file sono stati colpiti.</li></ul>
+<div class=nota><b>Versione BETA, gratuita e senza garanzie.</b> Finora è stata provata in macchine virtuali. Prima di clonare fai una copia dei dati importanti con un altro strumento e non cancellare il disco vecchio finché non hai controllato che il nuovo funzioni.</div>
+
+## Preparare la chiavetta
+<p>Serve una chiavetta da almeno 1 GB. <b>Il suo contenuto viene cancellato.</b></p>
+<table><tr><th>Windows</th><td>Apri Rufus, scegli la chiavetta e il file ISO, premi Avvia. Quando chiede il modo, scegli <b>Scrivi in modalità Immagine DD</b>.</td></tr>
+<tr><th>Windows, Mac, Linux</th><td>In alternativa usa balenaEtcher: scegli il file, la chiavetta e premi Flash.</td></tr>
+<tr><th>Linux</th><td><code>sudo dd if=WolmutiClone_%V_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code><br>Al posto di <code>sdX</code> metti la chiavetta, controllandola bene con <code>lsblk</code>.</td></tr></table>
+<p>Per controllare che il file sia integro confronta la sua impronta SHA-256 con quella del file <code>SHA256.txt</code>. In Windows: <code>certutil -hashfile WolmutiClone_%V_x64.iso SHA256</code>.</p>
+
+## Avviare il computer
+<ol><li>Spegni il computer e collega la chiavetta e il disco nuovo.</li>
+<li>Accendilo e premi subito il tasto del menu di avvio: di solito F12, F11, F9, F8 o Esc.</li>
+<li>Scegli la chiavetta. Funziona con BIOS, UEFI e Secure Boot.</li></ol>
+<table><tr><th>Wolmuti Clone</th><td>L'avvio normale: scegli English, Italiano, Français, Português o Español. Se non scegli parte in inglese.</td></tr>
+<tr><th>Altre opzioni: tutto in memoria</th><td>Carica tutto nella RAM: poi puoi togliere la chiavetta. Con almeno 4 GB di RAM.</td></tr>
+<tr><th>Grafica compatibile</th><td>Se lo schermo resta nero o si vede male.</td></tr>
+<tr><th>Solo testo</th><td>Clona e ripara l'avvio con la sola tastiera. Le immagini si usano dalla grafica.</td></tr></table>
+<p>Prima di clonare Windows spegnilo del tutto: dal prompt dei comandi <code>shutdown /s /t 0</code>. Se era ibernato il programma ti avvisa.</p><p>Nella prima pagina leggi le condizioni e metti le due spunte: una per accettarle, una per approvare le clausole indicate. La lingua si cambia in basso a destra, in ogni momento. Se il computer è in rete via cavo parte una statistica anonima verso wolmuti.com, senza dati tuoi né dei dischi: per non inviarla togli la spunta.</p>
+
+## Clonare un disco
+<img src="{standard}"><ol><li>Nel menu a sinistra resta su <b>[[clone]]</b>. Scegli il disco da copiare nel primo riquadro e quello nuovo nel secondo.</li>
+<li>Controlla le opzioni sotto i due riquadri. Quelle già attive vanno bene quasi sempre.</li>
+<li>Premi <b>Avvia la copia</b> e conferma. <b>Il disco nuovo viene cancellato.</b> Se il disco da copiare è vuoto e quello nuovo contiene dati, il programma si ferma e propone di scambiarli.</li></ol>
+<table><tr><th>Ignora e continua</th><td>Salta i settori illeggibili, copia tutto il resto ed elenca i file colpiti.</td></tr>
+<tr><th>Fermati</th><td>Si ferma al primo errore di lettura.</td></tr>
+<tr><th>Rendi avviabile</th><td>Sistema l'avvio e prepara Windows ai controller SATA e NVMe.</td></tr>
+<tr><th>Adatta le partizioni</th><td>Le allarga o le restringe secondo il disco nuovo.</td></tr>
+<tr><th>Solo spazio usato</th><td>Copia solo i dati. Toglilo per una copia identica, settore per settore.</td></tr>
+<tr><th>Controlla alla fine</th><td>Rilegge i dati copiati e li confronta con l'origine.</td></tr></table>
+
+## Durante la copia e alla fine
+<img src="{copia-avanzata}"><p>Puoi mettere in pausa o interrompere. Se interrompi, il disco nuovo resta incompleto e non va usato; quello vecchio non cambia, perché viene solo letto.</p>
+<img src="{esito}"><p><b>Salva il rapporto</b> scrive su un disco USB l'elenco delle operazioni e dei file danneggiati.</p>
+<div class=nota><b>Prima di riavviare scollega uno dei due dischi.</b> Hanno gli stessi identificativi e collegati insieme possono confondere il sistema. Al primo avvio controlla che nel BIOS sia scelto il disco nuovo.</div>
+
+## Vista avanzata e tema
+<img src="{avanzata}"><p>Il pulsante <b>Avanzata</b> apre la console tecnica; <b>Standard</b> riporta alla schermata semplice. In più trovi:</p>
+<ul><li><b>Partizioni</b>: copia una sola partizione su un'altra.</li><li><b>Riprova 3 volte, poi continua</b>: insiste sui settori difficili. È più lento e affatica il disco.</li>
+<li><b>Nuovi identificativi disco</b>: per tenere collegati i due dischi insieme.</li><li><b>Spegni al termine</b>.</li></ul>
+<p>Il pulsante con la luna passa dal tema chiaro a quello scuro. All'avvio il tema è sempre chiaro.</p><img src="{avanzata-scura}">
+
+## File immagine
+<img src="{crea}"><p><b>Crea immagine</b> salva il disco in un file, su un disco USB formattato NTFS, exFAT o ext4 oppure in una cartella di rete di Windows o di un NAS (con il cavo di rete). <b>Ripristina</b> rimette il file su un disco, con le stesse opzioni della copia.</p><img src="{ripristina}">
+
+## Ripara avvio e salute dischi
+<p><b>Ripara avvio</b> sistema un disco già clonato che non parte. Non tocca i tuoi file.</p><p><b>Salute dischi</b> legge i dati SMART: ore di lavoro, temperatura e settori danneggiati.</p><img src="{salute}">
+<div class=nota>Se il disco fa rumori strani o i dati sono preziosi, non insistere: ogni lettura può peggiorarlo. Rivolgiti prima a un laboratorio di recupero dati.</div>
+
+## Limiti da conoscere
+<table><tr><th>Mac</th><td>I Mac con chip Apple (M1 e successivi) non possono avviare Wolmuti Clone. Sui Mac Intel con chip T2 va consentito l'avvio da dischi esterni, e il disco interno resta cifrato.</td></tr>
+<tr><th>Windows 7 su NVMe</th><td>Non ha il driver NVMe: installa prima l'aggiornamento Microsoft KB2990941, poi clona.</td></tr>
+<tr><th>Dischi cifrati</th><td>BitLocker, FileVault e LUKS si copiano per intero, senza cambiare dimensione. Tieni pronta la chiave di ripristino.</td></tr>
+<tr><th>Settori da 512 e 4096 byte</th><td>Se i due dischi usano settori logici diversi la copia non parte.</td></tr>
+<tr><th>RAID di AMD</th><td>I RAID creati dal BIOS AMD (RAIDXpert) non vengono riconosciuti.</td></tr>
+<tr><th>LVM</th><td>Si copia per intero; i volumi al suo interno si allargano poi a mano.</td></tr>
+<tr><th>Licenze</th><td>Un sistema clonato su un altro computer può chiedere di nuovo l'attivazione.</td></tr></table>
+
+## Se qualcosa non va
+<table><tr><th>Il disco non compare</th><td>Premi Aggiorna. Se è NVMe, nel BIOS prova a passare il controller da RAID/RST ad AHCI. Prima di farlo su un PC con Windows leggi come preparare il sistema, altrimenti potrebbe non partire.</td></tr>
+<tr><th>Il clone non parte</th><td>Scollega il disco vecchio, scegli il nuovo nel BIOS e lascia la stessa modalità (UEFI o Legacy) di prima. Poi prova Ripara avvio.</td></tr>
+<tr><th>La chiavetta non parte</th><td>Riscrivila in modalità DD, o prova un'altra porta USB.</td></tr></table>
+<p>Per assistenza scrivi a <b>support@wolmuti.com</b> e allega il rapporto salvato. Sito: <b>wolmuti.com</b></p>
+<p class=pic>Le condizioni complete si leggono all'avvio e nel file LICENZA-LICENSE.txt dentro la ISO. I componenti di terze parti, elencati in COMPONENTI.txt, restano sotto le loro licenze. I marchi appartengono ai rispettivi proprietari.</p>

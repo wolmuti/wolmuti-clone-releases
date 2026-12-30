@@ -1,17 +1,18 @@
-UNIVERSAL CLONE (BETA) by wolmuti
+WOLMUTI CLONE (BETA)
 END USER LICENSE, BETA TERMS AND DISCLAIMER OF LIABILITY
-Terms version: 1 - December 2026
+Terms version: 2 - 30 December 2026
+© 2026 Fly System di Toto Alex – wolmuti
 
-By starting or using Universal Clone (the "Software") you accept these terms. If you do not accept them, shut down the computer and do not use the Software.
+By using Wolmuti Clone (the "Software"), called Universal Clone up to version 0.1.0-beta.1, you accept these terms. If you do not accept them, shut down the computer and do not use the Software.
 
 1. OWNER
-The Software is developed and distributed by wolmuti ("wolmuti", "we"). Contact: support@wolmuti.com - website: wolmuti.com.
+The Software is developed and distributed under the name wolmuti by Fly System di Toto Alex, Via Sant’Antonio 26, 35011 Campodarsego (PD), Italy, VAT no. IT04244390284 ("wolmuti", "we"). Contact: support@wolmuti.com – website: wolmuti.com.
 
 2. FREE LICENSE
 wolmuti grants you a free, non-exclusive, non-transferable and revocable license to use the Software, including for your professional or business activity and to assist your customers. You may not sell, rent or distribute the Software as your own product, nor remove the references to wolmuti. All rights not expressly granted remain with wolmuti. This section does not limit the rights you have under the licenses of third-party components (section 9).
 
 3. BETA VERSION
-The Software is a BETA version, i.e. a test version still under development. It may contain bugs, behave unexpectedly, fail to copy all data, produce clones that do not start and cause loss or corruption of data.
+The Software is a BETA version, i.e. a test version still under development. It may contain bugs, behave unexpectedly, fail to copy all data, produce clones that do not start and cause loss or corruption of data. Download it only from wolmuti.com and check its SHA-256 checksum.
 
 4. CLONING ERASES THE DESTINATION DISK
 Copying a disk or restoring an image ERASES ALL THE CONTENT of the destination and cannot be undone: check the chosen disk carefully. Before cloning, back up important data with a different tool, and do not erase the source disk until you have checked that the clone works.
@@ -40,7 +41,7 @@ wolmuti may modify, suspend or discontinue the Software or the beta version at a
 You agree to hold wolmuti harmless from third-party claims arising from your use of the Software in breach of these terms or of the law, including copying third-party data without authorization.
 
 12. GOVERNING LAW AND JURISDICTION
-These terms are governed by Italian law. Any dispute is subject to the court of wolmuti's registered location, unless you are a consumer: in that case the court of your place of residence or domicile has jurisdiction. If a clause is invalid, the others remain valid. In case of discrepancy the Italian text prevails.
+These terms are governed by Italian law. Any dispute is subject to the court of Padua, Italy, unless you are a consumer: in that case the court of your place of residence or domicile has jurisdiction. If a clause is invalid, the others remain valid. In case of discrepancy the Italian text prevails.
 
 13. SPECIFIC APPROVAL
 Pursuant to articles 1341 and 1342 of the Italian Civil Code, the user specifically approves the following clauses: 3 (beta version), 4 (erasure of the destination), 5 (damaged disks), 6 (no warranty), 7 (limitation of liability), 8 (user responsibility), 10 (changes and end of the beta), 11 (indemnity), 12 (governing law and jurisdiction).

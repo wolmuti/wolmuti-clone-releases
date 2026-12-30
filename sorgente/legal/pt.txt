@@ -1,0 +1,47 @@
+WOLMUTI CLONE (BETA)
+LICENÇA DE UTILIZAÇÃO, CONDIÇÕES DA VERSÃO BETA E EXCLUSÃO DE RESPONSABILIDADE
+Versão das condições: 2 - 30 de dezembro de 2026
+© 2026 Fly System di Toto Alex – wolmuti
+
+Ao usar o Wolmuti Clone (o «Software»), chamado Universal Clone até à versão 0.1.0-beta.1, aceita estas condições. Se não as aceitar, desligue o computador e não use o Software.
+
+1. TITULAR
+O Software é desenvolvido e distribuído com o nome wolmuti por Fly System di Toto Alex, Via Sant’Antonio 26, 35011 Campodarsego (PD), Itália, NIF/IVA IT04244390284 («wolmuti», «nós»). Contacto: support@wolmuti.com – site: wolmuti.com.
+
+2. LICENÇA GRATUITA
+A wolmuti concede-lhe uma licença gratuita, não exclusiva, intransmissível e revogável para usar o Software, também na sua atividade profissional ou empresarial e para dar assistência aos seus clientes. Não pode vender, alugar ou distribuir o Software como produto seu, nem remover as referências à wolmuti. Todos os direitos não concedidos expressamente permanecem da wolmuti. Este ponto não limita os direitos que lhe dão as licenças dos componentes de terceiros (ponto 9).
+
+3. VERSÃO BETA
+O Software é uma versão BETA, ou seja, de teste e ainda em desenvolvimento. Pode conter erros, funcionar de modo diferente do previsto, não copiar todos os dados, produzir clones que não arrancam e causar a perda ou a danificação de dados. Transfira-o apenas de wolmuti.com e verifique a soma SHA-256.
+
+4. A CLONAGEM APAGA O DISCO DE DESTINO
+Copiar um disco ou restaurar uma imagem APAGA TODO O CONTEÚDO do destino, sem possibilidade de anular: verifique com atenção o disco escolhido. Antes de clonar, faça uma cópia dos dados importantes com outra ferramenta e não apague o disco de origem enquanto não tiver verificado que o clone funciona.
+
+5. DISCOS DANIFICADOS
+Se escolher ignorar os setores danificados, os dados contidos nesses setores não são copiados e os ficheiros que os usam podem ficar danificados. Ler um disco avariado pode piorar o seu estado: se os dados forem preciosos, contacte primeiro um laboratório de recuperação de dados.
+
+6. SEM GARANTIA
+O Software é fornecido gratuitamente «tal como está» e «conforme disponível». Nos limites máximos permitidos por lei, a wolmuti não dá qualquer garantia, expressa ou implícita, incluindo garantias de funcionamento sem erros, de cópia completa, de arranque do clone, de adequação a um fim específico ou de compatibilidade com o seu computador.
+
+7. LIMITAÇÃO DE RESPONSABILIDADE
+Nos limites máximos permitidos por lei, a wolmuti, os seus titulares, colaboradores e fornecedores não são responsáveis por qualquer dano, direto ou indireto, resultante do uso ou da impossibilidade de usar o Software, incluindo, a título de exemplo: perda, alteração ou divulgação de dados; danos no computador, no sistema operativo ou nos discos; custos de recuperação de dados; interrupção da atividade, lucros cessantes, sanções ou danos de imagem. Ressalvam-se os casos de dolo ou culpa grave e qualquer outro caso em que a responsabilidade não possa ser excluída ou limitada por lei, incluindo os direitos imperativos dos consumidores.
+
+8. RESPONSABILIDADE DO UTILIZADOR, DADOS E ESTATÍSTICAS
+a) É responsável pela escolha dos discos e das opções, pela verificação do resultado e pelas licenças dos sistemas operativos e dos programas copiados. Se copiar dados de outras pessoas, tem de estar autorizado a fazê-lo e respeitar as normas de proteção de dados pessoais.
+b) Os seus ficheiros e os seus discos continuam a ser seus: a wolmuti não os recebe nem os pode ler.
+c) Em cada arranque, depois da aceitação destas condições e só se o computador estiver ligado à rede por cabo, o Software envia para wolmuti.com uma mensagem anónima usada apenas para estatísticas internas: nome e versão do programa, sistema operativo, arquitetura do processador e idioma. O endereço IP não é registado e a mensagem não contém códigos identificativos. Pode desativá-la desmarcando a caixa nesta página, antes de premir Continuar. O modo de texto nunca a envia.
+
+9. COMPONENTES DE TERCEIROS
+O Software inclui componentes open source, entre os quais Ubuntu, o kernel Linux, partclone, GNU ddrescue, ntfs-3g, QEMU, GRUB, GTK e Python, distribuídos com as respetivas licenças, que continuam válidas para esses componentes. As marcas citadas pertencem aos respetivos proprietários.
+
+10. ALTERAÇÕES E FIM DA BETA
+A wolmuti pode alterar, suspender ou interromper o Software ou a versão beta a qualquer momento e pode atualizar estas condições. O Software é gratuito: a wolmuti não é obrigada a fornecer assistência, correções ou atualizações.
+
+11. INDEMNIZAÇÃO
+Compromete-se a isentar a wolmuti de reclamações de terceiros resultantes de um uso do Software contrário a estas condições ou à lei, incluindo a cópia de dados de terceiros sem autorização.
+
+12. LEI APLICÁVEL E FORO
+Estas condições regem-se pela lei italiana. Para qualquer litígio é competente o tribunal de Pádua (Itália), salvo se for consumidor: nesse caso é competente o tribunal do seu local de residência ou domicílio. Se uma cláusula for inválida, as outras mantêm-se válidas. Em caso de diferenças entre os idiomas prevalece o texto italiano.
+
+13. APROVAÇÃO ESPECÍFICA
+Nos termos dos artigos 1341 e 1342 do Código Civil italiano, o utilizador declara aprovar especificamente as seguintes cláusulas: 3 (versão beta), 4 (eliminação do conteúdo do destino), 5 (discos danificados), 6 (sem garantia), 7 (limitação de responsabilidade), 8 (responsabilidade do utilizador), 10 (alterações e fim da beta), 11 (indemnização), 12 (lei aplicável e foro).

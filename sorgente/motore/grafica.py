@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Universal Clone by wolmuti: interfaccia grafica. Vista standard (tutto in una schermata) e vista avanzata (console)."""
+"""Wolmuti Clone: interfaccia grafica. Vista standard (tutto in una schermata) e vista avanzata (console)."""
 import json, os, signal, subprocess, sys, threading, time
 
 import gi
@@ -8,27 +8,25 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("PangoCairo", "1.0")
 from gi.repository import Gdk, GdkPixbuf, Gio, GLib, Gtk, Pango
 
+import lingue
 import statistiche
+from lingue import t
 
 QUI = os.path.dirname(os.path.realpath(__file__))
 ARREDO = next(d for d in (os.path.join(QUI, "grafica"), os.path.join(QUI, "../grafica")) if os.path.isdir(d))
-LEGALE = next(d for d in (os.path.join(QUI, "legal"), os.path.join(QUI, "../legal")) if os.path.isdir(d))
 MOTORE = os.environ.get("UCLONE_MOTORE") or os.path.join(QUI, "uclone.py")
 VERSIONE = open(next(f for f in (os.path.join(QUI, "VERSIONE"), os.path.join(QUI, "../VERSIONE")) if os.path.isfile(f))).read().strip()
-LINGUA = "en" if "en" in sys.argv[1:] else "it"
+lingue.usa(next((a for a in sys.argv[1:] if a in lingue.LINGUE), "en"))
 
 
-def t(it, en):
-    return it if LINGUA == "it" else en
-
-
-TESTI = {   # voci del menu: standard, avanzata
-    "disco": ("Clona", "Clone", "Disco su disco", "Disk to disk"),
-    "partizioni": (None, None, "Partizioni", "Partitions"),
-    "crea": ("Crea immagine", "Create image", "Crea immagine", "Create image"),
-    "ripristina": ("Ripristina", "Restore", "Ripristina immagine", "Restore image"),
-    "ripara": ("Ripara avvio", "Fix boot", "Ripara avvio", "Fix boot"),
-    "salute": ("Salute dischi", "Disk health", "Salute SMART", "SMART health"),
+TESTI = {   # voci del menu: standard (None = solo nella vista avanzata), avanzata
+    "disco": ("clone", "disk_to_disk"),
+    "partizioni": (None, "partitions"),
+    "crea": ("create_image", "create_image"),
+    "ripristina": ("restore", "restore_image"),
+    "ripara": ("fix_boot", "fix_boot"),
+    "salute": ("health", "health"),
+    "guida": ("guide_and_video", "guide_and_video"),
 }
 ICONE = {
     "disco": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18M7 17h.01M11 17h.01"/>',
@@ -43,6 +41,7 @@ ICONE = {
     "sole": '<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/>',
     "luna": '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',
     "spegni": '<path d="M12 3v8M6.5 7a8 8 0 1 0 11 0"/>',
+    "guida": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
     "aggiorna": '<path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/>',
 }
 COLORI_FS = {"ntfs": "#2B95E5", "ext4": "#1C74BD", "ext3": "#1C74BD", "ext2": "#1C74BD", "xfs": "#155C96", "btrfs": "#155C96",
@@ -51,7 +50,7 @@ NOMI_FS = {"vfat": "FAT32", "ntfs": "NTFS", "exfat": "exFAT", "hfsplus": "HFS+",
 
 
 def nome_fs(fs):
-    return NOMI_FS.get(fs, fs or t("non formattata", "not formatted"))
+    return NOMI_FS.get(fs, fs or t("not_formatted"))
 
 
 def grande(b):
@@ -60,7 +59,7 @@ def grande(b):
     for u in ("B", "kB", "MB", "GB", "TB"):
         if b < 999.5 or u == "TB":
             s = f"{b:.0f}" if b >= 100 or u == "B" or abs(b - round(b)) < 0.05 else f"{b:.1f}"
-            return (s.replace(".", ",") if LINGUA == "it" else s) + " " + u
+            return lingue.numero(s) + " " + lingue.unita(u)
         b /= 1000
 
 
@@ -73,7 +72,7 @@ def su(a, b):
     x, y = grande(a), grande(b)
     if x.split()[1] == y.split()[1]:
         x = x.split()[0]
-    return t(f"{x} di {y}", f"{x} of {y}")
+    return t("of", x=x, y=y)
 
 
 def durata(s):
@@ -81,8 +80,8 @@ def durata(s):
         return "..."
     m = round(s / 60)
     if m < 1:
-        return t("meno di 1 min", "under 1 min")
-    return t(f"circa {m} min", f"about {m} min") if m < 90 else t(f"circa {m // 60} h {m % 60} min", f"about {m // 60} h {m % 60} min")
+        return t("under_1_min")
+    return t("about_min", m=m) if m < 90 else t("about_h_min", m=m // 60, m2=m % 60)
 
 
 # ---------------------------------------------------------------- mattoni
@@ -157,7 +156,7 @@ def rgb(h):
 
 class App(Gtk.Window):
     def __init__(self):
-        super().__init__(title="Universal Clone")
+        super().__init__(title="Wolmuti Clone BETA")
         self.tema, self.vista, self.op = "chiaro", "std", "disco"
         self.dischi, self.luoghi, self.dett = None, None, {}
         self.orig = self.dest = self.luogo = self.file = None   # disco, disco o partizione, luogo, immagine
@@ -165,7 +164,7 @@ class App(Gtk.Window):
         self.errori, self.modo = "ignora", "usato"
         self.opz = {"avviabile": True, "adatta": True, "verifica": True, "nuovi_id": False, "spegni": False}
         self.accettato, self.corsa, self.nota = False, None, None
-        self.rete, self.statistiche = {}, True
+        self.rete, self.statistiche, self.consensi = {}, True, set()
         self.disegno = False
         self.css, self.stile = Gtk.CssProvider(), Gtk.CssProvider()
         sc = Gdk.Screen.get_default()
@@ -203,7 +202,7 @@ class App(Gtk.Window):
 
     def motore(self, args, arriva, fine=None, ingresso=None, ambiente=None):
         """Lancia il motore e passa ogni riga alla funzione `arriva`, nel filo dell'interfaccia."""
-        p = subprocess.Popen([sys.executable, MOTORE, "--lingua", LINGUA, *args], stdout=subprocess.PIPE, text=True, start_new_session=True,
+        p = subprocess.Popen([sys.executable, MOTORE, "--lingua", lingue.LINGUA, *args], stdout=subprocess.PIPE, text=True, start_new_session=True,
                              stdin=subprocess.PIPE if ingresso is not None else subprocess.DEVNULL, env={**os.environ, **(ambiente or {})})
 
         def leggi():
@@ -285,9 +284,9 @@ class App(Gtk.Window):
         """Seconda riga di un disco: grandezza, collegamento, contenuto."""
         s = [grande(d["byte"]), bus(d)]
         if d["membri"]:
-            s.append(t(f"su {len(d['membri'])} disco", f"on {len(d['membri'])} disk") if len(d["membri"]) == 1 else ", ".join(m.replace("/dev/", "") for m in d["membri"]))
+            s.append(t("on_disk", membri=len(d['membri'])) if len(d["membri"]) == 1 else ", ".join(m.replace("/dev/", "") for m in d["membri"]))
         sistemi = [self.dett[p["dev"]]["sistema"] for p in d["partizioni"] if self.dett.get(p["dev"], {}).get("sistema")]
-        s += sistemi[:2] or [", ".join(dict.fromkeys(nome_fs(p["fs"]) for p in d["partizioni"] if p["fs"])) or (nome_fs(d["fs"]) if d["fs"] else t("vuoto", "empty"))]
+        s += sistemi[:2] or [", ".join(dict.fromkeys(nome_fs(p["fs"]) for p in d["partizioni"] if p["fs"])) or (nome_fs(d["fs"]) if d["fs"] else t("empty"))]
         return ", ".join(x for x in s if x)
 
     def origini(self):
@@ -333,26 +332,26 @@ class App(Gtk.Window):
     def ostacolo(self):
         """Perché non si può ancora partire, oppure None."""
         if not self.orig:
-            return t("Scegli che cosa copiare.", "Choose what to copy.")
+            return t("choose_what_to_copy")
         if not self.dest:
-            return t("Scegli dove copiare.", "Choose where to copy.")
+            return t("choose_where_to_copy")
         if self.orig.get("in_uso") or self.dest.get("in_uso"):
-            return t("Uno dei dischi è in uso.", "One of the disks is in use.")
+            return t("one_of_the_disks_is_in")
         if self.op == "disco" and self.orig["partizioni"] and len(self.escluse) == len(self.orig["partizioni"]):
-            return t("Scegli almeno una partizione.", "Choose at least one partition.")
+            return t("choose_at_least_one_partition")
         if self.op == "crea" and self.dest["liberi"] < (self.da_copiare() or 0) * 1.02:
-            return t("Lì non c'è abbastanza spazio libero.", "There is not enough free space there.")
+            return t("there_is_not_enough_free_space")
         if self.op == "crea" and self.dest["fs"] == "vfat" and (self.da_copiare() or 0) > 4e9:
-            return t("FAT32 non accetta file oltre 4 GB: usa un disco exFAT o NTFS.", "FAT32 does not accept files over 4 GB: use an exFAT or NTFS disk.")
+            return t("fat32_does_not_accept_files_over")
         if self.op == "partizioni" and self.dest["byte"] < self.orig["byte"]:
-            return t("La partizione di destinazione è più piccola.", "The destination partition is smaller.")
+            return t("the_destination_partition_is_smaller")
         if self.op in ("disco", "ripristina") and self.dest["byte"] < self.orig["byte"]:
             if self.modo == "settori":
-                return t("Settore per settore serve un disco grande almeno uguale.", "Sector by sector needs a disk at least as large.")
+                return t("sector_by_sector_needs_a_disk")
             if not self.opz["adatta"]:
-                return t("Il disco è più piccolo: attiva «Adatta le partizioni».", "The disk is smaller: turn on \"Fit partitions\".")
+                return t("the_disk_is_smaller_turn_on")
             if self.op == "disco" and self.dest["byte"] < (self.da_copiare() or 0):
-                return t("I dati non entrano in quel disco.", "The data does not fit on that disk.")
+                return t("the_data_does_not_fit_on")
         return None
 
     # ------------------------------------------------------------ disegno
@@ -386,6 +385,7 @@ class App(Gtk.Window):
         else:
             p = self.pagina_standard()
         self.corpo.pack_start(p, True, True, 0)
+        self.corpo.pack_start(self.piede(), False, False, 0)
         self.corpo.show_all()
         self.disegno = False
         if self.corsa:
@@ -401,20 +401,22 @@ class App(Gtk.Window):
 
     def testata(self):
         logo = Gtk.Image.new_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(os.path.join(ARREDO, "logo.png"), 36, 36, True))
-        voci = None
-        if self.vista == "std" and self.accettato and not self.corsa:
-            voci = fila(*[bottone(t(*v[:2]), lambda o=o: self.vai(o), "voce" + (" attiva" if self.op == o else "")) for o, v in TESTI.items() if v[0]], spazio=2)
-        vista = bottone(t("Avanzata", "Advanced") if self.vista == "std" else "Standard", self.cambia_vista, nome="vista",
-                        aiuto=t("Mostra tutti i dettagli e le opzioni", "Show all details and options") if self.vista == "std" else t("Torna alla schermata semplice", "Back to the simple screen"))
+        vista = bottone(t("advanced") if self.vista == "std" else t("standard"), self.cambia_vista, nome="vista",
+                        aiuto=t("show_all_details_and_options") if self.vista == "std" else t("back_to_the_simple_screen"))
         tema = bottone("", self.cambia_tema, nome="tema", figlio=icona("luna" if self.tema == "chiaro" else "sole", self.colore("testo"), 20),
-                       aiuto=t("Tema scuro", "Dark theme") if self.tema == "chiaro" else t("Tema chiaro", "Light theme"))
-        lingue = fila(*[bottone(l.upper(), lambda l=l: self.cambia_lingua(l), "lingua" + (" attiva" if LINGUA == l else ""), nome="l-" + l) for l in ("it", "en")], spazio=0)
-        spegni = bottone("", self.chiedi_spegni, nome="spegni", figlio=icona("spegni", self.colore("testo"), 20), aiuto=t("Spegni o riavvia", "Shut down or restart"))
-        for w in (vista, tema, lingue, spegni):
+                       aiuto=t("dark_theme") if self.tema == "chiaro" else t("light_theme"))
+        spegni = bottone("", self.chiedi_spegni, nome="spegni", figlio=icona("spegni", self.colore("testo"), 20), aiuto=t("shut_down_or_restart"))
+        for w in (vista, tema, spegni):
             w.set_valign(Gtk.Align.CENTER)
-        b = testo("BETA", "beta")
+        b = classi(Gtk.Label(label="BETA"), "beta")
         b.set_valign(Gtk.Align.CENTER)
-        return fila(logo, classi(Gtk.Label(label="Universal Clone"), "nome"), b, "molla", voci, vista if self.accettato else None, tema, lingue, spegni, spazio=6 if self.stretta else 10, c="testata")
+        return fila(logo, classi(Gtk.Label(label="Wolmuti Clone"), "nome"), b, "molla", vista if self.accettato else None, tema, spegni, spazio=6 if self.stretta else 10, c="testata")
+
+    def piede(self):
+        """Riga in basso, uguale in tutti i programmi: versione e lingua."""
+        scritta = t("version", v=VERSIONE) + (" · " + t("free_trial_no_warranty") if not self.stretta else "")
+        lista = fila(*[bottone(nome, lambda l=l: self.cambia_lingua(l), "lingua" + (" attiva" if lingue.LINGUA == l else ""), nome="l-" + l) for l, nome in lingue.LINGUE.items()], spazio=4)
+        return fila(testo(scritta, "tenue piccolo", avvolgi=False), "molla", testo(t("language"), "tenue piccolo", avvolgi=False), lista, spazio=10, c="piede")
 
     def cambia_vista(self):
         self.vista = "av" if self.vista == "std" else "std"
@@ -428,42 +430,49 @@ class App(Gtk.Window):
         self.ridisegna()
 
     def cambia_lingua(self, l):
-        global LINGUA
-        LINGUA = l
+        lingue.usa(l)
         if not os.environ.get("UCLONE_MOTORE"):
-            subprocess.run(["setxkbmap", "it" if l == "it" else "us"], stderr=subprocess.DEVNULL)
+            subprocess.run(["setxkbmap", lingue.TASTIERE[l]], stderr=subprocess.DEVNULL)
         self.ridisegna()
 
     def pagina_condizioni(self):
         v = Gtk.TextView(editable=False, cursor_visible=False, wrap_mode=Gtk.WrapMode.WORD_CHAR, left_margin=14, right_margin=14, top_margin=12, bottom_margin=12)
-        v.get_buffer().set_text(open(os.path.join(LEGALE, t("CONDIZIONI-IT.txt", "CONDITIONS-EN.txt")), encoding="utf-8").read())
-        si = Gtk.CheckButton(label=t("Ho letto e accetto le condizioni, comprese le clausole del punto 13", "I have read and accept the terms, including the clauses in section 13"))
-        si.set_name("accetto")
+        v.get_buffer().set_text(lingue.condizioni())
+        si, clausole = Gtk.CheckButton(label=t("i_have_read_and_accept_the")), Gtk.CheckButton(label=t("i_specifically_approve"))
+        for w, nome in ((si, "accetto"), (clausole, "clausole")):
+            w.set_name(nome)
+            w.set_active(nome in self.consensi)
+            w.get_child().set_line_wrap(True)
 
         def entra():
             self.accettato = True
             if stat.get_active():
-                statistiche.invia(VERSIONE, LINGUA)
+                statistiche.invia(VERSIONE, lingue.LINGUA)
             self.cerca_dischi()
             self.ridisegna()
-        ok = bottone(t("Continua", "Continue"), entra, "primo", nome="continua")
-        ok.set_sensitive(False)
-        si.connect("toggled", lambda w: ok.set_sensitive(w.get_active()))
-        stat = Gtk.CheckButton(label=t("Invia una statistica anonima a wolmuti.com, se c'è la rete via cavo (punto 8)", "Send an anonymous statistic to wolmuti.com, if there is a wired network (section 8)"))
+        ok = bottone(t("continue"), entra, "primo", nome="continua")
+        ok.set_sensitive(len(self.consensi) == 2)
+        ok.set_valign(Gtk.Align.END)
+
+        def segnato(w):
+            (self.consensi.add if w.get_active() else self.consensi.discard)(w.get_name())
+            ok.set_sensitive(len(self.consensi) == 2)
+        for w in (si, clausole):
+            w.connect("toggled", segnato)
+        stat = Gtk.CheckButton(label=t("send_an_anonymous_statistic_to_wolmuti"))
         stat.set_active(self.statistiche)
         stat.set_name("statistiche")
         stat.connect("toggled", lambda w: setattr(self, "statistiche", w.get_active()))
-        p = pila(testo(t("Prima di cominciare", "Before you start"), "grande"),
-                 testo(t("Versione di prova gratuita, senza garanzie: può contenere errori. Prima di clonare fai una copia dei dati importanti.",
-                         "Free test version, without warranty: it may contain errors. Back up important data before cloning.")),
-                 (scorri(v, "condizioni"),), fila(pila(si, stat, spazio=8), "molla", ok), spazio=14)
+        p = pila(testo(t("before_you_start"), "grande"),
+                 testo(t("free_test_version_without_warranty_it")),
+                 (scorri(v, "condizioni"),), fila((pila(si, clausole, stat, spazio=8),), ok, spazio=16), spazio=14)
         p.set_border_width(26)
         return p
 
     def avviso_in_riga(self):
         if not self.nota:
             return None
-        return fila(icona("avviso", self.colore("pericolo"), 20), testo(self.nota, "pericolo"), "molla", bottone(t("Ho capito", "Got it"), self.togli_nota))
+        return fila(icona("avviso", self.colore("pericolo"), 20), testo(self.nota, "pericolo"), "molla", bottone(t("got_it"), self.togli_nota))
 
     def togli_nota(self):
         self.nota = None
@@ -477,13 +486,13 @@ class App(Gtk.Window):
     def segno_guasto(self, d, corto=False):
         n = d.get("settori_danneggiati")
         if d.get("smart_buono") is False:
-            s = t("disco in guasto", "disk failing")
+            s = t("disk_failing")
         elif n:
-            s = t(f"{n} settori danneggiati", f"{n} bad sectors") if n > 1 else t("1 settore danneggiato", "1 bad sector")
+            s = t("bad_sectors_2", n=n) if n > 1 else t("1_bad_sector")
         else:
             return None
         if corto:
-            s = t("in guasto", "failing") if d["smart_buono"] is False else t(f"{n} settori", f"{n} sectors")
+            s = t("failing") if d["smart_buono"] is False else t("sectors", n=n)
         w = fila(icona("avviso", self.colore("giallo_testo"), 15), Gtk.Label(label=s), spazio=5, c="guasto")
         w.set_valign(Gtk.Align.CENTER)
         return w
@@ -493,9 +502,9 @@ class App(Gtk.Window):
         classi(r, "riga", "scelta" if scelto else "")
         if "immagini" in d:
             nome = d["nome"] or d["dev"].replace("/dev/", "")
-            sotto = t(f"{grande(d['liberi'])} liberi", f"{grande(d['liberi'])} free") + f", {t('rete', 'network') if d['fs'] == 'cifs' else nome_fs(d['fs'])}"
+            sotto = t("free", liberi=grande(d['liberi'])) + f", {t("network") if d['fs'] == 'cifs' else nome_fs(d['fs'])}"
         elif "luogo" in d:
-            nome, sotto = d["file"], t(f"disco da {grande(d['byte'])}, file da {grande(d['occupa'])}", f"{grande(d['byte'])} disk, {grande(d['occupa'])} file")
+            nome, sotto = d["file"], t("disk_file", byte=grande(d['byte']), occupa=grande(d['occupa']))
         else:
             nome, sotto = self.nome_unico(d), self.sotto(d)
         r.add(fila(icona(self.icona_di(d), self.colore("collegamento"), 24), (pila(testo(nome, "forte", avvolgi=False), testo(sotto, "tenue piccolo", avvolgi=False), spazio=1),), self.segno_guasto(d), spazio=10))
@@ -509,7 +518,7 @@ class App(Gtk.Window):
         if attesa:
             g = Gtk.Spinner()
             g.start()
-            return fila(g, testo(t("Cerco i dischi...", "Looking for disks..."), "tenue"))
+            return fila(g, testo(t("looking_for_disks"), "tenue"))
         if not voci:
             return testo(vuoto, "tenue")
         # Un pulsante nascosto tiene il gruppo quando nulla è ancora scelto.
@@ -568,7 +577,7 @@ class App(Gtk.Window):
         b = pila(spazio=5)
         for p in self.orig["partizioni"]:
             u = self.dett.get(p["dev"], {}).get("usati")
-            s = t("Avvio (EFI)", "Boot (EFI)") if p["efi"] else p["nome"] or t(f"Partizione {p['n']}", f"Partition {p['n']}")
+            s = t("boot_efi") if p["efi"] else p["nome"] or t("partition", n=p['n'])
             c = Gtk.CheckButton()
             c.set_name("p-" + p["dev"])
             c.add(fila((testo(f"{s}, {nome_fs(p['fs'])}", avvolgi=False),),
@@ -585,27 +594,25 @@ class App(Gtk.Window):
             self.ridisegna()
 
     def colonna_o(self):
-        titoli = {"disco": t("Da questo disco", "From this disk"), "crea": t("Da questo disco", "From this disk"),
-                  "ripristina": t("Da questa immagine", "From this image"), "partizioni": t("Da questa partizione", "From this partition")}
+        titoli = {"disco": t("from_this_disk"), "crea": t("from_this_disk"),
+                  "ripristina": t("from_this_image"), "partizioni": t("from_this_partition")}
         attesa = self.luoghi is None if self.op == "ripristina" else self.dischi is None
-        vuoto = t("Nessuna immagine trovata. Collega il disco USB che la contiene e premi Aggiorna, oppure apri una cartella di rete.",
-                  "No image found. Plug in the USB disk that holds it and press Refresh, or open a network folder.") if self.op == "ripristina" else t("Nessun disco trovato.", "No disk found.")
+        vuoto = t("no_image_found_plug_in_the") if self.op == "ripristina" else t("no_disk_found")
         giu = None
         if self.orig and self.orig.get("partizioni"):
             giu = pila(self.barra_parti(self.pezzi(self.orig), self.orig["byte"]), self.righe_parti(), spazio=8)
-        cima = fila((testo(titoli[self.op], "titolo"),), bottone(t("Aggiorna", "Refresh"), self.cerca_dischi, "voce", nome="aggiorna", figlio=icona("aggiorna", self.colore("tenue"), 18)))
+        cima = fila((testo(titoli[self.op], "titolo"),), bottone(t("refresh"), self.cerca_dischi, "voce", nome="aggiorna", figlio=icona("aggiorna", self.colore("tenue"), 18)))
         cima.set_size_request(-1, 38)
         return pila(cima, (scorri(self.elenco(self.origini(), self.orig, self.scegli_o, attesa, vuoto), "s-o"),), giu,
                     self.bottone_rete() if self.op == "ripristina" else None, spazio=10, c="carta")
 
     def colonna_d(self):
-        titoli = {"disco": t("A questo disco", "To this disk"), "ripristina": t("A questo disco", "To this disk"),
-                  "crea": t("Salva qui", "Save here"), "partizioni": t("A questa partizione", "To this partition")}
+        titoli = {"disco": t("to_this_disk"), "ripristina": t("to_this_disk"),
+                  "crea": t("save_here"), "partizioni": t("to_this_partition")}
         attesa = self.luoghi is None if self.op == "crea" else self.dischi is None
         voci = self.destinazioni()
-        vuoto = t("Collega un disco USB formattato NTFS, exFAT o ext4 e premi Aggiorna, oppure apri una cartella di rete.",
-                  "Plug in a USB disk formatted as NTFS, exFAT or ext4 and press Refresh, or open a network folder.") if self.op == "crea" else \
-            t("Collega un altro disco e premi Aggiorna.", "Plug in another disk and press Refresh.")
+        vuoto = t("plug_in_a_usb_disk_formatted") if self.op == "crea" else \
+            t("plug_in_another_disk_and_press")
         giu = None
         if self.op == "crea":
             giu = self.bottone_rete()
@@ -613,7 +620,7 @@ class App(Gtk.Window):
             barra = None
             if self.orig and self.orig.get("partizioni"):
                 barra = pila(self.barra_parti(self.pezzi(self.orig, self.dest["byte"]), self.dest["byte"]),
-                             testo(t("Come sarà dopo la copia.", "How it will look after the copy."), "tenue piccolo"), spazio=5)
+                             testo(t("how_it_will_look_after_the"), "tenue piccolo"), spazio=5)
             giu = pila(barra, self.cancella(), spazio=8)
         cima = fila((testo(titoli[self.op], "titolo"),))
         cima.set_size_request(-1, 38)
@@ -621,14 +628,14 @@ class App(Gtk.Window):
 
     def cancella(self):
         n = self.nome_unico(self.dest)
-        return fila(icona("avviso", self.colore("pericolo"), 19), (testo(larga=24 if self.vista == "av" else None, c="pericolo", s=t(f"Tutto ciò che c'è su {n} verrà cancellato.", f"Everything on {n} will be erased.")),))
+        return fila(icona("avviso", self.colore("pericolo"), 19), (testo(larga=24 if self.vista == "av" else None, c="pericolo", s=t("everything_on_will_be_erased", n=n)),))
 
     def bottone_rete(self):
-        return bottone(t("Apri una cartella di rete", "Open a network folder"), self.chiedi_rete, nome="rete")
+        return bottone(t("open_a_network_folder"), self.chiedi_rete, nome="rete")
 
     def scelta(self, attr, valore, scritta, gruppo, sotto=None):
         r = Gtk.RadioButton.new_from_widget(gruppo)
-        r.add(pila(testo(scritta, "forte" if sotto else ""), testo(sotto, "tenue piccolo") if sotto else None, spazio=1))
+        r.add(pila(testo(scritta, "forte" if sotto else "", larga=24 if self.vista == "av" else None), testo(sotto, "tenue piccolo") if sotto else None, spazio=1))
         r.set_name(attr + valore)
         r.set_active(getattr(self, attr) == valore)
 
@@ -640,7 +647,8 @@ class App(Gtk.Window):
         return r
 
     def spunta(self, chiave, scritta):
-        c = Gtk.CheckButton(label=scritta)
+        c = Gtk.CheckButton()
+        c.add(testo(scritta, larga=24 if self.vista == "av" and not self.corsa else None))
         c.set_name("s-" + chiave)
         c.set_active(self.opz[chiave])
 
@@ -652,7 +660,7 @@ class App(Gtk.Window):
         return c
 
     def usato(self):
-        c = Gtk.CheckButton(label=t("Solo spazio usato", "Used space only"))
+        c = Gtk.CheckButton(label=t("used_space_only"))
         c.set_name("s-usato")
         c.set_active(self.modo == "usato")
 
@@ -665,17 +673,17 @@ class App(Gtk.Window):
 
     def via(self):
         perche = self.ostacolo()
-        b = bottone({"crea": t("Crea l'immagine", "Create the image"), "ripristina": t("Ripristina", "Restore")}.get(self.op, t("Avvia la copia", "Start copying")), self.chiedi_conferma, "primo via", nome="via")
+        b = bottone({"crea": t("create_the_image_2"), "ripristina": t("restore")}.get(self.op, t("start_copying")), self.chiedi_conferma, "primo via", nome="via")
         b.set_sensitive(not perche)
         q = self.da_copiare()
-        s = perche or (t(f"{grande(q)} da copiare", f"{grande(q)} to copy") if q else "")
+        s = perche or (t("to_copy", q=grande(q)) if q else "")
         return b, testo(s, "tenue piccolo", 0.5, larga=28)
 
     def pagina_standard(self):
-        if self.op in ("ripara", "salute"):
-            p = self.pagina_ripara() if self.op == "ripara" else self.pagina_salute()
+        if self.op in ("ripara", "salute", "guida"):
+            p = {"ripara": self.pagina_ripara, "salute": self.pagina_salute, "guida": self.pagina_guida}[self.op]()
             p.set_border_width(18)
-            return p
+            return fila(self.lato(), (p,), spazio=0)
         frecce = fila(icona("freccia", self.colore("collegamento"), 34))
         frecce.set_valign(Gtk.Align.CENTER)
         colonne = Gtk.Box(spacing=12)
@@ -690,15 +698,15 @@ class App(Gtk.Window):
         g = Gtk.RadioButton()
         g.set_no_show_all(True)
         if self.errori == "riprova":
-            seconda = self.scelta("errori", "riprova", t("Riprova, poi continua", "Retry, then continue"), g, t("3 tentativi", "3 attempts"))
+            seconda = self.scelta("errori", "riprova", t("retry_then_continue"), g, t("3_attempts"))
         else:
-            seconda = self.scelta("errori", "fermati", t("Fermati", "Stop"), g, t("Al primo errore", "At the first error"))
-        settori = pila(testo(t("Settori danneggiati", "Bad sectors"), "forte"),
-                       fila(self.scelta("errori", "ignora", t("Ignora e continua", "Ignore and continue"), g, t("Elenca i file colpiti", "Lists affected files")), seconda, spazio=18), spazio=6)
+            seconda = self.scelta("errori", "fermati", t("stop"), g, t("at_the_first_error"))
+        settori = pila(testo(t("bad_sectors"), "forte"),
+                       fila(self.scelta("errori", "ignora", t("ignore_and_continue"), g, t("lists_affected_files")), seconda, spazio=18), spazio=6)
         griglia = Gtk.Grid(column_spacing=18, row_spacing=8, valign=Gtk.Align.CENTER)
-        opz = [self.usato(), self.spunta("verifica", t("Controlla alla fine", "Check at the end"))]
+        opz = [self.usato(), self.spunta("verifica", t("check_at_the_end"))]
         if self.op != "crea":
-            opz = [self.spunta("avviabile", t("Rendi avviabile", "Make bootable")), self.spunta("adatta", t("Adatta le partizioni", "Fit partitions"))] + opz
+            opz = [self.spunta("avviabile", t("make_bootable")), self.spunta("adatta", t("fit_partitions"))] + opz
         for i, w in enumerate(opz):
             griglia.attach(w, i % 2, i // 2, 1, 1)
         v, s = self.via()
@@ -706,28 +714,27 @@ class App(Gtk.Window):
         via.set_valign(Gtk.Align.CENTER)
         p = pila(self.avviso_in_riga(), (colonne,), fila(settori, "molla", griglia, "molla", via, spazio=12, c="carta"), spazio=12)
         p.set_border_width(16)
-        return p
+        return fila(self.lato(), (p,), spazio=0)
 
     def pagina_ripara(self):
-        b = pila(testo(t("Ripara l'avvio di un disco", "Fix the boot of a disk"), "grande"),
-                 testo(t("Serve quando un disco clonato non parte. Sistema l'avvio UEFI, attiva in Windows i driver SATA e NVMe e corregge i nomi dei dischi in Linux. I tuoi file non cambiano.",
-                         "Use it when a cloned disk does not start. It fixes UEFI boot, turns on the SATA and NVMe drivers in Windows and corrects disk names in Linux. Your files do not change.")),
+        b = pila(testo(t("fix_the_boot_of_a_disk"), "grande"),
+                 testo(t("use_it_when_a_cloned_disk")),
                  self.avviso_in_riga(),
-                 (scorri(self.elenco([d for d in self.dischi or [] if not d["avvio"] and d["partizioni"]], self.dest, self.scegli_d, self.dischi is None, t("Nessun disco trovato.", "No disk found.")), "s-r"),), spazio=12)
+                 (scorri(self.elenco([d for d in self.dischi or [] if not d["avvio"] and d["partizioni"]], self.dest, self.scegli_d, self.dischi is None, t("no_disk_found")), "s-r"),), spazio=12)
 
         def ripara():
             esito = []
 
             def arriva(r):
                 if r["tipo"] == "avvio":
-                    esito.append(t("Avvio sistemato per: ", "Boot fixed for: ") + ", ".join(r["trovati"]) + "." if r["trovati"] else t("Su questo disco non ho trovato un sistema da sistemare.", "No system to fix was found on this disk."))
+                    esito.append(t("boot_fixed_for") + ", ".join(r["trovati"]) + "." if r["trovati"] else t("no_system_to_fix_was_found"))
                 elif "testo" in r:
                     esito.append(r["testo"])
 
             def fine(_):
-                self.mostra(t("Ripara avvio", "Fix boot"), [testo("\n".join(esito))], [(t("Chiudi", "Close"), self.chiudi, "primo")])
+                self.mostra(t("fix_boot"), [testo("\n".join(esito))], [(t("close"), self.chiudi, "primo")])
             self.motore(["ripara", self.dest["dev"]], arriva, fine)
-        v = bottone(t("Ripara l'avvio", "Fix the boot"), ripara, "primo", nome="via")
+        v = bottone(t("fix_the_boot"), ripara, "primo", nome="via")
         v.set_sensitive(bool(self.dest))
         b.pack_start(fila("molla", v), False, False, 0)
         return b
@@ -739,36 +746,59 @@ class App(Gtk.Window):
             if not s and d["raid"]:
                 continue
             male = d["smart_buono"] is False or d["settori_danneggiati"]
-            stato = t("Da sostituire presto", "Replace soon") if male else t("Buono", "Good") if d["smart_buono"] else t("Il disco non lo dichiara", "Not reported by the disk")
-            dati = [(t("Settori danneggiati", "Bad sectors"), s.get("settori")), (t("Ore di lavoro", "Hours in use"), s.get("ore")),
-                    (t("Temperatura", "Temperature"), f"{s['gradi']} °C" if s.get("gradi") else None), (t("Usura", "Wear"), f"{s['usura']}%" if s.get("usura") is not None else None)]
+            stato = t("replace_soon") if male else t("good") if d["smart_buono"] else t("not_reported_by_the_disk")
+            dati = [(t("bad_sectors"), s.get("settori")), (t("hours_in_use"), s.get("ore")),
+                    (t("temperature"), f"{s['gradi']} °C" if s.get("gradi") else None), (t("wear"), f"{s['usura']}%" if s.get("usura") is not None else None)]
             righe.pack_start(fila(icona(self.icona_di(d), self.colore("collegamento"), 28),
                                   (pila(testo(self.descrivi(d), "forte"), testo(self.sotto(d), "tenue piccolo"), spazio=1),),
                                   *[pila(testo(a, "tenue piccolo"), testo(str(v), "forte"), spazio=1) for a, v in dati if v is not None],
-                                  testo(stato, "pericolo" if male else "forte"), spazio=22, c="carta"), False, False, 0)
-        return pila(testo(t("Salute dei dischi", "Disk health"), "grande"),
-                    testo(t("Sono i dati SMART che ogni disco dichiara di sé. Se ci sono settori danneggiati, copia subito i dati.", "This is the SMART data each disk reports about itself. If there are bad sectors, copy the data right away.")),
+                                  testo(("! " if male else "✓ " if d["smart_buono"] else "") + stato, "pericolo" if male else "buono" if d["smart_buono"] else "tenue"), spazio=22, c="carta"), False, False, 0)
+        return pila(testo(t("disk_health"), "grande"),
+                    testo(t("this_is_the_smart_data_each")),
                     (scorri(righe, "s-s"),), spazio=12)
+
+    def pagina_guida(self):
+        """Guida e video: lo spazio per il video c'è sempre, la guida breve funziona senza Internet."""
+        video = pila("molla", icona("guida", "#5BB8FF", 64), testo(t("video_coming_soon"), "titolo", 0.5), testo(t("video_note"), "piccolo", 0.5, larga=44), "molla", spazio=10, c="video")
+        video.set_size_request(400 if self.stretta else 512, 225 if self.stretta else 288)
+        video.set_valign(Gtk.Align.START)
+        passi = pila(testo(t("getting_started"), "titolo"), *[testo(f"{i}. " + t(f"guide_step_{i}"), "") for i in range(1, 6)], spazio=8, c="carta")
+        aiuto = pila(testo(t("support"), "titolo"), testo("support@wolmuti.com", "forte"), testo(t("support_note")), testo(t("manual_note"), "tenue"), spazio=6, c="carta")
+        info = pila(testo(t("about"), "titolo"), testo(f"Wolmuti Clone {VERSIONE}", "forte"), testo("© 2026 Fly System di Toto Alex – wolmuti", "tenue"), testo(t("trademarks"), "tenue piccolo"),
+                    fila(bottone(t("licence"), lambda: self.leggi(t("licence"), lingue.condizioni()), nome="licenza"), bottone(t("components"), self.leggi_componenti, nome="componenti"), spazio=10), spazio=8, c="carta")
+        corpo = pila(fila(video, (passi,), spazio=14), fila((aiuto,), (info,), spazio=14), spazio=14)
+        return pila(testo(t("guide_and_video"), "grande"), (scorri(corpo, "s-g"),), spazio=12)
+
+    def leggi(self, titolo, scritto):
+        v = Gtk.TextView(editable=False, cursor_visible=False, wrap_mode=Gtk.WrapMode.WORD_CHAR, left_margin=12, right_margin=12, top_margin=10, bottom_margin=10)
+        v.get_buffer().set_text(scritto)
+        s = scorri(v, "s-leggi")
+        s.set_size_request(760, 430)
+        self.mostra(titolo, [s], [(t("close"), self.chiudi, "primo")])
+
+    def leggi_componenti(self):
+        f = next((f for f in (os.path.join(QUI, "COMPONENTI.txt"), os.path.join(QUI, "../COMPONENTI.txt")) if os.path.isfile(f)), None)
+        self.leggi(t("components"), open(f, encoding="utf-8").read() if f else t("components_missing"))
 
     # ------------------------------------------------------------ vista avanzata
 
     def lato(self):
-        icone = {"disco": "disco", "partizioni": "raid", "crea": "file", "ripristina": "usb", "ripara": "fatto", "salute": "avviso"}
+        icone = {"disco": "disco", "partizioni": "raid", "crea": "file", "ripristina": "usb", "ripara": "fatto", "salute": "avviso", "guida": "guida"}
         b = pila(spazio=4, c="lato")
         for o, v in TESTI.items():
-            att = o == self.op
-            s = t(*v[2:])
+            att, s = o == self.op, t(v[0 if self.vista == "std" and v[0] else 1])
+            if self.vista == "std" and not v[0]:
+                continue
             w = bottone(s, lambda o=o: self.vai(o), "voce" + (" attiva" if att else ""), figlio=fila(icona(icone[o], self.colore("collegamento" if att else "tenue"), 19), None if self.stretta else testo(s, avvolgi=False), spazio=10))
             w.set_sensitive(not self.corsa)
             b.pack_start(w, False, False, 0)
         if not self.stretta:
-            b.pack_end(testo(t("Prova gratuita, senza garanzie", "Free trial, no warranty") + f"\nsupport@wolmuti.com\n{VERSIONE}", "tenue piccolo"), False, False, 0)
             b.set_size_request(196, -1)
         return b
 
     def tabella(self):
         g = classi(Gtk.Grid(), "tabella")
-        capi = [t("Dispositivo", "Device"), t("Tipo", "Type"), t("Formato", "Format"), t("Grandezza", "Size"), t("Usati", "Used"), "SMART", t("Da", "From"), t("A", "To")]
+        capi = [t("device"), t("type"), t("format"), t("size"), t("used"), "SMART", t("from"), t("to")]
         for i, c in enumerate(capi):
             w = classi(Gtk.Label(label=c, xalign=0), "capo cella")
             w.set_hexpand(i == 0)
@@ -799,19 +829,19 @@ class App(Gtk.Window):
                     r = Gtk.RadioButton.new_from_widget(gr)
                     r.set_active(bool(scelto) and scelto["dev"] == dev)
                     r.set_name(pre + dev)
-                    r.get_accessible().set_name((t("Origine ", "Source ") if i == 0 else t("Destinazione ", "Destination ")) + dev)
+                    r.get_accessible().set_name((t("source_2") if i == 0 else t("destination")) + dev)
                     r.connect("toggled", lambda w, f=fai, d=quali[dev]: w.get_active() and not self.disegno and f(d))
                     b.pack_start(r, False, False, 0)
                 g.attach(b, 6 + i, y, 1, 1)
             y += 1
         if self.op == "ripristina":
             for d in origini.values():
-                riga([d["file"], t("immagine", "image"), "qcow2", grande(d["byte"]), grande(d["occupa"]), ""], True, d["dev"])
+                riga([d["file"], t("image"), "qcow2", grande(d["byte"]), grande(d["occupa"]), ""], True, d["dev"])
         for d in self.dischi or []:
             if d["avvio"]:
                 continue
-            salute = self.segno_guasto(d, True) or (t("Buono", "Good") if d["smart_buono"] else "")
-            riga([testo(self.nome_unico(d), "forte", avvolgi=False), "RAID" if d["raid"] else bus(d), {"gpt": "GPT", "dos": "MBR"}.get(d["tabella"], d["tabella"] or (nome_fs(d["fs"]) if d["fs"] else t("vuoto", "empty"))), grande(d["byte"]), "", salute], True, d["dev"])
+            salute = self.segno_guasto(d, True) or (t("good") if d["smart_buono"] else "")
+            riga([testo(self.nome_unico(d), "forte", avvolgi=False), "RAID" if d["raid"] else bus(d), {"gpt": "GPT", "dos": "MBR"}.get(d["tabella"], d["tabella"] or (nome_fs(d["fs"]) if d["fs"] else t("empty"))), grande(d["byte"]), "", salute], True, d["dev"])
             for p in d["partizioni"]:
                 x = self.dett.get(p["dev"], {})
                 nome = testo("     " + p["dev"].replace("/dev/", "") + (f", {p['nome']}" if p["nome"] else ""), avvolgi=False)
@@ -819,12 +849,12 @@ class App(Gtk.Window):
         if self.op == "crea":
             for l in self.luoghi or []:
                 if l["fs"] == "cifs":
-                    riga([l["dev"], t("rete", "network"), "SMB", grande(l["byte"]), grande(l["byte"] - l["liberi"]), ""], True, l["dev"])
+                    riga([l["dev"], t("network"), "SMB", grande(l["byte"]), grande(l["byte"] - l["liberi"]), ""], True, l["dev"])
         return g
 
     def pagina_avanzata(self):
-        if self.op in ("ripara", "salute"):
-            p = self.pagina_ripara() if self.op == "ripara" else self.pagina_salute()
+        if self.op in ("ripara", "salute", "guida"):
+            p = {"ripara": self.pagina_ripara, "salute": self.pagina_salute, "guida": self.pagina_guida}[self.op]()
             p.set_border_width(18)
             return fila(self.lato(), (p,), spazio=0)
         aspetta = self.dischi is None or (self.op in ("crea", "ripristina") and self.luoghi is None)
@@ -832,34 +862,34 @@ class App(Gtk.Window):
         mappe = None
         if self.orig and self.orig.get("partizioni") and self.op in ("disco", "crea"):
             o = self.pezzi(self.orig)
-            mappe = pila(testo(t("Origine", "Source"), "tenue piccolo"), self.barra_parti(o, self.orig["byte"], 24), spazio=5)
+            mappe = pila(testo(t("source"), "tenue piccolo"), self.barra_parti(o, self.orig["byte"], 24), spazio=5)
             if self.op == "disco":
                 mappe.pack_start(self.righe_parti(), False, False, 0)
                 if self.dest:
-                    mappe.pack_start(testo(t("Destinazione dopo la copia", "Destination after the copy"), "tenue piccolo"), False, False, 0)
+                    mappe.pack_start(testo(t("destination_after_the_copy"), "tenue piccolo"), False, False, 0)
                     mappe.pack_start(self.barra_parti(self.pezzi(self.orig, self.dest["byte"]), self.dest["byte"], 24), False, False, 0)
-        cima = fila((testo(t(*TESTI[self.op][2:]), "titolo"),), self.bottone_rete() if self.op in ("crea", "ripristina") else None,
-                    bottone(t("Aggiorna", "Refresh"), self.cerca_dischi, nome="aggiorna"))
+        cima = fila((testo(t(TESTI[self.op][1]), "titolo"),), self.bottone_rete() if self.op in ("crea", "ripristina") else None,
+                    bottone(t("refresh"), self.cerca_dischi, nome="aggiorna"))
         mezzo = pila(cima, self.avviso_in_riga(), (scorri(centro, "s-t", True),), mappe, spazio=12)
         mezzo.set_border_width(16)
         g1, g2 = Gtk.RadioButton(), Gtk.RadioButton()
         for g in (g1, g2):
             g.set_no_show_all(True)
-        copia = [self.spunta("verifica", t("Controllo finale", "Final check")), self.spunta("spegni", t("Spegni al termine", "Shut down when done"))]
+        copia = [self.spunta("verifica", t("final_check")), self.spunta("spegni", t("shut_down_when_done"))]
         if self.op in ("disco", "ripristina"):
-            copia = [self.spunta("avviabile", t("Rendi avviabile (BIOS e UEFI)", "Make bootable (BIOS and UEFI)")), self.spunta("adatta", t("Adatta le partizioni", "Fit partitions")),
-                     self.spunta("nuovi_id", t("Nuovi identificativi disco", "New disk identifiers"))] + copia
+            copia = [self.spunta("avviabile", t("make_bootable_bios_and_uefi")), self.spunta("adatta", t("fit_partitions")),
+                     self.spunta("nuovi_id", t("new_disk_identifiers"))] + copia
         elif self.op == "partizioni":
-            copia = [self.spunta("adatta", t("Allarga il file system", "Grow the file system"))] + copia
+            copia = [self.spunta("adatta", t("grow_the_file_system"))] + copia
         v, s = self.via()
-        opzioni = pila(testo(t("Settori danneggiati", "Bad sectors"), "forte"),
-                       self.scelta("errori", "ignora", t("Ignora e continua", "Ignore and continue"), g1),
-                       self.scelta("errori", "riprova", t("Riprova 3 volte, poi continua", "Retry 3 times, then continue"), g1),
-                       self.scelta("errori", "fermati", t("Fermati al primo errore", "Stop at the first error"), g1),
-                       Gtk.Box(), testo(t("Lettura", "Reading"), "forte"),
-                       self.scelta("modo", "usato", t("Solo spazio usato", "Used space only"), g2),
-                       self.scelta("modo", "settori", t("Settore per settore", "Sector by sector"), g2),
-                       Gtk.Box(), testo(t("Opzioni", "Options"), "forte"), *copia, spazio=7)
+        opzioni = pila(testo(t("bad_sectors"), "forte"),
+                       self.scelta("errori", "ignora", t("ignore_and_continue"), g1),
+                       self.scelta("errori", "riprova", t("retry_3_times_then_continue"), g1),
+                       self.scelta("errori", "fermati", t("stop_at_the_first_error"), g1),
+                       Gtk.Box(), testo(t("reading"), "forte"),
+                       self.scelta("modo", "usato", t("used_space_only"), g2),
+                       self.scelta("modo", "settori", t("sector_by_sector"), g2),
+                       Gtk.Box(), testo(t("options"), "forte"), *copia, spazio=7)
         pannello = pila((scorri(opzioni, "s-op"),), self.cancella() if self.dest and self.op != "crea" else None, v, s, spazio=9, c="pannello")
         pannello.set_size_request(250, -1)
         return fila(self.lato(), (mezzo,), pannello, spazio=0)
@@ -891,10 +921,10 @@ class App(Gtk.Window):
 
     def chiedi_spegni(self):
         if self.corsa and self.corsa["stato"] in ("corre", "pausa"):
-            self.mostra(t("La copia è ancora in corso", "The copy is still running"), [testo(t("Interrompila prima di spegnere.", "Stop it before shutting down."))], [(t("Chiudi", "Close"), self.chiudi, "")])
+            self.mostra(t("the_copy_is_still_running"), [testo(t("stop_it_before_shutting_down"))], [(t("close"), self.chiudi, "")])
             return
-        self.mostra(t("Spegnere il computer?", "Shut down the computer?"), [testo(t("Togli poi la chiavetta, così parte il disco.", "Then remove the USB stick, so the disk starts."))],
-                    [(t("Annulla", "Cancel"), self.chiudi, ""), (t("Riavvia", "Restart"), lambda: self.sistema("reboot"), ""), (t("Spegni", "Shut down"), lambda: self.sistema("poweroff"), "primo")])
+        self.mostra(t("shut_down_the_computer"), [testo(t("then_remove_the_usb_stick_so"))],
+                    [(t("cancel"), self.chiudi, ""), (t("restart"), lambda: self.sistema("reboot"), ""), (t("shut_down"), lambda: self.sistema("poweroff"), "primo")])
 
     def sistema(self, cosa):
         if os.environ.get("UCLONE_MOTORE"):
@@ -918,14 +948,14 @@ class App(Gtk.Window):
             posto = "//" + v.pop("posto").replace("\\", "/").strip("/")
             self.rete = v
             self.chiudi()
-            self.nota = t("Mi collego alla rete...", "Connecting to the network...")
+            self.nota = t("connecting_to_the_network")
             self.ridisegna()
             self.nota = None
             self.cerca_luoghi(posto)
-        d = self.mostra(t("Apri una cartella di rete", "Open a network folder"),
-                        [testo(t("Funziona con le cartelle condivise di Windows e dei NAS, con il cavo di rete collegato.", "Works with Windows and NAS shared folders, with the network cable plugged in."), "tenue"),
-                         campo("posto", t("Cartella, per esempio //192.168.1.10/copie", "Folder, for example //192.168.1.10/copies")), campo("UCLONE_UTENTE", t("Nome utente", "User name")), campo("UCLONE_PASSWORD", "Password", True)],
-                        [(t("Annulla", "Cancel"), self.chiudi, ""), (t("Apri", "Open"), apri, "primo")])
+        d = self.mostra(t("open_a_network_folder"),
+                        [testo(t("works_with_windows_and_nas_shared"), "tenue"),
+                         campo("posto", t("folder_for_example_192_168_1")), campo("UCLONE_UTENTE", t("user_name")), campo("UCLONE_PASSWORD", t("password"), True)],
+                        [(t("cancel"), self.chiudi, ""), (t("open"), apri, "primo")])
         campi["posto"].grab_focus()
         return d
 
@@ -958,29 +988,28 @@ class App(Gtk.Window):
         caso = None if sicuro else self.forse_scambiati()
         if caso:
             nomi = self.nome_unico(o), self.nome_unico(d)
-            return self.mostra(t("Hai scambiato i dischi?", "Did you swap the disks?"),
-                               [testo(t(f"{nomi[0]}, da copiare, {'è vuoto' if caso == 'vuoto' else 'è quasi vuoto'}.", f"{nomi[0]}, the one to copy, {'is empty' if caso == 'vuoto' else 'is almost empty'}.")),
-                                testo(t(f"{nomi[1]}, che verrebbe cancellato, contiene dati.", f"{nomi[1]}, which would be erased, contains data."), "guasto")],
-                               [(t("Annulla", "Cancel"), self.chiudi, ""), (t("Copia lo stesso", "Copy anyway"), lambda: self.chiedi_conferma(True), ""), (t("Scambiali", "Swap them"), self.scambia, "primo")])
+            return self.mostra(t("did_you_swap_the_disks"),
+                               [testo(t("source_is_empty" if caso == "vuoto" else "source_is_almost_empty", nome=nomi[0])),
+                                testo(t("which_would_be_erased_contains_data", nome=nomi[1]), "guasto")],
+                               [(t("cancel"), self.chiudi, ""), (t("copy_anyway"), lambda: self.chiedi_conferma(True), ""), (t("swap_them"), self.scambia, "primo")])
         avvisi = []
         if o.get("smart_buono") is False or o.get("settori_danneggiati"):
-            avvisi.append(t("Il disco di origine è danneggiato: leggerlo può peggiorarlo. Se i dati sono preziosi, prima senti un laboratorio.",
-                            "The source disk is damaged: reading it can make it worse. If the data is precious, contact a laboratory first."))
+            avvisi.append(t("the_source_disk_is_damaged_reading"))
         if d.get("smart_buono") is False or d.get("settori_danneggiati"):
-            avvisi.append(t("Anche il disco di destinazione ha problemi: meglio usarne un altro.", "The destination disk has problems too: better use another one."))
+            avvisi.append(t("the_destination_disk_has_problems_too"))
         if any(p["fs"] in ("BitLocker", "crypto_LUKS") for p in o.get("partizioni", [])):
-            avvisi.append(t("C'è una partizione cifrata: la copio per intero, senza ridimensionarla. Tieni pronta la chiave di ripristino.", "There is an encrypted partition: it is copied in full, without resizing. Keep the recovery key ready."))
+            avvisi.append(t("there_is_an_encrypted_partition_it"))
         figli = [testo(w, "guasto") for w in avvisi]
         if self.op == "crea":
             e = Gtk.Entry()
             e.set_text((self.descrivi(o) + time.strftime(" %Y-%m-%d")).replace("/", "-"))
-            figli = [testo(t("Nome dell'immagine", "Image name"), "forte"), e] + figli
-            return self.mostra(t("Creare l'immagine?", "Create the image?"), figli, [(t("Annulla", "Cancel"), self.chiudi, ""), (t("Crea", "Create"), lambda: self.parti(e.get_text().strip()), "primo")])
+            figli = [testo(t("image_name"), "forte"), e] + figli
+            return self.mostra(t("create_the_image"), figli, [(t("cancel"), self.chiudi, ""), (t("create"), lambda: self.parti(e.get_text().strip()), "primo")])
         dentro = [nome_fs(p["fs"]) + (f" «{p['nome']}»" if p["nome"] else "") + ", " + grande(p["byte"]) for p in d.get("partizioni", []) if p["fs"]] or ([nome_fs(d["fs"])] if d.get("fs") else [])
-        figli = [testo(t("Stai per cancellare per sempre tutto ciò che c'è su:", "You are about to permanently erase everything on:")),
-                 fila(icona(self.icona_di(d), self.colore("collegamento"), 28), (pila(testo(self.nome_unico(d), "forte"), testo(self.sotto(d) + (f", {t('seriale', 'serial')} {d['seriale']}" if d.get("seriale") else ""), "tenue piccolo"), spazio=1),), c="riga"),
-                 testo(t("Contiene: ", "It contains: ") + "; ".join(dentro[:5]) + "." if dentro else t("Risulta vuoto.", "It looks empty."))] + figli
-        return self.mostra(t("Confermi la copia?", "Confirm the copy?"), figli, [(t("Annulla", "Cancel"), self.chiudi, ""), (t("Cancella e copia", "Erase and copy"), self.parti, "rosso")])
+        figli = [testo(t("you_are_about_to_permanently_erase")),
+                 fila(icona(self.icona_di(d), self.colore("collegamento"), 28), (pila(testo(self.nome_unico(d), "forte"), testo(self.sotto(d) + (f", {t("serial")} {d['seriale']}" if d.get("seriale") else ""), "tenue piccolo"), spazio=1),), c="riga"),
+                 testo(t("it_contains") + "; ".join(dentro[:5]) + "." if dentro else t("it_looks_empty"))] + figli
+        return self.mostra(t("confirm_the_copy"), figli, [(t("cancel"), self.chiudi, ""), (t("erase_and_copy"), self.parti, "rosso")])
 
     # ------------------------------------------------------------ copia in corso
 
@@ -994,6 +1023,10 @@ class App(Gtk.Window):
         else:
             args = ["clona", o["dev"], d["dev"], "--anche-vuoto"]
         args += ["--errori", self.errori, "--modo", self.modo, "--conferma"]
+        for x, k in ((o, "origine"), (d, "destinazione")):
+            x = x.get("disco") or x
+            if "seriale" in x:
+                args += [f"--impronta-{k}={x['seriale'] or ''}:{x['byte']}"]
         for k, v in (("adatta", "--no-adatta"), ("avviabile", "--no-avviabile"), ("verifica", "--no-verifica")):
             if not self.opz[k]:
                 args.append(v)
@@ -1037,7 +1070,7 @@ class App(Gtk.Window):
         c["stato"] = "fatta" if c["fine"] and codice == 0 else "ferma" if c.get("fermata") else "errore"
         self.ridisegna()
         if self.opz["spegni"] and c["stato"] == "fatta":
-            self.mostra(t("Copia finita", "Copy finished"), [testo(t("Il computer si spegne tra 30 secondi.", "The computer shuts down in 30 seconds."))], [(t("Non spegnere", "Do not shut down"), self.non_spegnere, "")])
+            self.mostra(t("copy_finished"), [testo(t("the_computer_shuts_down_in_30"))], [(t("do_not_shut_down"), self.non_spegnere, "")])
             self.timer = GLib.timeout_add_seconds(30, lambda: self.sistema("poweroff") and False)
 
     def non_spegnere(self):
@@ -1095,7 +1128,7 @@ class App(Gtk.Window):
         perc = 100 if c["stato"] == "fatta" else min(int(100 * fatti / tot), 100) if tot else 0
         resta = (tot - fatti) / vel if vel and tot else None
         return {"perc": f"{perc}%", "copiati": su(fatti, tot) if tot else "...",
-                "velocita": grande(vel) + "/s" if vel else "...", "resta": durata(resta) if c["stato"] == "corre" else t("in pausa", "paused") if c["stato"] == "pausa" else "...",
+                "velocita": grande(vel) + "/s" if vel else "...", "resta": durata(resta) if c["stato"] == "corre" else t("paused") if c["stato"] == "pausa" else "...",
                 "saltati": str((c["fine"] or u).get("saltati", 0)), "frazione": perc / 100}
 
     def aggiorna_corsa(self):
@@ -1114,10 +1147,10 @@ class App(Gtk.Window):
     def comandi(self):
         c = self.corsa
         if c["stato"] in ("corre", "pausa"):
-            return fila(self.spunta("spegni", t("Spegni il computer al termine", "Shut down the computer when done")), "molla",
-                        bottone(t("Pausa", "Pause") if c["stato"] == "corre" else t("Riprendi", "Resume"), self.pausa, nome="pausa"), bottone(t("Interrompi", "Stop"), self.chiedi_ferma, nome="ferma"), spazio=10)
-        return fila("molla", bottone(t("Salva il rapporto", "Save the report"), self.chiedi_rapporto, nome="rapporto"), bottone(t("Nuova copia", "New copy"), self.nuova, nome="nuova"),
-                    bottone(t("Spegni o riavvia", "Shut down or restart"), self.chiedi_spegni, "primo", nome="esci"), spazio=10)
+            return fila(self.spunta("spegni", t("shut_down_the_computer_when_done")), "molla",
+                        bottone(t("pause") if c["stato"] == "corre" else t("resume"), self.pausa, nome="pausa"), bottone(t("stop_2"), self.chiedi_ferma, nome="ferma"), spazio=10)
+        return fila("molla", bottone(t("save_the_report"), self.chiedi_rapporto, nome="rapporto"), bottone(t("new_copy"), self.nuova, nome="nuova"),
+                    bottone(t("shut_down_or_restart"), self.chiedi_spegni, "primo", nome="esci"), spazio=10)
 
     def pagina_corsa(self):
         c = self.corsa
@@ -1134,9 +1167,9 @@ class App(Gtk.Window):
                 ultimo = i == len(c["passi"][-6:]) - 1
                 passi.pack_start(fila(icona("freccia" if ultimo else "fatto", self.colore("collegamento"), 19), testo(s, "forte" if ultimo else ""), spazio=10), False, False, 0)
             quadri = Gtk.Box(spacing=12, homogeneous=True)
-            for a, k in ((t("Copiati", "Copied"), "copiati"), (t("Velocità", "Speed"), "velocita"), (t("Tempo rimasto", "Time left"), "resta"), (t("Settori saltati", "Skipped sectors"), "saltati")):
+            for a, k in ((t("copied"), "copiati"), (t("speed"), "velocita"), (t("time_left"), "resta"), (t("skipped_sectors"), "saltati")):
                 quadri.pack_start(self.riquadro(a, k), True, True, 0)
-            ora = testo(c["passi"][-1] if c["passi"] else t("Preparo la copia", "Getting ready"), "titolo")
+            ora = testo(c["passi"][-1] if c["passi"] else t("getting_ready"), "titolo")
             ora.set_valign(Gtk.Align.CENTER)
             p = pila(dove, fila(perc, ora, spazio=20), barra, quadri, passi, "molla", self.comandi(), spazio=14)
             p.set_border_width(26)
@@ -1145,7 +1178,7 @@ class App(Gtk.Window):
     def pagina_corsa_avanzata(self, dove):
         c = self.corsa
         quadri = Gtk.Box(spacing=8, homogeneous=True)
-        for a, k in ((t("Avanzamento", "Progress"), "perc"), (t("Copiati", "Copied"), "copiati"), (t("Velocità", "Speed"), "velocita"), (t("Tempo rimasto", "Time left"), "resta"), (t("Settori saltati", "Skipped"), "saltati")):
+        for a, k in ((t("progress"), "perc"), (t("copied"), "copiati"), (t("speed"), "velocita"), (t("time_left"), "resta"), (t("skipped"), "saltati")):
             quadri.pack_start(self.riquadro(a, k), True, True, 0)
         colori = {"v": self.colore("fondo"), "d": self.colore("linea"), "c": "#2B95E5", "g": "#F08C00"}
         mappa = self.vivi["mappa"] = Gtk.DrawingArea()
@@ -1173,8 +1206,8 @@ class App(Gtk.Window):
             q.set_size_request(13, 13)
             q.connect("draw", lambda w, cr: (cr.set_source_rgb(*linea), cr.paint(), cr.set_source_rgb(*rgb(colori[k])), cr.rectangle(1, 1, 11, 11), cr.fill()) and False)
             return fila(q, testo(s, "tenue piccolo"), spazio=6)
-        legenda = fila(voce("c", t("copiato", "copied")), voce("g", t("illeggibile, saltato", "unreadable, skipped")), voce("d", t("da copiare", "to copy")), voce("v", t("spazio vuoto", "empty space")), spazio=18)
-        p = pila(fila(testo(c["passi"][-1] if c["passi"] else t("Preparo la copia", "Getting ready"), "titolo"), "molla", dove), quadri, pila((mappa,), legenda, spazio=10, c="carta"), (self.vista_registro(),), self.comandi(), spazio=12)
+        legenda = fila(voce("c", t("copied_2")), voce("g", t("unreadable_skipped")), voce("d", t("to_copy_2")), voce("v", t("empty_space")), spazio=18)
+        p = pila(fila(testo(c["passi"][-1] if c["passi"] else t("getting_ready"), "titolo"), "molla", dove), quadri, pila((mappa,), legenda, spazio=10, c="carta"), (self.vista_registro(),), self.comandi(), spazio=12)
         p.set_border_width(16)
         return p
 
@@ -1188,26 +1221,26 @@ class App(Gtk.Window):
         c, f = self.corsa, self.corsa["fine"]
         figli = [dove]
         if c["stato"] == "fatta":
-            figli.append(testo({"crea": t("Immagine creata", "Image created")}.get(self.op, t("Il clone è pronto", "The clone is ready")), "grande"))
-            s = t(f"Copiati {grande(f['copiati'])} in {durata(f['secondi'])}.", f"Copied {grande(f['copiati'])} in {durata(f['secondi'])}.")
+            figli.append(testo({"crea": t("image_created")}.get(self.op, t("the_clone_is_ready")), "grande"))
+            s = t("copied_in", copiati=grande(f['copiati']), secondi=durata(f['secondi']))
             if f["verificato"]:
-                s += " " + t("I dati copiati sono stati riletti: corrispondono all'origine.", "The copied data was read back: it matches the source.")
+                s += " " + t("the_copied_data_was_read_back")
             if f["avvio"]:
-                s += " " + t("Avvio sistemato per: ", "Boot fixed for: ") + ", ".join(dict.fromkeys(f["avvio"])) + "."
+                s += " " + t("boot_fixed_for") + ", ".join(dict.fromkeys(f["avvio"])) + "."
             figli.append(testo(s))
             if f["saltati"]:
                 nomi = [n for x in f["file"].values() for n in x]
-                figli.append(testo(t(f"{f['saltati']} settori illeggibili sono stati saltati.", f"{f['saltati']} unreadable sectors were skipped.") + " " +
-                                   (t("Questi file sono rovinati nella copia:", "These files are damaged in the copy:") if nomi else t("Non risultano file colpiti tra quelli riconoscibili.", "No affected files were identified.")), "guasto"))
+                figli.append(testo(t("unreadable_sectors_were_skipped", saltati=f['saltati']) + " " +
+                                   (t("these_files_are_damaged_in_the") if nomi else t("no_affected_files_were_identified")), "guasto"))
                 if nomi:
                     lista = scorri(testo("\n".join(nomi)), "s-f")
                     lista.set_size_request(-1, min(20 * len(nomi) + 6, 170))
                     figli.append(pila(lista, c="carta"))
         elif c["stato"] == "ferma":
-            figli += [testo(t("Copia interrotta", "Copy stopped"), "grande"), testo(t("La destinazione è incompleta e non si può usare. L'origine non è cambiata.", "The destination is incomplete and cannot be used. The source has not changed."))]
+            figli += [testo(t("copy_stopped"), "grande"), testo(t("the_destination_is_incomplete_and_cannot"))]
         else:
-            figli += [testo(t("La copia non è riuscita", "The copy failed"), "grande"), testo(c.get("errore") or t("Il motore di copia si è fermato senza spiegazioni.", "The copy engine stopped without an explanation."), "pericolo"),
-                      testo(t("L'origine non è cambiata. Salva il rapporto e invialo a support@wolmuti.com.", "The source has not changed. Save the report and send it to support@wolmuti.com."))]
+            figli += [testo(t("the_copy_failed"), "grande"), testo(c.get("errore") or t("the_copy_engine_stopped_without_an"), "pericolo"),
+                      testo(t("the_source_has_not_changed_save"))]
         figli += [fila(icona("avviso", self.colore("giallo_testo"), 18), (testo(a),), spazio=9, c="guasto") for a in c["avvisi"]]
         figli += [(self.vista_registro(),) if self.vista == "av" else "molla", self.comandi()]
         p = pila(*figli, spazio=14)
@@ -1225,8 +1258,8 @@ class App(Gtk.Window):
         self.ridisegna()
 
     def chiedi_ferma(self):
-        self.mostra(t("Interrompere la copia?", "Stop the copy?"), [testo(t("Il disco di destinazione resterà incompleto: dovrai rifare la copia da capo.", "The destination disk will be incomplete: you will have to copy again from the start."))],
-                    [(t("Continua a copiare", "Keep copying"), self.chiudi, ""), (t("Interrompi", "Stop"), self.ferma, "rosso")])
+        self.mostra(t("stop_the_copy"), [testo(t("the_destination_disk_will_be_incomplete"))],
+                    [(t("keep_copying"), self.chiudi, ""), (t("stop_2"), self.ferma, "rosso")])
 
     def ferma(self):
         self.chiudi()
@@ -1248,7 +1281,7 @@ class App(Gtk.Window):
 
     def rapporto(self):
         c = self.corsa
-        r = [f"Universal Clone by wolmuti, {VERSIONE}", c["inizio"], ""] + c["registro"]
+        r = [f"Wolmuti Clone {VERSIONE}", c["inizio"], ""] + c["registro"]
         if c["fine"]:
             r += ["", json.dumps(c["fine"], ensure_ascii=False, indent=1)]
         return "\n".join(r) + "\n"
@@ -1257,14 +1290,14 @@ class App(Gtk.Window):
         def arriva(r):
             if r["tipo"] == "luoghi":
                 if not r["luoghi"]:
-                    self.mostra(t("Salva il rapporto", "Save the report"), [testo(t("Collega una chiavetta formattata e riprova.", "Plug in a formatted USB stick and try again."))], [(t("Chiudi", "Close"), self.chiudi, "")])
+                    self.mostra(t("save_the_report"), [testo(t("plug_in_a_formatted_usb_stick"))], [(t("close"), self.chiudi, "")])
                     return
-                lista = pila(*[bottone("", lambda l=l: salva(l), nome="rap-" + l["dev"], figlio=testo(f"{l['nome'] or l['dev']}, {nome_fs(l['fs'])}, " + t(f"{grande(l['liberi'])} liberi", f"{grande(l['liberi'])} free"))) for l in r["luoghi"][:7]], spazio=6)
-                self.mostra(t("Dove salvo il rapporto?", "Where should I save the report?"), [lista], [(t("Annulla", "Cancel"), self.chiudi, "")])
+                lista = pila(*[bottone("", lambda l=l: salva(l), nome="rap-" + l["dev"], figlio=testo(f"{l['nome'] or l['dev']}, {nome_fs(l['fs'])}, " + t("free", liberi=grande(l['liberi'])))) for l in r["luoghi"][:7]], spazio=6)
+                self.mostra(t("where_should_i_save_the_report"), [lista], [(t("cancel"), self.chiudi, "")])
 
         def salva(l):
             def fatto(r):
-                self.mostra(t("Salva il rapporto", "Save the report"), [testo(r["testo"])], [(t("Chiudi", "Close"), self.chiudi, "primo")])
+                self.mostra(t("save_the_report"), [testo(r["testo"])], [(t("close"), self.chiudi, "primo")])
             self.motore(["rapporto", l["dev"]], fatto, ingresso=self.rapporto())
         self.motore(["luoghi"], arriva)
 

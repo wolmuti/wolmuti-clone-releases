@@ -1,0 +1,69 @@
+## O que faz
+<p>O Wolmuti Clone arranca a partir de uma pen USB ou de um DVD, em vez do sistema instalado, e copia um disco inteiro ou partições individuais para outro disco. O disco novo arranca como o antigo.</p>
+<ul><li>Discos SATA, NVMe, USB e SAS/SCSI. Os RAID por software do Linux aparecem como um só disco; os RAID Intel (RST, VROC) estão previstos mas ainda não foram testados; as controladoras RAID por hardware mostram os seus volumes.</li>
+<li>Cópia rápida apenas dos dados para NTFS, FAT, exFAT, ext2/3/4, XFS, Btrfs, F2FS, HFS+ e outros. Tudo o resto, incluindo APFS e as partições cifradas, é copiado setor a setor.</li>
+<li>O disco novo pode ser maior e, se os dados couberem, também mais pequeno.</li>
+<li>Setores danificados: escolha antes de começar se quer ignorá-los e continuar. No fim, vê que ficheiros foram afetados.</li></ul>
+<div class=nota><b>Versão BETA, gratuita e sem garantias.</b> Até agora foi testada em máquinas virtuais. Antes de clonar, faça uma cópia dos dados importantes com outra ferramenta e não apague o disco antigo enquanto não verificar que o novo funciona.</div>
+
+## Preparar a pen USB
+<p>É preciso uma pen com pelo menos 1 GB. <b>O seu conteúdo será apagado.</b></p>
+<table><tr><th>Windows</th><td>Abra o Rufus, escolha a pen e o ficheiro ISO e inicie a gravação. Quando for pedido o modo, escolha a gravação em modo <b>Imagem DD</b>.</td></tr>
+<tr><th>Windows, Mac, Linux</th><td>Em alternativa, use o balenaEtcher: escolha o ficheiro, a pen e prima Flash.</td></tr>
+<tr><th>Linux</th><td><code>sudo dd if=WolmutiClone_%V_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code><br>Em vez de <code>sdX</code> indique a pen, verificando-a bem com <code>lsblk</code>.</td></tr></table>
+<p>Para verificar se o ficheiro está íntegro, compare a sua impressão digital SHA-256 com a do ficheiro <code>SHA256.txt</code>. No Windows: <code>certutil -hashfile WolmutiClone_%V_x64.iso SHA256</code>.</p>
+
+## Arrancar o computador
+<ol><li>Desligue o computador e ligue a pen e o disco novo.</li>
+<li>Ligue-o e prima de imediato a tecla do menu de arranque: normalmente F12, F11, F9, F8 ou Esc.</li>
+<li>Escolha a pen. Funciona com BIOS, UEFI e Secure Boot.</li></ol>
+<table><tr><th>Wolmuti Clone</th><td>O arranque normal: escolha English, Italiano, Français, Português ou Español. Se não escolher, arranca em inglês.</td></tr>
+<tr><th>Outras opções: tudo na memória</th><td>Carrega tudo na memória RAM: depois pode retirar a pen. São precisos pelo menos 4 GB de RAM.</td></tr>
+<tr><th>Gráficos compatíveis</th><td>Se o ecrã ficar preto ou se vir mal.</td></tr>
+<tr><th>Só texto</th><td>Clona e repara o arranque apenas com o teclado. As imagens usam-se a partir da interface gráfica.</td></tr></table>
+<p>Antes de clonar o Windows, encerre-o por completo: na linha de comandos, <code>shutdown /s /t 0</code>. Se estava em hibernação, o programa avisa.</p><p>Na primeira página leia as condições e marque as duas caixas: uma para as aceitar, outra para aprovar as cláusulas indicadas. O idioma muda-se em baixo à direita, em qualquer momento. Se o computador estiver ligado à rede por cabo, é enviada uma estatística anónima para wolmuti.com, sem dados seus nem dos discos: para não a enviar, desmarque a caixa.</p>
+
+## Clonar um disco
+<img src="{standard}"><ol><li>No menu à esquerda, fique em <b>[[clone]]</b>. Escolha o disco a copiar no primeiro quadro e o novo no segundo.</li>
+<li>Verifique as opções por baixo dos dois quadros. As que já estão ativas servem quase sempre.</li>
+<li>Prima <b>[[start_copying]]</b> e confirme. <b>O disco novo será apagado.</b> Se o disco a copiar estiver vazio e o novo contiver dados, o programa para e propõe trocá-los.</li></ol>
+<table><tr><th>[[ignore_and_continue]]</th><td>Salta os setores ilegíveis, copia tudo o resto e lista os ficheiros afetados.</td></tr>
+<tr><th>[[stop]]</th><td>Para ao primeiro erro de leitura.</td></tr>
+<tr><th>[[make_bootable]]</th><td>Repara o arranque e prepara o Windows para as controladoras SATA e NVMe.</td></tr>
+<tr><th>[[fit_partitions]]</th><td>Aumenta-as ou reduz-as conforme o disco novo.</td></tr>
+<tr><th>[[used_space_only]]</th><td>Copia apenas os dados. Desmarque para uma cópia idêntica, setor a setor.</td></tr>
+<tr><th>[[check_at_the_end]]</th><td>Relê os dados copiados e compara-os com a origem.</td></tr></table>
+
+## Durante a cópia e no fim
+<img src="{copia-avanzata}"><p>Pode pausar ou interromper. Se interromper, o disco novo fica incompleto e não deve ser usado; o antigo não muda, porque é apenas lido.</p>
+<img src="{esito}"><p><b>[[save_the_report]]</b> grava num disco USB a lista das operações e dos ficheiros danificados.</p>
+<div class=nota><b>Antes de reiniciar, desligue um dos dois discos.</b> Têm os mesmos identificadores e, ligados em conjunto, podem confundir o sistema. No primeiro arranque, verifique se o disco novo está escolhido na BIOS.</div>
+
+## Vista avançada e tema
+<img src="{avanzata}"><p>O botão <b>[[advanced]]</b> abre a consola técnica; <b>[[standard]]</b> volta ao ecrã simples. Encontra ainda:</p>
+<ul><li><b>[[partitions]]</b>: copia uma única partição para outra.</li><li><b>[[retry_3_times_then_continue]]</b>: insiste nos setores difíceis. É mais lento e cansa o disco.</li>
+<li><b>[[new_disk_identifiers]]</b>: para manter os dois discos ligados em conjunto.</li><li><b>[[shut_down_when_done]]</b>.</li></ul>
+<p>O botão com a lua passa do tema claro para o escuro. No arranque, o tema é sempre claro.</p><img src="{avanzata-scura}">
+
+## Ficheiros de imagem
+<img src="{crea}"><p><b>[[create_image]]</b> guarda o disco num ficheiro, num disco USB formatado em NTFS, exFAT ou ext4 ou numa pasta de rede do Windows ou de um NAS (com cabo de rede). <b>[[restore]]</b> repõe o ficheiro num disco, com as mesmas opções da cópia.</p><img src="{ripristina}">
+
+## Reparação do arranque e saúde dos discos
+<p><b>[[fix_boot]]</b> corrige um disco já clonado que não arranca. Não mexe nos seus ficheiros.</p><p><b>[[health]]</b> lê os dados SMART: horas de uso, temperatura e setores danificados.</p><img src="{salute}">
+<div class=nota>Se o disco fizer ruídos estranhos ou os dados forem valiosos, não insista: cada leitura pode piorá-lo. Contacte primeiro um laboratório de recuperação de dados.</div>
+
+## Limites a conhecer
+<table><tr><th>Mac</th><td>Os Mac com chip Apple (M1 e seguintes) não conseguem arrancar o Wolmuti Clone. Nos Mac Intel com chip T2 é preciso permitir o arranque a partir de discos externos, e o disco interno continua cifrado.</td></tr>
+<tr><th>Windows 7 em NVMe</th><td>Não tem o controlador NVMe: instale primeiro a atualização Microsoft KB2990941 e depois clone.</td></tr>
+<tr><th>Discos cifrados</th><td>BitLocker, FileVault e LUKS são copiados por inteiro, sem mudar de tamanho. Tenha à mão a chave de recuperação.</td></tr>
+<tr><th>Setores de 512 e 4096 bytes</th><td>Se os dois discos usarem setores lógicos diferentes, a cópia não começa.</td></tr>
+<tr><th>RAID da AMD</th><td>Os RAID criados na BIOS AMD (RAIDXpert) não são reconhecidos.</td></tr>
+<tr><th>LVM</th><td>É copiado por inteiro; os volumes no seu interior aumentam-se depois à mão.</td></tr>
+<tr><th>Licenças</th><td>Um sistema clonado para outro computador pode pedir novamente a ativação.</td></tr></table>
+
+## Se algo correr mal
+<table><tr><th>O disco não aparece</th><td>Prima [[refresh]]. Se for NVMe, experimente na BIOS passar a controladora de RAID/RST para AHCI. Antes de o fazer num PC com Windows, leia como preparar o sistema, senão pode não arrancar.</td></tr>
+<tr><th>O clone não arranca</th><td>Desligue o disco antigo, escolha o novo na BIOS e mantenha o mesmo modo (UEFI ou Legacy) de antes. Depois experimente [[fix_boot]].</td></tr>
+<tr><th>A pen não arranca</th><td>Volte a gravá-la em modo DD ou experimente outra porta USB.</td></tr></table>
+<p>Para obter ajuda, escreva para <b>support@wolmuti.com</b> e anexe o relatório guardado. Site: <b>wolmuti.com</b></p>
+<p class=pic>As condições completas leem-se no arranque e no ficheiro LICENZA-LICENSE.txt dentro da ISO. Os componentes de terceiros, listados em COMPONENTI.txt, continuam sujeitos às suas licenças.</p>

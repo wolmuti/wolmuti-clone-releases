@@ -1,0 +1,47 @@
+WOLMUTI CLONE (BÊTA)
+LICENCE D'UTILISATION, CONDITIONS DE LA VERSION BÊTA ET EXCLUSION DE RESPONSABILITÉ
+Version des conditions : 2 - 30 décembre 2026
+© 2026 Fly System di Toto Alex – wolmuti
+
+En utilisant Wolmuti Clone (le « Logiciel »), appelé Universal Clone jusqu'à la version 0.1.0-beta.1, vous acceptez ces conditions. Si vous ne les acceptez pas, éteignez l'ordinateur et n'utilisez pas le Logiciel.
+
+1. TITULAIRE
+Le Logiciel est développé et distribué sous le nom wolmuti par Fly System di Toto Alex, Via Sant’Antonio 26, 35011 Campodarsego (PD), Italie, numéro de TVA IT04244390284 (« wolmuti », « nous »). Contact : support@wolmuti.com – site : wolmuti.com.
+
+2. LICENCE GRATUITE
+wolmuti vous accorde une licence gratuite, non exclusive, non transférable et révocable pour utiliser le Logiciel, y compris pour votre activité professionnelle ou commerciale et pour aider vos clients. Vous ne pouvez pas vendre, louer ou distribuer le Logiciel comme votre propre produit, ni supprimer les références à wolmuti. Tous les droits non expressément accordés restent à wolmuti. Ce point ne limite pas les droits que vous donnent les licences des composants tiers (point 9).
+
+3. VERSION BÊTA
+Le Logiciel est une version BÊTA, c'est-à-dire une version d'essai encore en développement. Il peut contenir des erreurs, fonctionner autrement que prévu, ne pas copier toutes les données, produire des clones qui ne démarrent pas et causer la perte ou l'altération de données. Téléchargez-le uniquement depuis wolmuti.com et vérifiez son empreinte SHA-256.
+
+4. LE CLONAGE EFFACE LE DISQUE DE DESTINATION
+Copier un disque ou restaurer une image EFFACE TOUT LE CONTENU de la destination, sans possibilité d'annuler : vérifiez attentivement le disque choisi. Avant de cloner, sauvegardez les données importantes avec un autre outil et n'effacez pas le disque source avant d'avoir vérifié que le clone fonctionne.
+
+5. DISQUES ENDOMMAGÉS
+Si vous choisissez d'ignorer les secteurs défectueux, les données de ces secteurs ne sont pas copiées et les fichiers qui les utilisent peuvent être abîmés. Lire un disque défaillant peut aggraver son état : si les données sont précieuses, adressez-vous d'abord à un laboratoire de récupération de données.
+
+6. AUCUNE GARANTIE
+Le Logiciel est fourni gratuitement « tel quel » et « selon disponibilité ». Dans les limites maximales permises par la loi, wolmuti ne donne aucune garantie, expresse ou implicite, notamment de fonctionnement sans erreur, de copie complète, de démarrage du clone, d'adéquation à un usage particulier ou de compatibilité avec votre ordinateur.
+
+7. LIMITATION DE RESPONSABILITÉ
+Dans les limites maximales permises par la loi, wolmuti, ses titulaires, collaborateurs et fournisseurs ne sont responsables d'aucun dommage, direct ou indirect, résultant de l'utilisation ou de l'impossibilité d'utiliser le Logiciel, notamment : perte, altération ou divulgation de données ; dommages à l'ordinateur, au système d'exploitation ou aux disques ; coûts de récupération des données ; interruption d'activité, manque à gagner, sanctions ou atteinte à l'image. Restent réservés les cas de dol ou de faute grave et tout autre cas où la responsabilité ne peut être exclue ou limitée par la loi, y compris les droits impératifs des consommateurs.
+
+8. RESPONSABILITÉ DE L'UTILISATEUR, DONNÉES ET STATISTIQUES
+a) Vous êtes responsable du choix des disques et des options, du contrôle du résultat et des licences des systèmes d'exploitation et des programmes copiés. Si vous copiez les données d'autres personnes, vous devez y être autorisé et respecter les règles sur la protection des données personnelles.
+b) Vos fichiers et vos disques restent à vous : wolmuti ne les reçoit pas et ne peut pas les lire.
+c) À chaque démarrage, après l'acceptation de ces conditions et seulement si l'ordinateur est relié au réseau filaire, le Logiciel envoie à wolmuti.com un message anonyme utilisé uniquement pour des statistiques internes : nom et version du programme, système d'exploitation, architecture du processeur et langue. L'adresse IP n'est pas enregistrée et le message ne contient aucun code d'identification. Vous pouvez le désactiver en décochant la case sur cette page, avant de cliquer sur Continuer. Le mode texte ne l'envoie jamais.
+
+9. COMPOSANTS TIERS
+Le Logiciel comprend des composants open source, dont Ubuntu, le noyau Linux, partclone, GNU ddrescue, ntfs-3g, QEMU, GRUB, GTK et Python, distribués sous leurs licences respectives, qui restent valables pour ces composants. Les marques citées appartiennent à leurs propriétaires respectifs.
+
+10. MODIFICATIONS ET FIN DE LA BÊTA
+wolmuti peut modifier, suspendre ou arrêter le Logiciel ou la version bêta à tout moment et peut mettre à jour ces conditions. Le Logiciel est gratuit : wolmuti n'est pas tenue de fournir une assistance, des corrections ou des mises à jour.
+
+11. GARANTIE EN FAVEUR DE WOLMUTI
+Vous vous engagez à garantir wolmuti contre les réclamations de tiers découlant d'une utilisation du Logiciel contraire à ces conditions ou à la loi, y compris la copie sans autorisation de données de tiers.
+
+12. LOI APPLICABLE ET TRIBUNAL COMPÉTENT
+Ces conditions sont régies par la loi italienne. Tout litige relève du tribunal de Padoue (Italie), sauf si vous êtes un consommateur : dans ce cas, le tribunal de votre lieu de résidence ou de domicile est compétent. Si une clause est invalide, les autres restent valables. En cas de différence entre les langues, le texte italien prévaut.
+
+13. APPROBATION SPÉCIFIQUE
+Conformément aux articles 1341 et 1342 du Code civil italien, l'utilisateur déclare approuver spécifiquement les clauses suivantes : 3 (version bêta), 4 (effacement de la destination), 5 (disques endommagés), 6 (aucune garantie), 7 (limitation de responsabilité), 8 (responsabilité de l'utilisateur), 10 (modifications et fin de la bêta), 11 (garantie en faveur de wolmuti), 12 (loi applicable et tribunal compétent).

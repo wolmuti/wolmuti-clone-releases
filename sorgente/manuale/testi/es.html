@@ -1,0 +1,69 @@
+## Qué hace
+<p>Wolmuti Clone arranca desde una memoria USB o un DVD, en lugar del sistema instalado, y copia un disco entero o particiones sueltas en otro disco. El disco nuevo arranca como el antiguo.</p>
+<ul><li>Discos SATA, NVMe, USB y SAS/SCSI. Los RAID por software de Linux aparecen como un solo disco; los RAID Intel (RST, VROC) están previstos pero todavía no se han probado; las controladoras RAID por hardware muestran sus volúmenes.</li>
+<li>Copia rápida solo de los datos para NTFS, FAT, exFAT, ext2/3/4, XFS, Btrfs, F2FS, HFS+ y otros. Todo lo demás, incluidos APFS y las particiones cifradas, se copia sector por sector.</li>
+<li>El disco nuevo puede ser más grande y, si los datos caben, también más pequeño.</li>
+<li>Sectores dañados: elige antes de empezar si quieres ignorarlos y continuar. Al final ves qué archivos se han visto afectados.</li></ul>
+<div class=nota><b>Versión BETA, gratuita y sin garantías.</b> Hasta ahora se ha probado en máquinas virtuales. Antes de clonar, haz una copia de los datos importantes con otra herramienta y no borres el disco antiguo hasta comprobar que el nuevo funciona.</div>
+
+## Preparar la memoria USB
+<p>Hace falta una memoria de al menos 1 GB. <b>Su contenido se borrará.</b></p>
+<table><tr><th>Windows</th><td>Abre Rufus, elige la memoria y el archivo ISO e inicia la escritura. Cuando pregunte el modo, elige escribir en modo <b>Imagen DD</b>.</td></tr>
+<tr><th>Windows, Mac, Linux</th><td>También puedes usar balenaEtcher: elige el archivo, la memoria y pulsa Flash.</td></tr>
+<tr><th>Linux</th><td><code>sudo dd if=WolmutiClone_%V_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code><br>En lugar de <code>sdX</code> pon la memoria, comprobándola bien con <code>lsblk</code>.</td></tr></table>
+<p>Para comprobar que el archivo está íntegro, compara su huella SHA-256 con la del archivo <code>SHA256.txt</code>. En Windows: <code>certutil -hashfile WolmutiClone_%V_x64.iso SHA256</code>.</p>
+
+## Arrancar el ordenador
+<ol><li>Apaga el ordenador y conecta la memoria y el disco nuevo.</li>
+<li>Enciéndelo y pulsa enseguida la tecla del menú de arranque: suele ser F12, F11, F9, F8 o Esc.</li>
+<li>Elige la memoria. Funciona con BIOS, UEFI y Secure Boot.</li></ol>
+<table><tr><th>Wolmuti Clone</th><td>El arranque normal: elige English, Italiano, Français, Português o Español. Si no eliges, arranca en inglés.</td></tr>
+<tr><th>Otras opciones: todo en memoria</th><td>Carga todo en la RAM: después puedes quitar la memoria USB. Hacen falta al menos 4 GB de RAM.</td></tr>
+<tr><th>Gráficos compatibles</th><td>Si la pantalla se queda en negro o se ve mal.</td></tr>
+<tr><th>Solo texto</th><td>Clona y repara el arranque solo con el teclado. Las imágenes se usan desde la interfaz gráfica.</td></tr></table>
+<p>Antes de clonar Windows, apágalo del todo: desde el símbolo del sistema, <code>shutdown /s /t 0</code>. Si estaba hibernado, el programa te avisa.</p><p>En la primera página lee las condiciones y marca las dos casillas: una para aceptarlas y otra para aprobar las cláusulas indicadas. El idioma se cambia abajo a la derecha, en cualquier momento. Si el ordenador está en red por cable, se envía una estadística anónima a wolmuti.com, sin datos tuyos ni de los discos: para no enviarla, desmarca la casilla.</p>
+
+## Clonar un disco
+<img src="{standard}"><ol><li>En el menú de la izquierda, quédate en <b>[[clone]]</b>. Elige el disco que quieres copiar en el primer recuadro y el nuevo en el segundo.</li>
+<li>Comprueba las opciones debajo de los dos recuadros. Las que ya están activas sirven casi siempre.</li>
+<li>Pulsa <b>[[start_copying]]</b> y confirma. <b>El disco nuevo se borrará.</b> Si el disco que quieres copiar está vacío y el nuevo contiene datos, el programa se detiene y propone intercambiarlos.</li></ol>
+<table><tr><th>[[ignore_and_continue]]</th><td>Omite los sectores ilegibles, copia todo lo demás y enumera los archivos afectados.</td></tr>
+<tr><th>[[stop]]</th><td>Se detiene al primer error de lectura.</td></tr>
+<tr><th>[[make_bootable]]</th><td>Repara el arranque y prepara Windows para las controladoras SATA y NVMe.</td></tr>
+<tr><th>[[fit_partitions]]</th><td>Las amplía o las reduce según el disco nuevo.</td></tr>
+<tr><th>[[used_space_only]]</th><td>Copia solo los datos. Desmárcalo para una copia idéntica, sector por sector.</td></tr>
+<tr><th>[[check_at_the_end]]</th><td>Vuelve a leer los datos copiados y los compara con el origen.</td></tr></table>
+
+## Durante la copia y al final
+<img src="{copia-avanzata}"><p>Puedes pausar o interrumpir. Si interrumpes, el disco nuevo queda incompleto y no debe usarse; el antiguo no cambia, porque solo se lee.</p>
+<img src="{esito}"><p><b>[[save_the_report]]</b> escribe en un disco USB la lista de las operaciones y de los archivos dañados.</p>
+<div class=nota><b>Antes de reiniciar, desconecta uno de los dos discos.</b> Tienen los mismos identificadores y, conectados a la vez, pueden confundir al sistema. En el primer arranque, comprueba que en la BIOS esté elegido el disco nuevo.</div>
+
+## Vista avanzada y tema
+<img src="{avanzata}"><p>El botón <b>[[advanced]]</b> abre la consola técnica; <b>[[standard]]</b> vuelve a la pantalla sencilla. Además encuentras:</p>
+<ul><li><b>[[partitions]]</b>: copia una sola partición en otra.</li><li><b>[[retry_3_times_then_continue]]</b>: insiste en los sectores difíciles. Es más lento y fatiga el disco.</li>
+<li><b>[[new_disk_identifiers]]</b>: para tener los dos discos conectados a la vez.</li><li><b>[[shut_down_when_done]]</b>.</li></ul>
+<p>El botón de la luna pasa del tema claro al oscuro. Al arrancar, el tema es siempre claro.</p><img src="{avanzata-scura}">
+
+## Archivos de imagen
+<img src="{crea}"><p><b>[[create_image]]</b> guarda el disco en un archivo, en un disco USB formateado en NTFS, exFAT o ext4 o en una carpeta de red de Windows o de un NAS (con cable de red). <b>[[restore]]</b> devuelve el archivo a un disco, con las mismas opciones que la copia.</p><img src="{ripristina}">
+
+## Reparar el arranque y salud de los discos
+<p><b>[[fix_boot]]</b> corrige un disco ya clonado que no arranca. No toca tus archivos.</p><p><b>[[health]]</b> lee los datos SMART: horas de uso, temperatura y sectores dañados.</p><img src="{salute}">
+<div class=nota>Si el disco hace ruidos extraños o los datos son valiosos, no insistas: cada lectura puede empeorarlo. Acude antes a un laboratorio de recuperación de datos.</div>
+
+## Límites que debes conocer
+<table><tr><th>Mac</th><td>Los Mac con chip Apple (M1 y posteriores) no pueden arrancar Wolmuti Clone. En los Mac Intel con chip T2 hay que permitir el arranque desde discos externos, y el disco interno sigue cifrado.</td></tr>
+<tr><th>Windows 7 en NVMe</th><td>No tiene el controlador NVMe: instala antes la actualización de Microsoft KB2990941 y después clona.</td></tr>
+<tr><th>Discos cifrados</th><td>BitLocker, FileVault y LUKS se copian enteros, sin cambiar de tamaño. Ten a mano la clave de recuperación.</td></tr>
+<tr><th>Sectores de 512 y 4096 bytes</th><td>Si los dos discos usan sectores lógicos distintos, la copia no empieza.</td></tr>
+<tr><th>RAID de AMD</th><td>Los RAID creados en la BIOS de AMD (RAIDXpert) no se reconocen.</td></tr>
+<tr><th>LVM</th><td>Se copia entero; los volúmenes que contiene se amplían después a mano.</td></tr>
+<tr><th>Licencias</th><td>Un sistema clonado en otro ordenador puede volver a pedir la activación.</td></tr></table>
+
+## Si algo va mal
+<table><tr><th>El disco no aparece</th><td>Pulsa [[refresh]]. Si es NVMe, prueba en la BIOS a pasar la controladora de RAID/RST a AHCI. Antes de hacerlo en un PC con Windows, lee cómo preparar el sistema; si no, podría no arrancar.</td></tr>
+<tr><th>El clon no arranca</th><td>Desconecta el disco antiguo, elige el nuevo en la BIOS y mantén el mismo modo (UEFI o Legacy) de antes. Después prueba [[fix_boot]].</td></tr>
+<tr><th>La memoria no arranca</th><td>Vuelve a escribirla en modo DD o prueba otro puerto USB.</td></tr></table>
+<p>Para obtener ayuda, escribe a <b>support@wolmuti.com</b> y adjunta el informe guardado. Sitio: <b>wolmuti.com</b></p>
+<p class=pic>Las condiciones completas se leen al arrancar y en el archivo LICENZA-LICENSE.txt de la ISO. Los componentes de terceros, enumerados en COMPONENTI.txt, siguen sujetos a sus licencias.</p>

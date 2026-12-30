@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""Universal Clone by wolmuti: modalità testo. Funziona su ogni schermo e anche da console seriale."""
+"""Wolmuti Clone: modalità testo. Funziona su ogni schermo e anche da console seriale."""
 import json, os, subprocess, sys
 
+import lingue
+from lingue import t
+
 MOTORE = os.path.join(os.path.dirname(os.path.realpath(__file__)), "uclone.py")
-IT = True
-
-
-def t(it, en):
-    return it if IT else en
 
 
 def scegli(domanda, voci, predefinita=1):
@@ -23,9 +21,9 @@ def scegli(domanda, voci, predefinita=1):
 def grande(b):
     for u in ("B", "kB", "MB", "GB"):
         if b < 1000:
-            return f"{b:.0f} {u}"
+            return f"{b:.0f} {lingue.unita(u)}"
         b /= 1000
-    return f"{b:.1f} TB"
+    return lingue.numero(f"{b:.1f} ") + lingue.unita("TB")
 
 
 def descrivi(d):
@@ -34,14 +32,14 @@ def descrivi(d):
     if fs:
         s += f"  ({fs})"
     if d["settori_danneggiati"]:
-        s += "  ! " + t(f"{d['settori_danneggiati']} settori danneggiati", f"{d['settori_danneggiati']} bad sectors")
+        s += "  ! " + t("bad_sectors_3", settori_danneggiati=d['settori_danneggiati'])
     if d["smart_buono"] is False:
-        s += "  ! " + t("disco in guasto", "disk failing")
+        s += "  ! " + t("disk_failing")
     return s
 
 
 def righe(*args):
-    p = subprocess.Popen([sys.executable, MOTORE, "--lingua", "it" if IT else "en", *args], stdout=subprocess.PIPE, text=True)
+    p = subprocess.Popen([sys.executable, MOTORE, "--lingua", lingue.LINGUA, *args], stdout=subprocess.PIPE, text=True)
     for r in p.stdout:
         yield json.loads(r)
 
@@ -50,38 +48,37 @@ def clona():
     dischi = next(r for r in righe("dischi") if r["tipo"] == "dischi")["dischi"]
     dischi = [d for d in dischi if not d["avvio"]]
     if len(dischi) < 2:
-        print(t("Servono almeno due dischi collegati.", "At least two connected disks are needed."))
+        print(t("at_least_two_connected_disks_are"))
         return
-    o = dischi[scegli(t("Quale disco vuoi copiare?", "Which disk do you want to copy?"), [descrivi(d) for d in dischi])]
+    o = dischi[scegli(t("which_disk_do_you_want_to"), [descrivi(d) for d in dischi])]
     altri = [d for d in dischi if d is not o and d["dev"] not in o["membri"]]
     if not altri:
-        print(t("Nessun altro disco disponibile.", "No other disk available."))
+        print(t("no_other_disk_available"))
         return
-    d = altri[scegli(t("Su quale disco?", "Onto which disk?"), [descrivi(x) for x in altri])]
-    e = ("ignora", "riprova", "fermati")[scegli(t("Se trovo settori danneggiati?", "If I find bad sectors?"), [
-        t("Ignora e continua", "Ignore and continue"), t("Riprova 3 volte, poi continua", "Retry 3 times, then continue"),
-        t("Fermati al primo errore", "Stop at the first error")])]
-    m = ("usato", "settori")[scegli(t("Che cosa copio?", "What should I copy?"), [
-        t("Solo lo spazio usato (veloce)", "Used space only (fast)"), t("Settore per settore", "Sector by sector")])]
-    v = scegli(t("Controllo la copia alla fine?", "Check the copy at the end?"), [t("Sì", "Yes"), "No"])
+    d = altri[scegli(t("onto_which_disk"), [descrivi(x) for x in altri])]
+    e = ("ignora", "riprova", "fermati")[scegli(t("if_i_find_bad_sectors"), [
+        t("ignore_and_continue"), t("retry_3_times_then_continue"),
+        t("stop_at_the_first_error")])]
+    m = ("usato", "settori")[scegli(t("what_should_i_copy"), [
+        t("used_space_only_fast"), t("sector_by_sector")])]
+    v = scegli(t("check_the_copy_at_the_end"), [t("yes"), t("no")])
     vuoto = lambda x: not x["partizioni"] and not x["fs"]
     if vuoto(o) and not vuoto(d):
-        print("\n" + t("FERMO: il disco da copiare è VUOTO e quello di destinazione contiene dati. Forse li hai scambiati.",
-                       "STOP: the disk to copy is EMPTY and the destination contains data. You may have swapped them."))
-        if scegli(t("Che cosa faccio?", "What should I do?"), [t("Torna al menu", "Back to the menu"), t("Copia lo stesso", "Copy anyway")]) == 0:
+        print("\n" + t("stop_the_disk_to_copy_is"))
+        if scegli(t("what_should_i_do"), [t("back_to_the_menu"), t("copy_anyway")]) == 0:
             return
-    parola = t("CANCELLA", "ERASE")
-    print("\n" + t("ATTENZIONE: tutto ciò che c'è su questo disco verrà cancellato:", "WARNING: everything on this disk will be erased:"))
+    parola = t("erase")
+    print("\n" + t("warning_everything_on_this_disk_will"))
     print("  " + descrivi(d))
-    if input(t(f"Scrivi {parola} per partire: ", f"Type {parola} to start: ")).strip() != parola:
-        print(t("Annullato.", "Cancelled."))
+    if input(t("type_to_start", parola=parola)).strip() != parola:
+        print(t("cancelled"))
         return
-    args = ["clona", o["dev"], d["dev"], "--errori", e, "--modo", m, "--conferma", "--anche-vuoto"] + (["--no-verifica"] if v else [])
+    args = ["clona", o["dev"], d["dev"], "--errori", e, "--modo", m, "--conferma", "--anche-vuoto", *(f"--impronta-{k}={x['seriale'] or ''}:{x['byte']}" for k, x in (("origine", o), ("destinazione", d)))] + (["--no-verifica"] if v else [])
     for r in righe(*args):
         if r["tipo"] == "avanzamento":
             if r["totale"]:
                 print(f"\r  {100 * r['fatti'] // r['totale']:3d}%  {grande(r['fatti'])} / {grande(r['totale'])}  {grande(r['velocita'])}/s  "
-                      + t("saltati", "skipped") + f" {r['saltati']}   ", end="", flush=True)
+                      + t("skipped_2") + f" {r['saltati']}   ", end="", flush=True)
         elif r["tipo"] == "controllo":
             print(f"\r  {100 * r['fatti'] // max(r['totale'], 1):3d}%   ", end="", flush=True)
         elif r["tipo"] == "passo":
@@ -89,49 +86,53 @@ def clona():
         elif r["tipo"] in ("avviso", "errore"):
             print("\n! " + r["testo"])
         elif r["tipo"] == "fine":
-            print("\n" + t("Clone finito.", "Clone finished.") + (" " + t("Copia controllata: identica.", "Copy checked: identical.") if r["verificato"] else ""))
+            print("\n" + t("clone_finished") + (" " + t("copy_checked_identical") if r["verificato"] else ""))
             if r["saltati"]:
-                print(t(f"Settori illeggibili saltati: {r['saltati']}. File colpiti:", f"Unreadable sectors skipped: {r['saltati']}. Affected files:"))
+                print(t("unreadable_sectors_skipped_affected_files", saltati=r['saltati']))
                 for dev, nomi in r["file"].items():
-                    for n in nomi or [t("nessuno riconosciuto", "none identified")]:
+                    for n in nomi or [t("none_identified")]:
                         print(f"  {dev}: {n}")
 
 
 def ripara():
     dischi = [d for d in next(r for r in righe("dischi") if r["tipo"] == "dischi")["dischi"] if not d["avvio"]]
     if not dischi:
-        print(t("Nessun disco trovato.", "No disk found."))
+        print(t("no_disk_found"))
         return
-    d = dischi[scegli(t("Su quale disco sistemo l'avvio?", "Which disk needs its boot fixed?"), [descrivi(x) for x in dischi])]
+    d = dischi[scegli(t("which_disk_needs_its_boot_fixed"), [descrivi(x) for x in dischi])]
     for r in righe("ripara", d["dev"]):
-        print("  " + (r.get("testo") or t("Avvio sistemato: ", "Boot fixed: ") + (", ".join(r["trovati"]) or t("nessun sistema trovato", "no system found"))))
+        print("  " + (r.get("testo") or t("boot_fixed") + (", ".join(r["trovati"]) or t("no_system_found"))))
+
+
+def cambia_lingua():
+    lingue.usa(list(lingue.LINGUE)[scegli(t("language"), list(lingue.LINGUE.values()))])
+    subprocess.run(["loadkeys", "-u", os.path.join(os.path.dirname(MOTORE), "tastiere", lingue.TASTIERE[lingue.LINGUA] + ".kmap")], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def principale():
-    global IT
     if "--lingua" in sys.argv:
-        IT = sys.argv[sys.argv.index("--lingua") + 1] == "it"
-    print("\nUniversal Clone by wolmuti - BETA")
-    print(t("Versione di prova gratuita, senza garanzie. Prima di clonare fai una copia dei dati importanti.",
-            "Free test version, without warranty. Back up important data before cloning."))
+        lingue.usa(sys.argv[sys.argv.index("--lingua") + 1])
+    print("\nWolmuti Clone BETA")
+    print(t("free_test_version_without_warranty_back"))
     while True:
-        s = scegli(t("Per continuare devi accettare le condizioni d'uso, comprese le clausole del punto 13.", "To continue you must accept the terms of use, including the clauses in section 13."),
-                   [t("Accetto", "I accept"), t("Leggi le condizioni", "Read the terms"), t("English", "Italiano"), t("Spegni", "Shut down")])
+        s = scegli(t("to_continue_you_must_accept_the"),
+                   [t("i_accept"), t("read_the_terms"), "Language / Lingua", t("shut_down")])
         if s == 0:
-            break
-        if s == 1:
-            subprocess.run(["more", next(f for d in ("legal", "../legal") for f in [os.path.join(os.path.dirname(MOTORE), d, t("CONDIZIONI-IT.txt", "CONDITIONS-EN.txt"))] if os.path.exists(f))])
+            if scegli(t("i_specifically_approve"), [t("i_approve"), t("back")], 2) == 0:
+                break
+        elif s == 1:
+            subprocess.run(["more"], input=lingue.condizioni(), text=True)
         elif s == 2:
-            IT = not IT
+            cambia_lingua()
         else:
             subprocess.run(["systemctl", "poweroff"])
             return
     while True:
-        s = scegli(t("Che cosa vuoi fare?", "What do you want to do?"), [
-            t("Clona un disco", "Clone a disk"), t("Ripara l'avvio", "Fix the boot"), t("English", "Italiano"),
-            t("Riavvia", "Restart"), t("Spegni", "Shut down")])
+        s = scegli(t("what_do_you_want_to_do"), [
+            t("clone_a_disk"), t("fix_the_boot"), "Language / Lingua",
+            t("restart"), t("shut_down")])
         if s == 2:
-            IT = not IT
+            cambia_lingua()
         elif s > 2:
             subprocess.run(["systemctl", "reboot" if s == 3 else "poweroff"])
             return

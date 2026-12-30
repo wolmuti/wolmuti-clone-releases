@@ -97,6 +97,13 @@ vuoto() { echo "== Disco vuoto su uno con dati"
   python3 "$M" clona "$A" "$B" --conferma | tee "$T/log" | grep errore; ok "si ferma" grep -q '"errore"' "$T/log"; ok "i dati ci sono ancora" uguale "${B}p1" "${B}p1" ""
   python3 "$M" clona "$A" "$B" --conferma --anche-vuoto > "$T/log"; ok "se confermi lo fa" test $? = 0; }
 
+cambiati() { echo "== Dischi cambiati dopo la scelta"
+  crea a 100M; A=$L; crea b 200M; B=$L; printf 'label: gpt\nsize=50M\n' | tabella "$A"; mkfs.ext4 -q "${A}p1"; riempi "${A}p1" 5M ""
+  printf 'label: gpt\nsize=150M\n' | tabella "$B"; mkfs.ext4 -q "${B}p1"; riempi "${B}p1" 5M ""
+  python3 "$M" clona "$A" "$B" --conferma --impronta-destinazione=ALTRO:209715200 | tee "$T/log"; ok "si ferma se la destinazione è un altro disco" grep -q '"errore"' "$T/log"
+  python3 "$M" clona "$A" "$B" --conferma --impronta-origine=:1 > "$T/log"; ok "si ferma se l'origine è un altro disco" grep -q '"errore"' "$T/log"; ok "i dati ci sono ancora" uguale "${B}p1" "${B}p1" ""
+  python3 "$M" clona "$A" "$B" --conferma --impronta-origine=:104857600 --impronta-destinazione=:209715200 > "$T/log"; ok "se sono quelli giusti copia" test $? = 0; ok "ext4" uguale "${B}p1" "${A}p1" ""; }
+
 partizione() { echo "== Una partizione su un'altra"
   crea a 400M; A=$L; crea b 700M; B=$L
   printf 'label: gpt\nsize=150M\nsize=200M\n' | tabella "$A"; printf 'label: gpt\nsize=100M\nsize=300M\nsize=250M\n' | tabella "$B"

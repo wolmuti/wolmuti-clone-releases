@@ -1,0 +1,2158 @@
+Wolmuti Clone: componenti di terzi / third-party components / composants tiers / componentes de terceiros / componentes de terceros
+
+Ogni componente resta dei suoi autori, con la sua licenza. Each component belongs to its authors, under its own licence.
+Testi completi delle licenze e degli avvisi di copyright, dentro il sistema avviato / Full licence texts and copyright notices, in the running system:
+/usr/share/doc/PACCHETTO/copyright, /usr/share/common-licenses
+Codice sorgente, versione esatta / Source code, exact version: https://launchpad.net/ubuntu/+source/SORGENTE/VERSIONE
+
+adduser
+  versione/version: adduser 3.137ubuntu1
+  licenza/licence: GPL-2+
+  autori/authors: 1994 Debian Association, Inc.
+adwaita-icon-theme
+  versione/version: adwaita-icon-theme 46.0-1
+  licenza/licence: CC-BY-SA-3.0 or LGPL-3, and CC-BY-SA-4.0, CC-BY-SA-3.0-US or LGPL-3, GPL-unspecified, CC-BY-SA-4.0, GFDL-1.2+ or CC-BY-SA-3.0-Unported or CC-BY-SA-2.0-IT, and CC-BY-3.0-US, GPL-2, GPL-3+, CC-BY-SA-3.0-Unported, CC-BY-3.0-US, CC-BY-SA-3.0-US, CC-BY-SA-2.0-IT, GFDL-1.2+
+  autori/authors: © 2002-2014:
+amd64-microcode
+  versione/version: amd64-microcode 3.20251202.1ubuntu0.24.04.1
+  licenza/licence: MIT
+  autori/authors: (AMD-UCODE):
+apt
+  versione/version: apt 2.8.4ubuntu0.1
+  licenza/licence: GPL-2+, GPL-2, BSD-3-clause, Expat
+  autori/authors: 1997-1999 Jason Gunthorpe and others
+at-spi2-common
+  versione/version: at-spi2-core 2.52.0-1build1
+  licenza/licence: LGPL-2+, LGPL-2.1+, AFL-2.1 or GPL-2+, GPL-2, public-domain, AFL-2.1, GPL-2+
+  autori/authors: 2001-2003 Sun Microsystems Inc.
+  origine/origin: https://wiki.gnome.org/Accessibility
+base-files
+  versione/version: base-files 13ubuntu10.5
+  licenza/licence: GPL
+  autori/authors: 1995-2011 Software in the Public Interest.
+base-passwd
+  versione/version: base-passwd 3.6.3build1
+  licenza/licence: GPL-2, public-domain
+  autori/authors: Copyright 1999-2002 Wichert Akkerman <wichert@deephackmode.org>
+bash
+  versione/version: bash 5.2.21-2ubuntu4
+  licenza/licence: GPL-3+, GPL-3+ with Bison exception, GPL-2+, GFDL-NIV-1.3, Latex2e, BSD-4-clause-UC and MIT-like, BSD-4-clause-UC, MIT-like, permissive
+  autori/authors: (C) 1987-2022 Free Software Foundation, Inc.
+  origine/origin: http://tiswww.case.edu/php/chet/bash/bashtop.html
+bsdutils
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+btrfs-progs
+  versione/version: btrfs-progs 6.6.3-1.1build2
+  licenza/licence: GPL-2, LGPL-2.1+, GPL-2+
+  autori/authors: 2007-2012 Oracle <http://www.oracle.com/>
+  origine/origin: http://btrfs.wiki.kernel.org/
+busybox-initramfs
+  versione/version: busybox 1:1.36.1-6ubuntu3.1
+  licenza/licence: GPL-2
+  autori/authors: 1999-2005 Erik Andersen
+  origine/origin: http://www.busybox.net
+ca-certificates
+  versione/version: ca-certificates 20261130ubuntu0.24.04.1
+  licenza/licence: GPL-2+, MPL-2.0
+  autori/authors: 2003 Fumitoshi UKAI <ukai@debian.or.jp>
+casper
+  versione/version: casper 1.498
+  licenza/licence: GPL
+  autori/authors: 1999-2002 Aladdin Enterprises
+cifs-utils
+  versione/version: cifs-utils 2:7.0-2ubuntu0.6
+  licenza/licence: GPL-3+, LGPL-3+
+  autori/authors: 2001, Andrew Tridgell
+  origine/origin: https://www.samba.org/~jlayton/cifs-utils/
+console-setup
+  versione/version: console-setup 1.226ubuntu1.1
+  licenza/licence: GPL-2
+  autori/authors: 2007, 2011 Anton Zinoviev <anton@lml.bas.bg>
+console-setup-linux
+  versione/version: console-setup 1.226ubuntu1.1
+  licenza/licence: GPL-2
+  autori/authors: 2007, 2011 Anton Zinoviev <anton@lml.bas.bg>
+coreutils
+  versione/version: coreutils 9.4-3ubuntu6.3
+  licenza/licence: GPL-3+, GPL-3+ and BSD-4-clause-UC, BSD-4-clause-UC, GPL-3+ and ISC, ISC, FSFULLR, GFDL-NIV-1.3
+  autori/authors: (C) 1984-2023 Free Software Foundation, Inc.
+  origine/origin: http://gnu.org/software/coreutils
+cpio
+  versione/version: cpio 2.15+dfsg-1ubuntu2.1
+  licenza/licence: GPL-3+, LGPL-3+
+  autori/authors: (C) 1984-2019 Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/cpio/
+cpp
+  versione/version: gcc-defaults 1.214ubuntu1
+  licenza/licence: GPL-2
+  autori/authors: 2000-2020 Debian.
+cpp-13
+  versione/version: gcc-13 13.3.0-6ubuntu2~24.04.2
+  licenza/licence: GPL, GPL-3, GFDL-1.2, GPL-2, Artistic, LGPL
+  autori/authors: 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994,
+  origine/origin: http://gcc.gnu.org/
+cpp-13-x86-64-linux-gnu
+  versione/version: gcc-13 13.3.0-6ubuntu2~24.04.2
+  licenza/licence: GPL, GPL-3, GFDL-1.2, GPL-2, Artistic, LGPL
+  autori/authors: 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994,
+  origine/origin: http://gcc.gnu.org/
+cpp-x86-64-linux-gnu
+  versione/version: gcc-defaults 1.214ubuntu1
+  licenza/licence: GPL-2
+  autori/authors: 2000-2020 Debian.
+cryptsetup-bin
+  versione/version: cryptsetup 2:2.7.0-1ubuntu4.4
+  licenza/licence: GPL-2+ with OpenSSL exception, GPL-2+, GPL-3+, LGPL-2.1+, LGPL-2.1+ with OpenSSL exception, CC0 or Apache-2.0, public-domain, CC0, Apache-2.0
+  autori/authors: © 2004      Christophe Saout <christophe@saout.de>
+  origine/origin: https://gitlab.com/cryptsetup/cryptsetup
+dash
+  versione/version: dash 0.5.12-6ubuntu5
+  licenza/licence: BSD-3-Clause, public-domain, GPL-2+, BSD-3-clause
+  autori/authors: 1989-1994 The Regents of the University of California.  All rights reserved.
+  origine/origin: http://gondor.apana.org.au/~herbert/dash/
+dbus
+  versione/version: dbus 1.14.10-4ubuntu4.2
+  licenza/licence: GPL-2+ or AFL-2.1, and Expat and Tcl-BSDish, GPL-2+, BSD-3-clause and BSD-3-clause-generic, autoconf-archive-permissive, FSF-unlimited-permission, LGPL-2.1+, g10-permissive, Expat, Tcl-BSDish, BSD-3-clause, BSD-3-clause-generic, AFL-2.1
+  autori/authors: © 1994-2020 dbus contributors, see source code for details
+  origine/origin: https://dbus.freedesktop.org/
+dbus-bin
+  versione/version: dbus 1.14.10-4ubuntu4.2
+  licenza/licence: GPL-2+ or AFL-2.1, and Expat and Tcl-BSDish, GPL-2+, BSD-3-clause and BSD-3-clause-generic, autoconf-archive-permissive, FSF-unlimited-permission, LGPL-2.1+, g10-permissive, Expat, Tcl-BSDish, BSD-3-clause, BSD-3-clause-generic, AFL-2.1
+  autori/authors: © 1994-2020 dbus contributors, see source code for details
+  origine/origin: https://dbus.freedesktop.org/
+dbus-daemon
+  versione/version: dbus 1.14.10-4ubuntu4.2
+  licenza/licence: GPL-2+ or AFL-2.1, and Expat and Tcl-BSDish, GPL-2+, BSD-3-clause and BSD-3-clause-generic, autoconf-archive-permissive, FSF-unlimited-permission, LGPL-2.1+, g10-permissive, Expat, Tcl-BSDish, BSD-3-clause, BSD-3-clause-generic, AFL-2.1
+  autori/authors: © 1994-2020 dbus contributors, see source code for details
+  origine/origin: https://dbus.freedesktop.org/
+dbus-session-bus-common
+  versione/version: dbus 1.14.10-4ubuntu4.2
+  licenza/licence: GPL-2+ or AFL-2.1, and Expat and Tcl-BSDish, GPL-2+, BSD-3-clause and BSD-3-clause-generic, autoconf-archive-permissive, FSF-unlimited-permission, LGPL-2.1+, g10-permissive, Expat, Tcl-BSDish, BSD-3-clause, BSD-3-clause-generic, AFL-2.1
+  autori/authors: © 1994-2020 dbus contributors, see source code for details
+  origine/origin: https://dbus.freedesktop.org/
+dbus-system-bus-common
+  versione/version: dbus 1.14.10-4ubuntu4.2
+  licenza/licence: GPL-2+ or AFL-2.1, and Expat and Tcl-BSDish, GPL-2+, BSD-3-clause and BSD-3-clause-generic, autoconf-archive-permissive, FSF-unlimited-permission, LGPL-2.1+, g10-permissive, Expat, Tcl-BSDish, BSD-3-clause, BSD-3-clause-generic, AFL-2.1
+  autori/authors: © 1994-2020 dbus contributors, see source code for details
+  origine/origin: https://dbus.freedesktop.org/
+dbus-user-session
+  versione/version: dbus 1.14.10-4ubuntu4.2
+  licenza/licence: GPL-2+ or AFL-2.1, and Expat and Tcl-BSDish, GPL-2+, BSD-3-clause and BSD-3-clause-generic, autoconf-archive-permissive, FSF-unlimited-permission, LGPL-2.1+, g10-permissive, Expat, Tcl-BSDish, BSD-3-clause, BSD-3-clause-generic, AFL-2.1
+  autori/authors: © 1994-2020 dbus contributors, see source code for details
+  origine/origin: https://dbus.freedesktop.org/
+dconf-gsettings-backend
+  versione/version: dconf 0.40.0-4ubuntu0.1
+  licenza/licence: LGPL-2+, GPL-3
+  autori/authors: 2008,2009 Ryan Lortie <desrt@desrt.ca>
+  origine/origin: https://wiki.gnome.org/Projects/dconf
+dconf-service
+  versione/version: dconf 0.40.0-4ubuntu0.1
+  licenza/licence: LGPL-2+, GPL-3
+  autori/authors: 2008,2009 Ryan Lortie <desrt@desrt.ca>
+  origine/origin: https://wiki.gnome.org/Projects/dconf
+debconf
+  versione/version: debconf 1.5.86ubuntu1
+  licenza/licence: BSD-2-clause
+  autori/authors: 1999-2010 Joey Hess <joeyh@debian.org>
+debianutils
+  versione/version: debianutils 5.17build1
+  licenza/licence: GPL-2+, public-domain, SMAIL-GPL
+  autori/authors: (see individual files)
+dhcpcd-base
+  versione/version: dhcpcd 1:10.0.6-1ubuntu3.2
+  licenza/licence: BSD-2, ISC, Expat, BSD-2-Clause-NETBSD, BSD-3-Clause, public-domain, GPL-3+
+  autori/authors: 2006-2023  Roy Marples <roy@marples.name>
+  origine/origin: https://roy.marples.name/projects/dhcpcd
+diffutils
+  versione/version: diffutils 1:3.10-1ubuntu0.1
+  licenza/licence: GPL-3+, FSFULLR, GPL-3+ and FSFULLR, LGPL-2.1+, GPL-3+ with autoconf exception, GPL-3+ with texinfo exception, LGPL-2.0+, GPL-2+, X11, FSFAP, GFDL-NIV-1.3, LGPL-3.0+, LGPL-3.0+ or GPL-2+, public-domain
+  autori/authors: 1985-1986, 1988-1989, 1990-2023 Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/diffutils/
+dmeventd
+  versione/version: lvm2 2.03.16-3ubuntu3.2
+  licenza/licence: GPL-2.0, LGPL-2.1, BSD-2-Clause, GPL-2.0+
+  autori/authors: 1994 X Consortium
+  origine/origin: https://sourceware.org/lvm2/
+dmidecode
+  versione/version: dmidecode 3.5-3ubuntu0.2
+  licenza/licence: GPL-2+
+  autori/authors: 2002-2020 Jean Delvare <jdelvare@suse.de>
+  origine/origin: https://nongnu.org/dmidecode/
+dmsetup
+  versione/version: lvm2 2.03.16-3ubuntu3.2
+  licenza/licence: GPL-2.0, LGPL-2.1, BSD-2-Clause, GPL-2.0+
+  autori/authors: 1994 X Consortium
+  origine/origin: https://sourceware.org/lvm2/
+dosfstools
+  versione/version: dosfstools 4.2-1.1build1
+  licenza/licence: GPL-3+, public-domain
+  autori/authors: 1991 Linus Torvalds <torvalds@klaava.helsinki.fi>
+  origine/origin: https://github.com/dosfstools/dosfstools
+dpkg
+  versione/version: dpkg 1.22.6ubuntu6.7
+  licenza/licence: GPL-2+, public-domain-s-s-d
+  autori/authors: Copyright © 1994 Ian Murdock <imurdock@debian.org>
+  origine/origin: https://wiki.debian.org/Teams/Dpkg
+dracut-install
+  versione/version: dracut 060+5-1ubuntu3.4
+  licenza/licence: GPL-2+, BSD-3-clause, LGPL-2.1+
+  autori/authors: 2005-2012, Red Hat, Inc.
+  origine/origin: https://github.com/dracutdevs/dracut/wiki/
+e2fsprogs
+  versione/version: e2fsprogs 1.47.0-2.4~exp1ubuntu4.1
+  licenza/licence: GPL-2, LGPL-2, BSD-3-Clause, Apache-2, ISC, GPL or MIT-US-export, Kazlib, Latex2e, GPL-2+ with Texinfo exception
+  autori/authors: 1993-2018 Theodore Ts'o <tytso@mit.edu>
+  origine/origin: http://e2fsprogs.sourceforge.net
+efibootmgr
+  versione/version: efibootmgr 18-1build2
+  licenza/licence: GPL-2.0+
+  autori/authors: 2001-2009 Dell, Inc <Matt_Domsch@Dell.com>
+eject
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+exfatprogs
+  versione/version: exfatprogs 1.2.2-1build1
+  licenza/licence: GPL-2
+  autori/authors: Copyright (C) 2019, 2021 Namjae Jeon <linkinjeon@kernel.org>
+  origine/origin: https://github.com/exfatprogs/exfatprogs
+f2fs-tools
+  versione/version: f2fs-tools 1.16.0-1
+  licenza/licence: GPL-2, GPL-2 or LGPL-2, BSD-2-clause, GPL-2+, LGPL-2
+  autori/authors: 1997 Kaz Kylheku <kaz@ashi.footprints.net>
+  origine/origin: https://www.kernel.org/doc/html/latest/filesystems/f2fs.html
+fdisk
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+file
+  versione/version: file 1:5.45-3build1
+  licenza/licence: BSD-2-Clause-alike, public-domain, BSD-2-Clause-netbsd, BSD-2-Clause-regents, MIT-Old-Style-with-legal-disclaimer-2
+  autori/authors: 1985-1995 Ian F. Darwin
+  origine/origin: https://www.darwinsys.com/file/
+finalrd
+  versione/version: finalrd 9build1
+  licenza/licence: GPL-3
+  autori/authors: 2018 Canonical Ltd
+  origine/origin: https://launchpad.net/finalrd
+findutils
+  versione/version: findutils 4.9.0-5build1
+  licenza/licence: GFDL-NIV-1.3+, GPL-3+, FSFAP, GPL-3+ with Autoconf-data exception, FSFULLR, GPL-2+ with Autoconf-data exception, GPL-2+, X11, public-domain, GPL with automake exception, LGPL-2.1+, LGPL-2+, LGPL-3+, BSD-3-clause and/or GPL-3+, GPL-3+ with Bison-2.2 exception, LGPL-3, ISC and/or LGPL-2.1+, BSD-3-clause, ISC
+  autori/authors: 1996-2022, Free Software Foundation, Inc.
+  origine/origin: https://savannah.gnu.org/projects/findutils/
+fontconfig
+  versione/version: fontconfig 2.15.0-1.1ubuntu2
+  licenza/licence: vedi copyright / see copyright
+  autori/authors: © 2001,2003 Keith Packard
+  origine/origin: https://www.freedesktop.org/wiki/Software/fontconfig/
+fontconfig-config
+  versione/version: fontconfig 2.15.0-1.1ubuntu2
+  licenza/licence: vedi copyright / see copyright
+  autori/authors: © 2001,2003 Keith Packard
+  origine/origin: https://www.freedesktop.org/wiki/Software/fontconfig/
+fonts-dejavu-core
+  versione/version: fonts-dejavu 2.37-8
+  licenza/licence: bitstream-vera, GPL-2+
+  autori/authors: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+  origine/origin: https://dejavu-fonts.github.io/
+fonts-dejavu-mono
+  versione/version: fonts-dejavu 2.37-8
+  licenza/licence: bitstream-vera, GPL-2+
+  autori/authors: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.
+  origine/origin: https://dejavu-fonts.github.io/
+fonts-inter
+  versione/version: fonts-inter 4.0+ds-1
+  licenza/licence: OFL-1.1 and Apache-2.0, OFL-1.1, Apache-2.0, GPL-2+
+  autori/authors: 2016-2023 The Inter Project Authors <rasmus@notion.se>
+  origine/origin: https://rsms.me/inter/
+fonts-montserrat
+  versione/version: fonts-montserrat 7.222-2
+  licenza/licence: OFL-1.1, CC0-1
+  autori/authors: 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)
+  origine/origin: https://github.com/JulietaUla/Montserrat
+fonts-urw-base35
+  versione/version: fonts-urw-base35 20200910-8
+  licenza/licence: AGPL-3 with Font exception, CC-BY-4.0, GPL-2+, AGPL-3
+  autori/authors: 2015 URW Software
+  origine/origin: https://github.com/ArtifexSoftware/urw-base35-fonts
+fuse3
+  versione/version: fuse3 3.14.0-5build1
+  licenza/licence: GPL-2, LGPL-2.1, GPL-2+
+  autori/authors: 2016-     Nikolaus Rath <Nikolaus@rath.org>,
+  origine/origin: https://github.com/libfuse/libfuse/wiki
+gcc-13-base
+  versione/version: gcc-13 13.3.0-6ubuntu2~24.04.2
+  licenza/licence: GPL, GPL-3, GFDL-1.2, GPL-2, Artistic, LGPL
+  autori/authors: 1986, 1987, 1988, 1989, 1990, 1991, 1992, 1993, 1994,
+  origine/origin: http://gcc.gnu.org/
+gcc-14-base
+  versione/version: gcc-14 14.2.0-4ubuntu2~24.04.2
+  licenza/licence: GPL, GPL-3, GFDL-1.2, Artistic, LGPL
+  autori/authors: 1986-2024 Free Software Foundation, Inc.
+  origine/origin: http://gcc.gnu.org/
+gddrescue
+  versione/version: gddrescue 1.27-1
+  licenza/licence: GPL-2+
+  autori/authors: 2004-2018 Antonio Diaz Diaz <antonio@gnu.org>
+  origine/origin: https://www.gnu.org/software/ddrescue/ddrescue.html
+gdisk
+  versione/version: gdisk 1.0.10-1build1
+  licenza/licence: LGPL-2.0+
+  autori/authors: 2009-2018 Roderick W. Smith <rodsmith@rodsbooks.com>
+  origine/origin: http://sourceforge.net/projects/gptfdisk/
+gir1.2-atk-1.0
+  versione/version: at-spi2-core 2.52.0-1build1
+  licenza/licence: LGPL-2+, LGPL-2.1+, AFL-2.1 or GPL-2+, GPL-2, public-domain, AFL-2.1, GPL-2+
+  autori/authors: 2001-2003 Sun Microsystems Inc.
+  origine/origin: https://wiki.gnome.org/Accessibility
+gir1.2-freedesktop
+  versione/version: gobject-introspection 1.80.1-1
+  licenza/licence: GPL-2+, LGPL-2+, LGPL-2 or MPL-1.1, LGPL-2.1+, BSD-2-clause, FSFAP and FSFULLR, Expat and GPL-2+, LGPL-2+ and LGPL-2.1+ and FSFULLR and CC0-1.0, AFL-2.0 or LGPL-2.1+, Unicode-DFS-2016, Expat, LGPL-3+, Apache-2.0 with LLVM exception, LGPL-2.1+ and Kuchling-PD and Plumb-PD, bzip2-1.0.6, CC-BY-SA-3.0, GPL with Autoconf exception, AFL-2.0, CC0-1.0, FSFAP, FSFULLR, Kuchling-PD, LGPL-2, MPL-1.1, Plumb-PD
+  autori/authors: 2012 Canonical Ltd
+  origine/origin: https://wiki.gnome.org/GObjectIntrospection
+gir1.2-gdkpixbuf-2.0
+  versione/version: gdk-pixbuf 2.42.10+dfsg-3ubuntu3.4
+  licenza/licence: LGPL-2+ and LGPL-2.1+ and CC0-1.0, GPL-2+, CC0-1.0, LGPL-2+, LGPL-2.1+
+  autori/authors: Copyright (C) 1999-2016 Red Hat, Inc
+  origine/origin: https://www.gtk.org/
+gir1.2-girepository-2.0
+  versione/version: gobject-introspection 1.80.1-1
+  licenza/licence: GPL-2+, LGPL-2+, LGPL-2 or MPL-1.1, LGPL-2.1+, BSD-2-clause, FSFAP and FSFULLR, Expat and GPL-2+, LGPL-2+ and LGPL-2.1+ and FSFULLR and CC0-1.0, AFL-2.0 or LGPL-2.1+, Unicode-DFS-2016, Expat, LGPL-3+, Apache-2.0 with LLVM exception, LGPL-2.1+ and Kuchling-PD and Plumb-PD, bzip2-1.0.6, CC-BY-SA-3.0, GPL with Autoconf exception, AFL-2.0, CC0-1.0, FSFAP, FSFULLR, Kuchling-PD, LGPL-2, MPL-1.1, Plumb-PD
+  autori/authors: 2012 Canonical Ltd
+  origine/origin: https://wiki.gnome.org/GObjectIntrospection
+gir1.2-glib-2.0
+  versione/version: glib2.0 2.80.0-6ubuntu3.10
+  licenza/licence: LGPL-2.1+, old-glib-tests, AFL-2.0 or LGPL-2.1+, Janik-permissive, LGPL-2+, FSFULLR, Iconv-PD, CC0-1.0, CC0-1.0 or Mingw-PD, Janik-permissive and old-glib-tests, Unicode-DFS-2016, Expat, GPL-2+, LGPL-3+, Apache-2.0 with LLVM exception, LGPL-2.1+ and Kuchling-PD and Plumb-PD, bzip2-1.0.6, CC-BY-SA-3.0, cmph, AFL-2.0, Kuchling-PD, Mingw-PD, Plumb-PD
+  autori/authors: 2019 Aaron Boxer
+  origine/origin: https://wiki.gnome.org/Projects/GLib
+gir1.2-gtk-3.0
+  versione/version: gtk+3.0 3.24.41-4ubuntu1.3
+  licenza/licence: LGPL-2+ and LGPL-2.1+ and Expat, GPL-3+, LGPL-2+, CC-BY-SA-4.0, unencumbered, other, SWL, LGPL-2+ or SWL, X11R5-permissive, Expat, Apache-2.0, LGPL-2+ and ZPL-2.1, check-gdk-cairo-permissive, LGPL-2.1+, ZPL-2.1
+  autori/authors: Copyright (C) 1986, 1987, 1998  The Open Group
+  origine/origin: https://www.gtk.org/
+gir1.2-harfbuzz-0.0
+  versione/version: harfbuzz 8.3.0-2ubuntu0.1
+  licenza/licence: MIT, Unicode, ISC, Apache-2.0, OFL-1.1, Monotype, CC0-1.0, GPL-3+, GPL-2+ with Font exception, UFL-1.0, FSFULLR, GPL-2+ with AutoConf exception, GPL-3+ with AutoConf exception, FSFAP, LGPL-2.1+, GPL-2+ with LibTool exception, Expat, FSFUL
+  autori/authors: 2018-2020, Adobe, Inc
+  origine/origin: https://www.freedesktop.org/wiki/Software/HarfBuzz
+gir1.2-pango-1.0
+  versione/version: pango1.0 1.52.1+ds-1ubuntu0.24.04.1
+  licenza/licence: LGPL-2+ and LGPL-2.1+, Example, LGPL-2+, LGPL-2+ and TCL, Unicode, LGPL-2+ and ICU, Chromium-BSD-style, Apache-2 and Bitstream-Vera and OFL-1.1, Apache-2, Bitstream-Vera, ICU, LGPL-2.1+, TCL, OFL-1.1
+  autori/authors: 1999-2019  Red Hat
+  origine/origin: https://www.pango.org/
+gpgv
+  versione/version: gnupg2 2.4.4-2ubuntu17.7
+  licenza/licence: GPL-3+, permissive, LGPL-2.1+, LGPL-3+ or GPL-2+, Expat, GPL-3+ or BSD-3-clause, LGPL-3+, RFC-Reference, TinySCHEME, CC0-1.0, BSD-3-clause, GPL-2+
+  autori/authors: 1992, 1995-2020, Free Software Foundation, Inc
+  origine/origin: https://www.gnupg.org/
+grep
+  versione/version: grep 3.11-4build1
+  licenza/licence: GPL-3+
+  autori/authors: 1992, 1997-2002, 2004-2012 Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/grep/
+gtk-update-icon-cache
+  versione/version: gtk+3.0 3.24.41-4ubuntu1.3
+  licenza/licence: LGPL-2+ and LGPL-2.1+ and Expat, GPL-3+, LGPL-2+, CC-BY-SA-4.0, unencumbered, other, SWL, LGPL-2+ or SWL, X11R5-permissive, Expat, Apache-2.0, LGPL-2+ and ZPL-2.1, check-gdk-cairo-permissive, LGPL-2.1+, ZPL-2.1
+  autori/authors: Copyright (C) 1986, 1987, 1998  The Open Group
+  origine/origin: https://www.gtk.org/
+gzip
+  versione/version: gzip 1.12-1ubuntu3.2
+  licenza/licence: GPL-3+, GFDL-1.3+-no-invariant, FSF-manpages
+  autori/authors: 1999-2022 Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/gzip/
+hdparm
+  versione/version: hdparm 9.65+ds-1build1
+  licenza/licence: hdparm, GPL-2+ or BSD-2-clause, GPL-2+, BSD-2-clause
+  autori/authors: 2006-2022 Mark Lord <mlord@pobox.com>
+  origine/origin: http://sourceforge.net/projects/hdparm/
+hfsprogs
+  versione/version: hfsprogs 540.1.linux3-5build3
+  licenza/licence: APSL, MIT
+  autori/authors: Copyright (c) 2010 Apple Inc. All rights reserved.
+  origine/origin: https://opensource.apple.com/source/diskdev_cmds/
+hicolor-icon-theme
+  versione/version: hicolor-icon-theme 0.17-2
+  licenza/licence: GPL-2+
+  autori/authors: 2002-2017 Alexander Larsson
+hostname
+  versione/version: hostname 3.23+nmu2ubuntu2
+  licenza/licence: GPL-2
+  autori/authors: Copyright (C) 2009 Michael Meskes <meskes@debian.org>
+humanity-icon-theme
+  versione/version: humanity-icon-theme 0.6.16
+  licenza/licence: GPL-2, GPL-3, LGPL-3
+  autori/authors: Canonical Ltd, and is under the terms of the
+init-system-helpers
+  versione/version: init-system-helpers 1.66ubuntu1
+  licenza/licence: BSD-3-clause, GPL-2+
+  autori/authors: 2013 Michael Stapelberg
+initramfs-tools
+  versione/version: initramfs-tools 0.142ubuntu25.8
+  licenza/licence: GPL-2
+  autori/authors: 2005 - 2011 maximilian attems
+initramfs-tools-bin
+  versione/version: initramfs-tools 0.142ubuntu25.8
+  licenza/licence: GPL-2
+  autori/authors: 2005 - 2011 maximilian attems
+initramfs-tools-core
+  versione/version: initramfs-tools 0.142ubuntu25.8
+  licenza/licence: GPL-2
+  autori/authors: 2005 - 2011 maximilian attems
+intel-microcode
+  versione/version: intel-microcode 3.20260210.0ubuntu0.24.04.1
+  licenza/licence: GPL-2
+  autori/authors: <1995-2019>, Intel Corporation.
+  origine/origin: https://github.com/intel/Intel-Linux-Processor-Microcode-Data-Files
+iproute2
+  versione/version: iproute2 6.1.0-1ubuntu6.4
+  licenza/licence: GPL-2
+  autori/authors: 1996-2001 Alexey Kuznetsov <kuznet@ms2.inr.ac.ru>
+  origine/origin: https://wiki.linuxfoundation.org/networking/iproute2
+iputils-ping
+  versione/version: iputils 3:20240117-1ubuntu0.1
+  licenza/licence: BSD-3-clause, GPL-2+, public-domain
+  autori/authors: Copyright (c) 1989 The Regents of the University of California.
+  origine/origin: https://github.com/iputils/iputils/
+isc-dhcp-client
+  versione/version: isc-dhcp 4.4.3-P1-4ubuntu2
+  licenza/licence: MPL-2.0, GPL-2
+  autori/authors: 2004-2022 by Internet Systems Consortium, Inc. ("ISC")
+  origine/origin: http://www.isc.org
+iso-codes
+  versione/version: iso-codes 4.16.0-1
+  licenza/licence: LGPL-2.1+
+  autori/authors: © 2001-2008 Alastair McKinstry
+  origine/origin: https://salsa.debian.org/iso-codes-team/iso-codes
+iucode-tool
+  versione/version: iucode-tool 2.3.1-3build1
+  licenza/licence: GPL-2.0+, GAP~INSTALL, GAP~Makefile, GPL3.0+ with Autoconf exception, GPL-2.0+ with Autoconf exception, GAP~configure, GPL-3.0+ with Autoconf macro archive exception, GAP~m4reqdef, Expat~X with X exception, GPL-3.0+, Expat~X
+  autori/authors: Copyright (c) 2010-2017 Henrique de Moraes Holschuh
+  origine/origin: https://gitlab.com/iucode-tool
+jfsutils
+  versione/version: jfsutils 1.1.15-5build4
+  licenza/licence: GPL
+  autori/authors: International Business Machines Corp., 2000-2007
+  origine/origin: https://jfs.sourceforge.net/
+kbd
+  versione/version: kbd 2.6.4-2ubuntu2
+  licenza/licence: GPL-2+, GPL-any, GPL-2-with-exceptions
+  autori/authors: 1994–1999, Andries E. Brouwer,
+  origine/origin: https://kbd-project.org/
+keyboard-configuration
+  versione/version: console-setup 1.226ubuntu1.1
+  licenza/licence: GPL-2
+  autori/authors: 2007, 2011 Anton Zinoviev <anton@lml.bas.bg>
+keyutils
+  versione/version: keyutils 1.6.3-3build1
+  licenza/licence: GPL-2+, LGPL-2+
+  autori/authors: 2005-2018, Red Hat <http://www.redhat.com/>
+  origine/origin: https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git
+klibc-utils
+  versione/version: klibc 2.0.13-4ubuntu0.2
+  licenza/licence: GPL-2
+  autori/authors: 2004-2006 H. Peter Anvin <hpa@zytor.com>
+  origine/origin: https://git.kernel.org/cgit/libs/klibc/klibc.git
+kmod
+  versione/version: kmod 31+20240202-2ubuntu7.2
+  licenza/licence: LGPL-2.1+, GPL-2+
+  autori/authors: (C) 2011-2013  ProFUSION embedded systems
+libacl1
+  versione/version: acl 2.3.2-1build1.1
+  licenza/licence: GPL-2+, LGPL-2+
+  autori/authors: Copyright © 2000-2008 Silicon Graphics, Inc.
+  origine/origin: https://savannah.nongnu.org/projects/acl/
+libaio1t64
+  versione/version: libaio 0.3.113-6build1.1
+  licenza/licence: LGPL-2.1+
+  autori/authors: Copyright © 2002-2003 Benjamin LaHaise <bcrl@redhat.com>
+  origine/origin: https://pagure.io/libaio
+libaom3
+  versione/version: aom 3.8.2-2ubuntu0.2
+  licenza/licence: BSD-2-clause, public-domain-md5, BSD-3-clause, BSD-2-Clause, ISC, Expat
+  autori/authors: 2001-2022, Alliance for Open Media
+  origine/origin: https://aomedia.googlesource.com/aom/
+libapparmor1
+  versione/version: apparmor 4.0.1really4.0.1-0ubuntu0.24.04.9
+  licenza/licence: GPL-2+, BSD-3-clause or GPL-2+, LGPL-2.1+, GPL-2, BSD-3-clause
+  autori/authors: 1998-2010 Novell/SuSE/Immunix
+  origine/origin: https://apparmor.net/
+libapt-pkg6.0t64
+  versione/version: apt 2.8.4ubuntu0.1
+  licenza/licence: GPL-2+, GPL-2, BSD-3-clause, Expat
+  autori/authors: 1997-1999 Jason Gunthorpe and others
+libargon2-1
+  versione/version: argon2 0~20190702+dfsg-4build1
+  licenza/licence: CC0 or Apache-2.0, CC0, Apache-2.0
+  autori/authors: 2015 Daniel Dinu <dumitru-daniel.dinu@uni.lu>
+  origine/origin: https://github.com/P-H-C/phc-winner-argon2
+libassuan0
+  versione/version: libassuan 2.5.6-1build1
+  licenza/licence: LGPL-2.1+, GAP~FSF, LGPL-3+, GPL-2+ with libtool exception, GPL-3+, GAP, GPL-2+
+  autori/authors: 1992-2023, Free Software Foundation, Inc
+  origine/origin: https://www.gnupg.org/related_software/libassuan/index.html
+libatk-bridge2.0-0t64
+  versione/version: at-spi2-core 2.52.0-1build1
+  licenza/licence: LGPL-2+, LGPL-2.1+, AFL-2.1 or GPL-2+, GPL-2, public-domain, AFL-2.1, GPL-2+
+  autori/authors: 2001-2003 Sun Microsystems Inc.
+  origine/origin: https://wiki.gnome.org/Accessibility
+libatk1.0-0t64
+  versione/version: at-spi2-core 2.52.0-1build1
+  licenza/licence: LGPL-2+, LGPL-2.1+, AFL-2.1 or GPL-2+, GPL-2, public-domain, AFL-2.1, GPL-2+
+  autori/authors: 2001-2003 Sun Microsystems Inc.
+  origine/origin: https://wiki.gnome.org/Accessibility
+libatspi2.0-0t64
+  versione/version: at-spi2-core 2.52.0-1build1
+  licenza/licence: LGPL-2+, LGPL-2.1+, AFL-2.1 or GPL-2+, GPL-2, public-domain, AFL-2.1, GPL-2+
+  autori/authors: 2001-2003 Sun Microsystems Inc.
+  origine/origin: https://wiki.gnome.org/Accessibility
+libattr1
+  versione/version: attr 1:2.5.2-1ubuntu0.1
+  licenza/licence: GPL-2+, LGPL-2+
+  autori/authors: Copyright © 2000-2007 Silicon Graphics, Inc.
+  origine/origin: https://savannah.nongnu.org/projects/attr/
+libaudit-common
+  versione/version: audit 1:3.1.2-2.1ubuntu0.1
+  licenza/licence: GPL-2, LGPL-2.1
+  autori/authors: 2012-2016 Steve Grubb <sgrubb@redhat.com>
+  origine/origin: https://people.redhat.com/sgrubb/audit/
+libaudit1
+  versione/version: audit 1:3.1.2-2.1ubuntu0.1
+  licenza/licence: GPL-2, LGPL-2.1
+  autori/authors: 2012-2016 Steve Grubb <sgrubb@redhat.com>
+  origine/origin: https://people.redhat.com/sgrubb/audit/
+libavahi-client3
+  versione/version: avahi 0.8-13ubuntu6.3
+  licenza/licence: LGPL-2.1, GPL-2, GPL
+  autori/authors: 2004 Oren Ben-Kiki
+  origine/origin: https://avahi.org/
+libavahi-common-data
+  versione/version: avahi 0.8-13ubuntu6.3
+  licenza/licence: LGPL-2.1, GPL-2, GPL
+  autori/authors: 2004 Oren Ben-Kiki
+  origine/origin: https://avahi.org/
+libavahi-common3
+  versione/version: avahi 0.8-13ubuntu6.3
+  licenza/licence: LGPL-2.1, GPL-2, GPL
+  autori/authors: 2004 Oren Ben-Kiki
+  origine/origin: https://avahi.org/
+libblkid1
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+libbpf1
+  versione/version: libbpf 1.3.0-2ubuntu0.1
+  licenza/licence: LGPL-2.1 or BSD-2-Clause, GPL-2.0, GPL-2 with Linux-syscall-note exception, GPL-2 with Linux-syscall-note exception OR BSD-3-Clause, GPL-2+, LGPL-2.1, BSD-2-Clause, BSD-3-Clause
+  autori/authors: 2013-2015 Alexei Starovoitov <ast@kernel.org>
+libbrotli1
+  versione/version: brotli 1.1.0-2ubuntu0.1
+  licenza/licence: MIT
+  autori/authors: 2009, 2010, 2013-2015 by the Brotli Authors
+  origine/origin: https://github.com/google/brotli
+libbsd0
+  versione/version: libbsd 0.12.1-1build1.1
+  licenza/licence: BSD-3-clause, BSD-3-clause-Regents, BSD-3-clause-Regents and BSD-2-clause-NetBSD, BSD-3-clause-author, BSD-3-clause-John-Birrell, BSD-5-clause-Peter-Wemm, BSD-2-clause-NetBSD, BSD-2-clause, BSD-2-clause-verbatim, BSD-2-clause-author, ISC, ISC-Original, Expat, public-domain, Beerware
+  autori/authors: Copyright © 2004-2024 Guillem Jover <guillem@hadrons.org>
+  origine/origin: https://libbsd.freedesktop.org/
+libbz2-1.0
+  versione/version: bzip2 1.0.8-5.1ubuntu0.1
+  licenza/licence: BSD-variant, GPL-2
+  autori/authors: 1996-2010 Julian R Seward <jseward@bzip.org>
+  origine/origin: https://sourceware.org/bzip2/
+libc-bin
+  versione/version: glibc 2.39-0ubuntu8.14
+  licenza/licence: LGPL-2.1, GPL-2, GFDL-1.3
+  autori/authors: 1991-2015 Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/libc/libc.html
+libc6
+  versione/version: glibc 2.39-0ubuntu8.14
+  licenza/licence: LGPL-2.1, GPL-2, GFDL-1.3
+  autori/authors: 1991-2015 Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/libc/libc.html
+libcairo-gobject2
+  versione/version: cairo 1.18.0-3build1
+  licenza/licence: LGPL-2.1
+  autori/authors: 1999 Tom Tromey
+  origine/origin: https://cairographics.org/
+libcairo2
+  versione/version: cairo 1.18.0-3build1
+  licenza/licence: LGPL-2.1
+  autori/authors: 1999 Tom Tromey
+  origine/origin: https://cairographics.org/
+libcap-ng0
+  versione/version: libcap-ng 0.8.4-2build2
+  licenza/licence: LGPL-2.1+, GPL-2+, GPL-3
+  autori/authors: 2009-2023 Red Hat Inc.
+  origine/origin: https://people.redhat.com/sgrubb/libcap-ng
+libcap2
+  versione/version: libcap2 1:2.66-5ubuntu2.4
+  licenza/licence: BSD-3-clause or GPL-2, BSD-3-clause or GPL-2+, BSD-3-clause, GPL-2, GPL-2+
+  autori/authors: 1997-2016 Andrew G. Morgan <morgan@linux.kernel.org>
+  origine/origin: https://sites.google.com/site/fullycapable/
+libcap2-bin
+  versione/version: libcap2 1:2.66-5ubuntu2.4
+  licenza/licence: BSD-3-clause or GPL-2, BSD-3-clause or GPL-2+, BSD-3-clause, GPL-2, GPL-2+
+  autori/authors: 1997-2016 Andrew G. Morgan <morgan@linux.kernel.org>
+  origine/origin: https://sites.google.com/site/fullycapable/
+libcolord2
+  versione/version: colord 1.4.7-1build2
+  licenza/licence: GPL-2+, LGPL-2.1+, GFDL-NIV, CC0-1.0, CC0-1.0 and NPES, NPES
+  autori/authors: © 2009-2013 Richard Hughes <richard@hughsie.com>
+  origine/origin: https://www.freedesktop.org/software/colord/
+libcom-err2
+  versione/version: e2fsprogs 1.47.0-2.4~exp1ubuntu4.1
+  licenza/licence: GPL-2, LGPL-2, BSD-3-Clause, Apache-2, ISC, GPL or MIT-US-export, Kazlib, Latex2e, GPL-2+ with Texinfo exception
+  autori/authors: 1993-2018 Theodore Ts'o <tytso@mit.edu>
+  origine/origin: http://e2fsprogs.sourceforge.net
+libcrypt1
+  versione/version: libxcrypt 1:4.4.36-4build1
+  licenza/licence: BSD
+  autori/authors: Thorsten Kukuk, Björn Esser, Zack Weinberg; LGPL (v2.1 or later):
+libcryptsetup12
+  versione/version: cryptsetup 2:2.7.0-1ubuntu4.4
+  licenza/licence: GPL-2+ with OpenSSL exception, GPL-2+, GPL-3+, LGPL-2.1+, LGPL-2.1+ with OpenSSL exception, CC0 or Apache-2.0, public-domain, CC0, Apache-2.0
+  autori/authors: © 2004      Christophe Saout <christophe@saout.de>
+  origine/origin: https://gitlab.com/cryptsetup/cryptsetup
+libcups2t64
+  versione/version: cups 2.4.7-1.2ubuntu7.17
+  licenza/licence: Apache-2.0-with-GPL2-LGPL2-Exception, FSFUL, Zlib, Apache-2.0, Apache-2.0-with-GPL2-LGPL2-Exception or BSD-2-clause, BSD-2-Clause
+  autori/authors: 2020-2021 by Michael R Sweet
+  origine/origin: https://github.com/OpenPrinting/cups/
+libdatrie1
+  versione/version: libdatrie 0.2.13-3build1
+  licenza/licence: LGPL-2.1+, GPL-2+
+  autori/authors: 2006-2021 Theppitak Karoonboonyanan <theppitak@gmail.com>
+  origine/origin: https://linux.thai.net/projects/libthai
+libdb5.3t64
+  versione/version: db5.3 5.3.28+dfsg2-7
+  licenza/licence: Sleepycat and BSD-3-clause, Sleepycat, BSD-3-clause, Ms-PL, GPL or Artistic, X11, MIT-old, TCL-like, BSD-3-clause-fjord, GPL-3, zlib, Artistic or BSD-3-clause, GPL
+  autori/authors: Copyright (c) 1990, 2013 Oracle and/or its affiliates.  All rights reserved.
+  origine/origin: http://www.oracle.com/technetwork/database/database-technologies/berkeleydb/overview/index.html
+libdbus-1-3
+  versione/version: dbus 1.14.10-4ubuntu4.2
+  licenza/licence: GPL-2+ or AFL-2.1, and Expat and Tcl-BSDish, GPL-2+, BSD-3-clause and BSD-3-clause-generic, autoconf-archive-permissive, FSF-unlimited-permission, LGPL-2.1+, g10-permissive, Expat, Tcl-BSDish, BSD-3-clause, BSD-3-clause-generic, AFL-2.1
+  autori/authors: © 1994-2020 dbus contributors, see source code for details
+  origine/origin: https://dbus.freedesktop.org/
+libdconf1
+  versione/version: dconf 0.40.0-4ubuntu0.1
+  licenza/licence: LGPL-2+, GPL-3
+  autori/authors: 2008,2009 Ryan Lortie <desrt@desrt.ca>
+  origine/origin: https://wiki.gnome.org/Projects/dconf
+libdebconfclient0
+  versione/version: cdebconf 0.271ubuntu3
+  licenza/licence: BSD-2-Clause, GPL-2+, BSD-2-clause
+  autori/authors: 2000-2009 by Randolph Chung <tausq@debian.org>, the d-i team, and Canonical Ltd.
+libdeflate0
+  versione/version: libdeflate 1.19-1build1.1
+  licenza/licence: Expat
+  autori/authors: 2016, 2018, Eric Biggers
+  origine/origin: https://github.com/ebiggers/libdeflate
+libdevmapper-event1.02.1
+  versione/version: lvm2 2.03.16-3ubuntu3.2
+  licenza/licence: GPL-2.0, LGPL-2.1, BSD-2-Clause, GPL-2.0+
+  autori/authors: 1994 X Consortium
+  origine/origin: https://sourceware.org/lvm2/
+libdevmapper1.02.1
+  versione/version: lvm2 2.03.16-3ubuntu3.2
+  licenza/licence: GPL-2.0, LGPL-2.1, BSD-2-Clause, GPL-2.0+
+  autori/authors: 1994 X Consortium
+  origine/origin: https://sourceware.org/lvm2/
+libdrm-amdgpu1
+  versione/version: libdrm 2.4.125-1ubuntu0.1~24.04.2
+  licenza/licence: MIT
+  autori/authors: 2005 Adam Jackson.
+  origine/origin: https://gitlab.freedesktop.org/mesa/drm/
+libdrm-common
+  versione/version: libdrm 2.4.125-1ubuntu0.1~24.04.2
+  licenza/licence: MIT
+  autori/authors: 2005 Adam Jackson.
+  origine/origin: https://gitlab.freedesktop.org/mesa/drm/
+libdrm-intel1
+  versione/version: libdrm 2.4.125-1ubuntu0.1~24.04.2
+  licenza/licence: MIT
+  autori/authors: 2005 Adam Jackson.
+  origine/origin: https://gitlab.freedesktop.org/mesa/drm/
+libdrm2
+  versione/version: libdrm 2.4.125-1ubuntu0.1~24.04.2
+  licenza/licence: MIT
+  autori/authors: 2005 Adam Jackson.
+  origine/origin: https://gitlab.freedesktop.org/mesa/drm/
+libedit2
+  versione/version: libedit 3.1-20230828-1build1
+  licenza/licence: BSD-3-clause
+  autori/authors: Copyright (c) 1992, 1993
+  origine/origin: https://www.thrysoee.dk/editline/
+libefiboot1t64
+  versione/version: efivar 38-3.1build1
+  licenza/licence: LGPL-2.0+, GPL-2.0+
+  autori/authors: 2013-2014 Peter Jones <pjones@redhat.com>
+  origine/origin: https://github.com/rhinstaller/efivar
+libefivar1t64
+  versione/version: efivar 38-3.1build1
+  licenza/licence: LGPL-2.0+, GPL-2.0+
+  autori/authors: 2013-2014 Peter Jones <pjones@redhat.com>
+  origine/origin: https://github.com/rhinstaller/efivar
+libegl-mesa0
+  versione/version: mesa 25.2.8-0ubuntu0.24.04.5
+  licenza/licence: MIT, GPL-2, GPL-2 or MIT, GPL-1+, BSD-3-google, Khronos, Apache-2.0, BSL, MLAA, SGI, BSD-2-clause, MIT OR Apache-2.0, (MIT OR Apache-2.0) AND Unicode-DFS-2016, Apache-2.0 OR MIT, GPL, Unicode-DFS-2016
+  autori/authors: 2005 Aapo Tahkola
+  origine/origin: https://mesa3d.org/
+libegl1
+  versione/version: libglvnd 1.7.0-1build1
+  licenza/licence: MIT, Apache-2.0, public-domain, GPL-3+, BSD-1-clause, GPL
+  autori/authors: 2013-2017 NVIDIA Corporation
+  origine/origin: https://gitlab.freedesktop.org/glvnd/libglvnd
+libelf1t64
+  versione/version: elfutils 0.190-1.1ubuntu0.2
+  licenza/licence: GPL-3+, LGPL-3+ or GPL-2+, BSD-2-clause, GFDL-NIV-1.3, LGPL-2.1+, GPL-3+ with Bison exception
+  autori/authors: (C) 1996-2019 Red Hat, Inc.
+  origine/origin: https://sourceware.org/elfutils/
+libepoxy0
+  versione/version: libepoxy 1.5.10-1build1
+  licenza/licence: Expat
+  autori/authors: 2013-2014 Intel Corporation
+  origine/origin: https://github.com/anholt/libepoxy
+libevdev2
+  versione/version: libevdev 1.13.1+dfsg-1build1
+  licenza/licence: MIT, Apache-2.0, BSD-3, GPL-2, GPL-2+
+  autori/authors: 2013-2014, 2019, 2021 Red Hat, Inc.
+  origine/origin: https://www.freedesktop.org/wiki/Software/libevdev/
+libevent-core-2.1-7t64
+  versione/version: libevent 2.1.12-stable-9ubuntu2.3
+  licenza/licence: BSD-3-clause, FSFULLR, FSFULLR-No-Warranty, Expat, BSD-2-clause, BSL, FSFUL, GPL-2+, GPL-3+, ISC, curl
+  autori/authors: 2000-2007 Niels Provos <provos@citi.umich.edu>
+  origine/origin: https://libevent.org/
+libexpat1
+  versione/version: expat 2.6.1-2ubuntu0.10
+  licenza/licence: MIT
+  autori/authors: Copyright (C) Expat maintainers
+  origine/origin: https://libexpat.github.io/
+libext2fs2t64
+  versione/version: e2fsprogs 1.47.0-2.4~exp1ubuntu4.1
+  licenza/licence: GPL-2, LGPL-2, BSD-3-Clause, Apache-2, ISC, GPL or MIT-US-export, Kazlib, Latex2e, GPL-2+ with Texinfo exception
+  autori/authors: 1993-2018 Theodore Ts'o <tytso@mit.edu>
+  origine/origin: http://e2fsprogs.sourceforge.net
+libfdisk1
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+libffi8
+  versione/version: libffi 3.4.6-1build1
+  licenza/licence: Expat, X11, GPL-2+, GPL-3+, MPL-1.1 or GPL-2+ or LGPL-2.1+, public-domain, GPL
+  autori/authors: Copyright (c) 1996-2024 Red Hat, Inc.
+  origine/origin: https://sourceware.org/libffi/
+libfontconfig1
+  versione/version: fontconfig 2.15.0-1.1ubuntu2
+  licenza/licence: vedi copyright / see copyright
+  autori/authors: © 2001,2003 Keith Packard
+  origine/origin: https://www.freedesktop.org/wiki/Software/fontconfig/
+libfontenc1
+  versione/version: libfontenc 1:1.1.8-1build1
+  licenza/licence: MIT
+  autori/authors: 1998-2001 by Juliusz Chroboczek
+libfreetype6
+  versione/version: freetype 2.13.2+dfsg-1ubuntu0.2
+  licenza/licence: FTL, FTL and Expat, BSD-3-Clause, FSFAP, GPL-3+, Expat, GPL-2+, Public-Domain, MIT-SMC, BSL-1.0, MIT-Modern-Variant, Zlib, OpenGroup-MIT
+  autori/authors: 1996-2023 David Turner, Robert Wilhelm and Werner Lemberg
+  origine/origin: https://freetype.org
+libfribidi0
+  versione/version: fribidi 1.0.13-3build1
+  licenza/licence: LGPL-2.1+
+  autori/authors: 2001,2002,2004,2005 Behdad Esfahbod
+  origine/origin: http://www.fribidi.org/
+libfuse3-3
+  versione/version: fuse3 3.14.0-5build1
+  licenza/licence: GPL-2, LGPL-2.1, GPL-2+
+  autori/authors: 2016-     Nikolaus Rath <Nikolaus@rath.org>,
+  origine/origin: https://github.com/libfuse/libfuse/wiki
+libgbm1
+  versione/version: mesa 25.2.8-0ubuntu0.24.04.5
+  licenza/licence: MIT, GPL-2, GPL-2 or MIT, GPL-1+, BSD-3-google, Khronos, Apache-2.0, BSL, MLAA, SGI, BSD-2-clause, MIT OR Apache-2.0, (MIT OR Apache-2.0) AND Unicode-DFS-2016, Apache-2.0 OR MIT, GPL, Unicode-DFS-2016
+  autori/authors: 2005 Aapo Tahkola
+  origine/origin: https://mesa3d.org/
+libgcc-s1
+  versione/version: gcc-14 14.2.0-4ubuntu2~24.04.2
+  licenza/licence: GPL, GPL-3, GFDL-1.2, Artistic, LGPL
+  autori/authors: 1986-2024 Free Software Foundation, Inc.
+  origine/origin: http://gcc.gnu.org/
+libgcrypt20
+  versione/version: libgcrypt20 1.10.3-2ubuntu0.2
+  licenza/licence: LGPL, GPL-2
+  autori/authors: holders
+  origine/origin: https://gnupg.org/software/libgcrypt/
+libgdk-pixbuf-2.0-0
+  versione/version: gdk-pixbuf 2.42.10+dfsg-3ubuntu3.4
+  licenza/licence: LGPL-2+ and LGPL-2.1+ and CC0-1.0, GPL-2+, CC0-1.0, LGPL-2+, LGPL-2.1+
+  autori/authors: Copyright (C) 1999-2016 Red Hat, Inc
+  origine/origin: https://www.gtk.org/
+libgdk-pixbuf2.0-common
+  versione/version: gdk-pixbuf 2.42.10+dfsg-3ubuntu3.4
+  licenza/licence: LGPL-2+ and LGPL-2.1+ and CC0-1.0, GPL-2+, CC0-1.0, LGPL-2+, LGPL-2.1+
+  autori/authors: Copyright (C) 1999-2016 Red Hat, Inc
+  origine/origin: https://www.gtk.org/
+libgif7
+  versione/version: giflib 5.2.2-1ubuntu1.2
+  licenza/licence: MIT, ISC
+  autori/authors: (C) 1997 Eric S. Raymond <esr@thyrsus.com>
+  origine/origin: https://giflib.sourceforge.net/
+libgirepository-1.0-1
+  versione/version: gobject-introspection 1.80.1-1
+  licenza/licence: GPL-2+, LGPL-2+, LGPL-2 or MPL-1.1, LGPL-2.1+, BSD-2-clause, FSFAP and FSFULLR, Expat and GPL-2+, LGPL-2+ and LGPL-2.1+ and FSFULLR and CC0-1.0, AFL-2.0 or LGPL-2.1+, Unicode-DFS-2016, Expat, LGPL-3+, Apache-2.0 with LLVM exception, LGPL-2.1+ and Kuchling-PD and Plumb-PD, bzip2-1.0.6, CC-BY-SA-3.0, GPL with Autoconf exception, AFL-2.0, CC0-1.0, FSFAP, FSFULLR, Kuchling-PD, LGPL-2, MPL-1.1, Plumb-PD
+  autori/authors: 2012 Canonical Ltd
+  origine/origin: https://wiki.gnome.org/GObjectIntrospection
+libgl1
+  versione/version: libglvnd 1.7.0-1build1
+  licenza/licence: MIT, Apache-2.0, public-domain, GPL-3+, BSD-1-clause, GPL
+  autori/authors: 2013-2017 NVIDIA Corporation
+  origine/origin: https://gitlab.freedesktop.org/glvnd/libglvnd
+libgl1-mesa-dri
+  versione/version: mesa 25.2.8-0ubuntu0.24.04.5
+  licenza/licence: MIT, GPL-2, GPL-2 or MIT, GPL-1+, BSD-3-google, Khronos, Apache-2.0, BSL, MLAA, SGI, BSD-2-clause, MIT OR Apache-2.0, (MIT OR Apache-2.0) AND Unicode-DFS-2016, Apache-2.0 OR MIT, GPL, Unicode-DFS-2016
+  autori/authors: 2005 Aapo Tahkola
+  origine/origin: https://mesa3d.org/
+libglib2.0-0t64
+  versione/version: glib2.0 2.80.0-6ubuntu3.10
+  licenza/licence: LGPL-2.1+, old-glib-tests, AFL-2.0 or LGPL-2.1+, Janik-permissive, LGPL-2+, FSFULLR, Iconv-PD, CC0-1.0, CC0-1.0 or Mingw-PD, Janik-permissive and old-glib-tests, Unicode-DFS-2016, Expat, GPL-2+, LGPL-3+, Apache-2.0 with LLVM exception, LGPL-2.1+ and Kuchling-PD and Plumb-PD, bzip2-1.0.6, CC-BY-SA-3.0, cmph, AFL-2.0, Kuchling-PD, Mingw-PD, Plumb-PD
+  autori/authors: 2019 Aaron Boxer
+  origine/origin: https://wiki.gnome.org/Projects/GLib
+libglvnd0
+  versione/version: libglvnd 1.7.0-1build1
+  licenza/licence: MIT, Apache-2.0, public-domain, GPL-3+, BSD-1-clause, GPL
+  autori/authors: 2013-2017 NVIDIA Corporation
+  origine/origin: https://gitlab.freedesktop.org/glvnd/libglvnd
+libglx-mesa0
+  versione/version: mesa 25.2.8-0ubuntu0.24.04.5
+  licenza/licence: MIT, GPL-2, GPL-2 or MIT, GPL-1+, BSD-3-google, Khronos, Apache-2.0, BSL, MLAA, SGI, BSD-2-clause, MIT OR Apache-2.0, (MIT OR Apache-2.0) AND Unicode-DFS-2016, Apache-2.0 OR MIT, GPL, Unicode-DFS-2016
+  autori/authors: 2005 Aapo Tahkola
+  origine/origin: https://mesa3d.org/
+libglx0
+  versione/version: libglvnd 1.7.0-1build1
+  licenza/licence: MIT, Apache-2.0, public-domain, GPL-3+, BSD-1-clause, GPL
+  autori/authors: 2013-2017 NVIDIA Corporation
+  origine/origin: https://gitlab.freedesktop.org/glvnd/libglvnd
+libgmp10
+  versione/version: gmp 2:6.3.0+dfsg-2ubuntu6.1
+  licenza/licence: GPL-2+ or LGPL-3+, GPL-3+, GPL-3+ with Bison exception, GPL-2+, LGPL-3+
+  autori/authors: 1991, 1996, 1999, 2000, 2007 Free Software Foundation, Inc.
+  origine/origin: https://gmplib.org/
+libgnutls30t64
+  versione/version: gnutls28 3.8.3-1.1ubuntu3.6
+  licenza/licence: The main library is licensed under GNU Lesser, CC0 license, Expat, Apache-2.0, LGPLv3+_or_GPLv2+, LGPLv2.1+, GPLv3+, BSD-3-Clause
+  autori/authors: --------------------
+  origine/origin: https://www.gnutls.org/
+libgpg-error0
+  versione/version: libgpg-error 1.47-3build2.1
+  licenza/licence: LGPL-2.1+, LGPL-2.1+ or BSD-3-clause, g10-permissive, GPL-3+, BSD-3-clause
+  autori/authors: 2001-2004, 2010, 2012-2023, g10 Code GmbH
+  origine/origin: https://www.gnupg.org/related_software/libgpg-error/
+libgraphite2-3
+  versione/version: graphite2 1.3.14-2ubuntu0.24.04.1
+  licenza/licence: LGPL-2.1+ or MPL-1.1 or GPL-2+, LGPL-2.1+, public-domain, Artistic or GPL-1+, LGPL-2.1+ or GPL-2+ or MPL-1.1, custom-sil-open-font-license, Artistic, GPL-1+, GPL-2+, MPL-1.1
+  autori/authors: (C) 2010-2011, SIL International
+  origine/origin: https://graphite.sil.org/
+libgs-common
+  versione/version: ghostscript 10.02.1~dfsg1-0ubuntu7.10
+  licenza/licence: AGPL-3+, AGPL-3+ and FTL, none, BSD-3-Clause~Adobe, LGPL-2.1, GPL-1+, AGPL-3+ with font exception, GAP~configure, GPL-2+, ZLIB, BSD-3-Clause, Expat~SunSoft with SunSoft exception, Expat, public-domain, Apache-2.0, GPL-3+ with Autoconf exception, ISC, Expat~Ghostgum, MIT-Open-Group, NTP~Lucent, NTP~WSU, X11, GPL-3+, AGPL-3, Expat~SunSoft, FTL
+  autori/authors: 1992-1996, 1999-2023  Aladdin Enterprises, Menlo Park, CA
+  origine/origin: https://www.ghostscript.com/
+libgs10
+  versione/version: ghostscript 10.02.1~dfsg1-0ubuntu7.10
+  licenza/licence: AGPL-3+, AGPL-3+ and FTL, none, BSD-3-Clause~Adobe, LGPL-2.1, GPL-1+, AGPL-3+ with font exception, GAP~configure, GPL-2+, ZLIB, BSD-3-Clause, Expat~SunSoft with SunSoft exception, Expat, public-domain, Apache-2.0, GPL-3+ with Autoconf exception, ISC, Expat~Ghostgum, MIT-Open-Group, NTP~Lucent, NTP~WSU, X11, GPL-3+, AGPL-3, Expat~SunSoft, FTL
+  autori/authors: 1992-1996, 1999-2023  Aladdin Enterprises, Menlo Park, CA
+  origine/origin: https://www.ghostscript.com/
+libgs10-common
+  versione/version: ghostscript 10.02.1~dfsg1-0ubuntu7.10
+  licenza/licence: AGPL-3+, AGPL-3+ and FTL, none, BSD-3-Clause~Adobe, LGPL-2.1, GPL-1+, AGPL-3+ with font exception, GAP~configure, GPL-2+, ZLIB, BSD-3-Clause, Expat~SunSoft with SunSoft exception, Expat, public-domain, Apache-2.0, GPL-3+ with Autoconf exception, ISC, Expat~Ghostgum, MIT-Open-Group, NTP~Lucent, NTP~WSU, X11, GPL-3+, AGPL-3, Expat~SunSoft, FTL
+  autori/authors: 1992-1996, 1999-2023  Aladdin Enterprises, Menlo Park, CA
+  origine/origin: https://www.ghostscript.com/
+libgssapi-krb5-2
+  versione/version: krb5 1.20.1-6ubuntu2.13
+  licenza/licence: GPL-2
+  autori/authors: 1985-2022 by the Massachusetts Institute of Technology.
+  origine/origin: https://web.mit.edu/kerberos/
+libgtk-3-0t64
+  versione/version: gtk+3.0 3.24.41-4ubuntu1.3
+  licenza/licence: LGPL-2+ and LGPL-2.1+ and Expat, GPL-3+, LGPL-2+, CC-BY-SA-4.0, unencumbered, other, SWL, LGPL-2+ or SWL, X11R5-permissive, Expat, Apache-2.0, LGPL-2+ and ZPL-2.1, check-gdk-cairo-permissive, LGPL-2.1+, ZPL-2.1
+  autori/authors: Copyright (C) 1986, 1987, 1998  The Open Group
+  origine/origin: https://www.gtk.org/
+libgtk-3-common
+  versione/version: gtk+3.0 3.24.41-4ubuntu1.3
+  licenza/licence: LGPL-2+ and LGPL-2.1+ and Expat, GPL-3+, LGPL-2+, CC-BY-SA-4.0, unencumbered, other, SWL, LGPL-2+ or SWL, X11R5-permissive, Expat, Apache-2.0, LGPL-2+ and ZPL-2.1, check-gdk-cairo-permissive, LGPL-2.1+, ZPL-2.1
+  autori/authors: Copyright (C) 1986, 1987, 1998  The Open Group
+  origine/origin: https://www.gtk.org/
+libgudev-1.0-0
+  versione/version: libgudev 238-5ubuntu1
+  licenza/licence: LGPL-2+
+  autori/authors: 2008-2010 David Zeuthen <davidz@redhat.com>
+  origine/origin: https://wiki.gnome.org/Projects/libgudev
+libharfbuzz-gobject0
+  versione/version: harfbuzz 8.3.0-2ubuntu0.1
+  licenza/licence: MIT, Unicode, ISC, Apache-2.0, OFL-1.1, Monotype, CC0-1.0, GPL-3+, GPL-2+ with Font exception, UFL-1.0, FSFULLR, GPL-2+ with AutoConf exception, GPL-3+ with AutoConf exception, FSFAP, LGPL-2.1+, GPL-2+ with LibTool exception, Expat, FSFUL
+  autori/authors: 2018-2020, Adobe, Inc
+  origine/origin: https://www.freedesktop.org/wiki/Software/HarfBuzz
+libharfbuzz0b
+  versione/version: harfbuzz 8.3.0-2ubuntu0.1
+  licenza/licence: MIT, Unicode, ISC, Apache-2.0, OFL-1.1, Monotype, CC0-1.0, GPL-3+, GPL-2+ with Font exception, UFL-1.0, FSFULLR, GPL-2+ with AutoConf exception, GPL-3+ with AutoConf exception, FSFAP, LGPL-2.1+, GPL-2+ with LibTool exception, Expat, FSFUL
+  autori/authors: 2018-2020, Adobe, Inc
+  origine/origin: https://www.freedesktop.org/wiki/Software/HarfBuzz
+libheif-plugin-aomdec
+  versione/version: libheif 1.17.6-1ubuntu4.12
+  licenza/licence: LGPL-3+, GPL-3+, MIT, BSD-4-clause, BSD-3-clause, BOOST-1.0
+  autori/authors: 2017 struktur AG, Dirk Farin <farin@struktur.de>
+  origine/origin: http://www.libheif.org
+libheif1
+  versione/version: libheif 1.17.6-1ubuntu4.12
+  licenza/licence: LGPL-3+, GPL-3+, MIT, BSD-4-clause, BSD-3-clause, BOOST-1.0
+  autori/authors: 2017 struktur AG, Dirk Farin <farin@struktur.de>
+  origine/origin: http://www.libheif.org
+libhivex0
+  versione/version: hivex 1.3.23-1build7
+  licenza/licence: LGPL-2, GPL-2, GPL-3
+  autori/authors: 2009-2010 Red Hat Inc.
+  origine/origin: http://libguestfs.org/
+libhogweed6t64
+  versione/version: nettle 3.9.1-2.2build1.1
+  licenza/licence: LGPL-3+ or GPL-2+, LGPL-2+, Expat, GPL-2+, GPL-3+ with Autoconf exception, public-domain, GPL-2, GAP, LGPL-3+
+  autori/authors: © 2001-2023 Niels Möller
+  origine/origin: http://www.lysator.liu.se/~nisse/nettle/
+libhwy1t64
+  versione/version: highway 1.0.7-8.1build1
+  licenza/licence: Apache-2.0
+  autori/authors: 2019-2022 Google LLC
+  origine/origin: https://github.com/google/highway
+libice6
+  versione/version: libice 2:1.0.10-1build3
+  licenza/licence: MIT
+  autori/authors: 1993, 1998  The Open Group
+libicu74
+  versione/version: icu 74.2-1ubuntu3.3
+  licenza/licence: MIT, GPL-3
+  autori/authors: Copyright © 1991-2022 Unicode, Inc.
+  origine/origin: https://icu.unicode.org/
+libid3tag0
+  versione/version: libid3tag 0.15.1b-14build1
+  licenza/licence: GPL
+  autori/authors: 2000-2004 Underbit Technologies, Inc.
+libidn12
+  versione/version: libidn 1.42-1ubuntu0.1
+  licenza/licence: GPL-3+, GFDL-NIV-1.3+, LGPL-3+ or GPL-2+, LGPL-2.1+, GAP, LGPL-3+, GPL-2+
+  autori/authors: Copyright (C) 2002-2021  Simon Josefsson
+  origine/origin: https://www.gnu.org/software/libidn/
+libidn2-0
+  versione/version: libidn2 2.3.7-2build1.1
+  licenza/licence: GPL-3+, LGPL-3+ or GPL-2+, Unicode, GPL-2+, LGPL-3+
+  autori/authors: Copyright (C) 2011-2014 Simon Josefsson
+  origine/origin: https://www.gnu.org/software/libidn/#libidn2
+libijs-0.35
+  versione/version: ijs 0.35-15.1build1
+  licenza/licence: Expat, GPL-2+ with Autoconf exception, GAP~configure, GAP, Expat~X with X exception, GAP~Makefile.in, GPL-2+, Expat~X
+  autori/authors: 2001-2004, artofcode LLC
+  origine/origin: http://www.linuxprinting.org/ijs/
+libimlib2t64
+  versione/version: imlib2 1.12.1-1.1build2
+  licenza/licence: imlib2-license
+  autori/authors: Carsten Haitzler, Kim Woelders and contributors
+  origine/origin: https://docs.enlightenment.org/api/imlib2/html/index.html
+libinih1
+  versione/version: libinih 55-1ubuntu2
+  licenza/licence: BSD-3-Clause
+  autori/authors: 2009-2022 Ben Hoyt <bhoyt@jetsetter.com>
+  origine/origin: https://github.com/benhoyt/inih
+libinput-bin
+  versione/version: libinput 1.25.0-1ubuntu3.7
+  licenza/licence: Expat, GPL-2
+  autori/authors: Copyright © 2006-2009 Simon Thum
+  origine/origin: https://www.freedesktop.org/wiki/Software/libinput/
+libinput10
+  versione/version: libinput 1.25.0-1ubuntu3.7
+  licenza/licence: Expat, GPL-2
+  autori/authors: Copyright © 2006-2009 Simon Thum
+  origine/origin: https://www.freedesktop.org/wiki/Software/libinput/
+libisl23
+  versione/version: isl 0.26-3build1.1
+  licenza/licence: MIT, BSD-2-clause, LGPL-2.1+
+  autori/authors: 2005-2007 Universiteit Leiden
+  origine/origin: http://isl.gforge.inria.fr/
+libjbig0
+  versione/version: jbigkit 2.1-6.1ubuntu2
+  licenza/licence: GPL-2+
+  autori/authors: 1995-2008 Dr. Marcus Kuhn <mgk25@cl.cam.ac.uk>
+  origine/origin: http://www.cl.cam.ac.uk/~mgk25/jbigkit/
+libjbig2dec0
+  versione/version: jbig2dec 0.20-1ubuntu0.24.04.1
+  licenza/licence: AGPL-3+, LGPL-2.1+, BSD-2-clause, public-domain, pubic-domain, GPL-3+
+  autori/authors: 2001-2023  Artifex Software, Inc.
+  origine/origin: https://jbig2dec.com/
+libjpeg-turbo8
+  versione/version: libjpeg-turbo 2.1.5-2ubuntu2
+  licenza/licence: BSD-BY-LC-NE, Zlib, BSD-3-clause, Expat, NTP, zlib
+  autori/authors: 1991-2020, Thomas G. Lane, Guido Vollbeding
+  origine/origin: https://www.libjpeg-turbo.org/
+libjpeg8
+  versione/version: libjpeg8-empty 8c-2ubuntu11
+  licenza/licence: LGPL-2.1
+  autori/authors: 2011 Linaro Limited
+libjson-c5
+  versione/version: json-c 0.17-1build1
+  licenza/licence: Expat
+  autori/authors: 2004-2005, 2013 Metaparadigm Pte. Ltd. <michael@metaparadigm.com>,
+  origine/origin: https://github.com/json-c/json-c/wiki
+libjxl0.7
+  versione/version: jpeg-xl 0.7.0-10.2ubuntu6.1
+  licenza/licence: BSD-3-clause-Google, ISC-License
+  autori/authors: 2020 the JPEG XL Project
+  origine/origin: https://github.com/libjxl/libjxl
+libk5crypto3
+  versione/version: krb5 1.20.1-6ubuntu2.13
+  licenza/licence: GPL-2
+  autori/authors: 1985-2022 by the Massachusetts Institute of Technology.
+  origine/origin: https://web.mit.edu/kerberos/
+libkeyutils1
+  versione/version: keyutils 1.6.3-3build1
+  licenza/licence: GPL-2+, LGPL-2+
+  autori/authors: 2005-2018, Red Hat <http://www.redhat.com/>
+  origine/origin: https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git
+libklibc
+  versione/version: klibc 2.0.13-4ubuntu0.2
+  licenza/licence: GPL-2
+  autori/authors: 2004-2006 H. Peter Anvin <hpa@zytor.com>
+  origine/origin: https://git.kernel.org/cgit/libs/klibc/klibc.git
+libkmod2
+  versione/version: kmod 31+20240202-2ubuntu7.2
+  licenza/licence: LGPL-2.1+, GPL-2+
+  autori/authors: (C) 2011-2013  ProFUSION embedded systems
+libkrb5-3
+  versione/version: krb5 1.20.1-6ubuntu2.13
+  licenza/licence: GPL-2
+  autori/authors: 1985-2022 by the Massachusetts Institute of Technology.
+  origine/origin: https://web.mit.edu/kerberos/
+libkrb5support0
+  versione/version: krb5 1.20.1-6ubuntu2.13
+  licenza/licence: GPL-2
+  autori/authors: 1985-2022 by the Massachusetts Institute of Technology.
+  origine/origin: https://web.mit.edu/kerberos/
+liblcms2-2
+  versione/version: lcms2 2.14-2ubuntu0.1
+  licenza/licence: MIT, GPL-3, IJG, GPL-2+
+  autori/authors: 1998-2022 Marti Maria Saguer <marti.maria@littlecms.com>
+  origine/origin: http://www.littlecms.com/
+libldap2
+  versione/version: openldap 2.6.10+dfsg-0ubuntu0.24.04.1
+  licenza/licence: OpenLDAP-2.8, FSF-unlimited and GPL-2+ with Autoconf exception, GPL-3+ with Autoconf exception, FSF-unlimited, GPL-2+ with Libtool exception and GPL-3+ with Libtool exception and GPL-3+, GPL-2+ with Autoconf exception, GPL-2+, OpenLDAP-2.8 and UMich and F5, OpenLDAP-2.8 and UMich, OpenLDAP-2.8 and JCG and UMich, OpenLDAP-2.8 and FSF-unlimited and GPL-2+ with Libtool exception, FSF-unlimited and GPL-2+ with Libtool exception, FSF-unlimited and OpenLDAP-2.8, MIT-XC, NeoSoft-permissive, BSD-3-clause, OpenLDAP-2.8 and BSD-3-clause, OpenLDAP-2.8 and Beerware, public-domain, OpenLDAP-2.8 and BSD-4-clause-California, OpenLDAP-2.8 and BSD-3-clause-variant, OpenLDAP-2.8 and Expat-ISC, OpenLDAP-2.8 and Expat-UNM, OpenLDAP-2.8 and Expat, BSD-3-clause-California, F5, GPL-2+ with Libtool exception, GPL-3+, GPL-3+ with Libtool exception, JCG, UMich, Beerware, BSD-3-clause-variant, Expat-ISC, Expat-UNM, Expat, BSD-4-clause-California
+  autori/authors: Copyright 1998-2022 The OpenLDAP Foundation.
+  origine/origin: https://www.openldap.org/
+liblerc4
+  versione/version: lerc 4.0.0+ds-4ubuntu2
+  licenza/licence: Apache-2.0
+  autori/authors: 2015-2022, Esri
+  origine/origin: https://github.com/Esri/lerc
+libllvm20
+  versione/version: llvm-toolchain-20 1:20.1.2-0ubuntu1~24.04.3
+  licenza/licence: APACHE-2-LLVM-EXCEPTIONS, MIT, BSD-3-clause, solar-public-domain, Python, BSD-3-Clause
+  autori/authors: 2003-2017 University of Illinois at Urbana-Champaign.
+  origine/origin: https://www.llvm.org/
+liblocale-gettext-perl
+  versione/version: liblocale-gettext-perl 1.07-6ubuntu5
+  licenza/licence: Artistic or GPL-1+, Artistic, GPL-1+
+  autori/authors: 1996-2005, Phillip Vandry <vandry@TZoNE.ORG>
+  origine/origin: https://metacpan.org/release/Locale-gettext
+liblvm2cmd2.03
+  versione/version: lvm2 2.03.16-3ubuntu3.2
+  licenza/licence: GPL-2.0, LGPL-2.1, BSD-2-Clause, GPL-2.0+
+  autori/authors: 1994 X Consortium
+  origine/origin: https://sourceware.org/lvm2/
+liblz4-1
+  versione/version: lz4 1.9.4-1build1.1
+  licenza/licence: BSD-2-clause, GPL-2+, GPL-2+ or BSD-2-clause
+  autori/authors: 2011-2020, Yann Collet.
+  origine/origin: https://github.com/lz4/lz4
+liblzma5
+  versione/version: xz-utils 5.6.1+really5.4.5-1ubuntu0.4
+  licenza/licence: PD, probably-PD, GPL-2+, LGPL-2.1+, permissive-fsf, Autoconf, permissive-nowarranty, GPL-2, none, config-h, noderivs, PD-debian
+  autori/authors: 2006-2018, Lasse Collin
+  origine/origin: https://tukaani.org/xz/
+liblzo2-2
+  versione/version: lzo2 2.10-2build4
+  licenza/licence: GPL-2+
+  autori/authors: 1996-2017 Markus Franz Xaver Johannes Oberhumer
+  origine/origin: https://www.oberhumer.com/opensource/lzo/
+libmagic-mgc
+  versione/version: file 1:5.45-3build1
+  licenza/licence: BSD-2-Clause-alike, public-domain, BSD-2-Clause-netbsd, BSD-2-Clause-regents, MIT-Old-Style-with-legal-disclaimer-2
+  autori/authors: 1985-1995 Ian F. Darwin
+  origine/origin: https://www.darwinsys.com/file/
+libmagic1t64
+  versione/version: file 1:5.45-3build1
+  licenza/licence: BSD-2-Clause-alike, public-domain, BSD-2-Clause-netbsd, BSD-2-Clause-regents, MIT-Old-Style-with-legal-disclaimer-2
+  autori/authors: 1985-1995 Ian F. Darwin
+  origine/origin: https://www.darwinsys.com/file/
+libmd0
+  versione/version: libmd 1.1.0-2build1.1
+  licenza/licence: BSD-3-clause, BSD-3-clause-Aaron-D-Gifford, BSD-2-clause, BSD-2-clause-NetBSD, ISC, Beerware, public-domain-md4, public-domain-md5, public-domain-sha1
+  autori/authors: Copyright © 2009, 2011, 2016 Guillem Jover <guillem@hadrons.org>
+  origine/origin: https://www.hadrons.org/software/libmd/
+libmnl0
+  versione/version: libmnl 1.0.5-2build1
+  licenza/licence: LGPL-2.1, GPL-2+
+  autori/authors: 2008-2012, Pablo Neira Ayuso <pablo@netfilter.org>
+  origine/origin: https://netfilter.org/projects/libmnl/
+libmount1
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+libmpc3
+  versione/version: mpclib3 1.3.1-1build1.1
+  licenza/licence: LGPL-3
+  autori/authors: 2002-2020 INRIA>
+  origine/origin: http://www.multiprecision.org/mpc/
+libmpfr6
+  versione/version: mpfr4 4.2.1-1build1.1
+  licenza/licence: LGPL-3, GFDL-1.2
+  autori/authors: 2000, 2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010,
+  origine/origin: https://www.mpfr.org/
+libmtdev1t64
+  versione/version: mtdev 1.1.6-1.1build1
+  licenza/licence: Expat
+  autori/authors: 2010, Henrik Rydberg <rydberg@euromail.se>
+  origine/origin: http://bitmath.org/code/mtdev/
+libncursesw6
+  versione/version: ncurses 6.4+20240113-1ubuntu2.2
+  licenza/licence: MIT/X11, X11, BSD-3-clause
+  autori/authors: 1998-2017,2018 Free Software Foundation, Inc.
+  origine/origin: https://invisible-island.net/ncurses/
+libnettle8t64
+  versione/version: nettle 3.9.1-2.2build1.1
+  licenza/licence: LGPL-3+ or GPL-2+, LGPL-2+, Expat, GPL-2+, GPL-3+ with Autoconf exception, public-domain, GPL-2, GAP, LGPL-3+
+  autori/authors: © 2001-2023 Niels Möller
+  origine/origin: http://www.lysator.liu.se/~nisse/nettle/
+libnfsidmap1
+  versione/version: nfs-utils 1:2.6.4-3ubuntu5.1
+  licenza/licence: GPL-2
+  autori/authors: 2009, Sun Microsystems, Inc.
+  origine/origin: https://linux-nfs.org/
+libnpth0t64
+  versione/version: npth 1.6-3.1build1
+  licenza/licence: LGPL-2.1+
+  autori/authors: Copyright (C) 2011, 2012, 2015, 2017 g10 Code GmbH
+  origine/origin: https://www.gnupg.org/
+libntfs-3g89t64
+  versione/version: ntfs-3g 1:2022.10.3-1.2ubuntu3.2
+  licenza/licence: GPL-2+, LGPL-2+
+  autori/authors: 2000-2014 ntfs-3g Development Team
+  origine/origin: https://github.com/tuxera/ntfs-3g/wiki
+libnuma1
+  versione/version: numactl 2.0.18-1ubuntu0.24.04.1
+  licenza/licence: GPL, LGPL
+  autori/authors: 2004 Andi Kleen
+  origine/origin: https://github.com/numactl/numactl
+libnvme1t64
+  versione/version: libnvme 1.8-3ubuntu1
+  licenza/licence: LGPL-2.1+, CC0, MIT, GPL-2, Apache-2.0
+  autori/authors: 2021-2024 Dell Inc.
+  origine/origin: https://github.com/linux-nvme/libnvme
+libobrender32v5
+  versione/version: openbox 3.6.1-12build5
+  licenza/licence: GPL-2+, BSD-3-clause, GPL-3+
+  autori/authors: 2003, Ben Jansens
+  origine/origin: http://www.openbox.org
+libobt2v5
+  versione/version: openbox 3.6.1-12build5
+  licenza/licence: GPL-2+, BSD-3-clause, GPL-3+
+  autori/authors: 2003, Ben Jansens
+  origine/origin: http://www.openbox.org
+libopenjp2-7
+  versione/version: openjpeg2 2.5.0-2ubuntu0.6
+  licenza/licence: BSD-2, MIT, BSD-3, public-domain, LIBPNG, ZLIB, LIBTIFF, LIBTIFF-PIXAR, LIBTIFF-GLARSON
+  autori/authors: 2002-2011, Communications and Remote Sensing Laboratory, Universite catholique de Louvain
+  origine/origin: https://www.openjpeg.org
+libp11-kit0
+  versione/version: p11-kit 0.25.3-4ubuntu2.2
+  licenza/licence: BSD-3-clause, FSFULLR, GPL-2+ with Autoconf-data exception, GPL-3+ with Autoconf-data exception, X11, ISC, customFSFULLRWD, Apache-2.0, LGPL-2.1+, customFSFUL, FSFAP
+  autori/authors: 2012-2023, Red Hat Inc.
+  origine/origin: https://p11-glue.github.io/p11-glue/p11-kit.html
+libpam-modules
+  versione/version: pam 1.5.3-5ubuntu5.7
+  licenza/licence: BSD-3-clause or GPL, GPL-2, GPL-2+, GPL-3, GPL-3+ with Bison exception, BSD-tcp_wrappers, LGPL-2+, public-domain, Beerware
+  autori/authors: Copyright (C) 1994, 1995, 1996 Olaf Kirch, <okir@monad.swb.de>
+  origine/origin: http://www.linux-pam.org/
+libpam-modules-bin
+  versione/version: pam 1.5.3-5ubuntu5.7
+  licenza/licence: BSD-3-clause or GPL, GPL-2, GPL-2+, GPL-3, GPL-3+ with Bison exception, BSD-tcp_wrappers, LGPL-2+, public-domain, Beerware
+  autori/authors: Copyright (C) 1994, 1995, 1996 Olaf Kirch, <okir@monad.swb.de>
+  origine/origin: http://www.linux-pam.org/
+libpam-runtime
+  versione/version: pam 1.5.3-5ubuntu5.7
+  licenza/licence: BSD-3-clause or GPL, GPL-2, GPL-2+, GPL-3, GPL-3+ with Bison exception, BSD-tcp_wrappers, LGPL-2+, public-domain, Beerware
+  autori/authors: Copyright (C) 1994, 1995, 1996 Olaf Kirch, <okir@monad.swb.de>
+  origine/origin: http://www.linux-pam.org/
+libpam-systemd
+  versione/version: systemd 255.4-1ubuntu8.19
+  licenza/licence: LGPL-2.1+, CC0-1.0, GPL-2 with Linux-syscall-note exception, Expat, public-domain, GPL-2+
+  autori/authors: 2008-2015 Kay Sievers <kay@vrfy.org>
+  origine/origin: https://www.freedesktop.org/wiki/Software/systemd
+libpam0g
+  versione/version: pam 1.5.3-5ubuntu5.7
+  licenza/licence: BSD-3-clause or GPL, GPL-2, GPL-2+, GPL-3, GPL-3+ with Bison exception, BSD-tcp_wrappers, LGPL-2+, public-domain, Beerware
+  autori/authors: Copyright (C) 1994, 1995, 1996 Olaf Kirch, <okir@monad.swb.de>
+  origine/origin: http://www.linux-pam.org/
+libpango-1.0-0
+  versione/version: pango1.0 1.52.1+ds-1ubuntu0.24.04.1
+  licenza/licence: LGPL-2+ and LGPL-2.1+, Example, LGPL-2+, LGPL-2+ and TCL, Unicode, LGPL-2+ and ICU, Chromium-BSD-style, Apache-2 and Bitstream-Vera and OFL-1.1, Apache-2, Bitstream-Vera, ICU, LGPL-2.1+, TCL, OFL-1.1
+  autori/authors: 1999-2019  Red Hat
+  origine/origin: https://www.pango.org/
+libpangocairo-1.0-0
+  versione/version: pango1.0 1.52.1+ds-1ubuntu0.24.04.1
+  licenza/licence: LGPL-2+ and LGPL-2.1+, Example, LGPL-2+, LGPL-2+ and TCL, Unicode, LGPL-2+ and ICU, Chromium-BSD-style, Apache-2 and Bitstream-Vera and OFL-1.1, Apache-2, Bitstream-Vera, ICU, LGPL-2.1+, TCL, OFL-1.1
+  autori/authors: 1999-2019  Red Hat
+  origine/origin: https://www.pango.org/
+libpangoft2-1.0-0
+  versione/version: pango1.0 1.52.1+ds-1ubuntu0.24.04.1
+  licenza/licence: LGPL-2+ and LGPL-2.1+, Example, LGPL-2+, LGPL-2+ and TCL, Unicode, LGPL-2+ and ICU, Chromium-BSD-style, Apache-2 and Bitstream-Vera and OFL-1.1, Apache-2, Bitstream-Vera, ICU, LGPL-2.1+, TCL, OFL-1.1
+  autori/authors: 1999-2019  Red Hat
+  origine/origin: https://www.pango.org/
+libpangoxft-1.0-0
+  versione/version: pango1.0 1.52.1+ds-1ubuntu0.24.04.1
+  licenza/licence: LGPL-2+ and LGPL-2.1+, Example, LGPL-2+, LGPL-2+ and TCL, Unicode, LGPL-2+ and ICU, Chromium-BSD-style, Apache-2 and Bitstream-Vera and OFL-1.1, Apache-2, Bitstream-Vera, ICU, LGPL-2.1+, TCL, OFL-1.1
+  autori/authors: 1999-2019  Red Hat
+  origine/origin: https://www.pango.org/
+libpaper1
+  versione/version: libpaper 1.1.29build1
+  licenza/licence: GPL-2
+  autori/authors: 1995, 1996, Yves Arrouye <yves@debian.org>
+libparted2t64
+  versione/version: parted 3.6-4ubuntu0.1
+  licenza/licence: GPL-3
+  autori/authors: 1998-2007  Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/parted
+libpci3
+  versione/version: pciutils 1:3.10.0-2build1
+  licenza/licence: GPL-2+
+  autori/authors: Copyright © 1997-2023 Martin Mares <mj@ucw.cz>
+  origine/origin: https://mj.ucw.cz/sw/pciutils/
+libpciaccess0
+  versione/version: libpciaccess 0.17-3ubuntu0.24.04.3
+  licenza/licence: GPL
+  autori/authors: IBM Corporation 2006, 2007
+libpcre2-8-0
+  versione/version: pcre2 10.42-4ubuntu2.2
+  licenza/licence: BSD-3-clause-Cambridge with BINARY LIBRARY-LIKE PACKAGES exception, BSD-3-clause, X11, BSD-2-clause, public-domain
+  autori/authors: 1997-2022 University of Cambridge.
+  origine/origin: https://pcre.org/
+libpixman-1-0
+  versione/version: pixman 0.42.2-1build1
+  licenza/licence: MIT
+  autori/authors: holders of new code should use this license statement where
+  origine/origin: http://pixman.org/
+libplymouth5
+  versione/version: plymouth 24.004.60-1ubuntu7.2
+  licenza/licence: GPL-2+, other
+  autori/authors: 2006-2008 Red Hat, Inc.
+  origine/origin: https://www.freedesktop.org/wiki/Software/Plymouth
+libpng16-16t64
+  versione/version: libpng1.6 1.6.43-5ubuntu0.7
+  licenza/licence: libpng, expat, GPL-2+ or BSD-like-with-advertising-clause, libpng OR Apache-2.0 OR BSD-3-clause, Apache-2.0, GPL-2+, BSD-like-with-advertising-clause, BSD-3-clause
+  autori/authors: 1995-2024 The PNG Reference Library Authors.
+  origine/origin: http://libpng.org/pub/png/libpng.html
+libpopt0
+  versione/version: popt 1.19+dfsg-1ubuntu0.1
+  licenza/licence: expat, GPL-2+
+  autori/authors: Copyright (c) 1998  Red Hat Software
+  origine/origin: https://github.com/rpm-software-management/popt
+libproc2-0
+  versione/version: procps 2:4.0.4-4ubuntu3.3
+  licenza/licence: LGPL-2.1+, LGPL-2.0+, GPL-2.0+
+  autori/authors: 1998-2004 Albert Cahalan
+  origine/origin: https://gitlab.com/procps-ng/procps
+libpython3-stdlib
+  versione/version: python3-defaults 3.12.3-0ubuntu2.1
+  licenza/licence: MIT
+  autori/authors: notice (as found in LICENSE in the original source).
+  origine/origin: https://www.python.org/
+libpython3.12-minimal
+  versione/version: python3.12 3.12.3-1ubuntu0.19
+  licenza/licence: Redistribution and use in source and binary forms, with or without, By obtaining, using, and/or copying this software and/or its, Permission to use, copy, modify, and distribute this software and, This software is provided 'as-is', without any express or implied, Permission  is  hereby granted,  free  of charge,  to  any person, Permission is hereby granted, free of charge, to any person obtaining, Permission to use, copy, modify, and distribute this software and its, This software is provided as-is, without express or implied, Permission to use, copy, modify, and distribute this software for any, * Permission to use this software in any way is granted without
+  autori/authors: 2001,
+libpython3.12-stdlib
+  versione/version: python3.12 3.12.3-1ubuntu0.19
+  licenza/licence: Redistribution and use in source and binary forms, with or without, By obtaining, using, and/or copying this software and/or its, Permission to use, copy, modify, and distribute this software and, This software is provided 'as-is', without any express or implied, Permission  is  hereby granted,  free  of charge,  to  any person, Permission is hereby granted, free of charge, to any person obtaining, Permission to use, copy, modify, and distribute this software and its, This software is provided as-is, without express or implied, Permission to use, copy, modify, and distribute this software for any, * Permission to use this software in any way is granted without
+  autori/authors: 2001,
+libreadline8t64
+  versione/version: readline 8.2-4build1
+  licenza/licence: GPL-3+, GPL-2+, GFDL-NIV-1.3+, ISC-no-attribution, GPL-3
+  autori/authors: Copyright (C) 1987-2022 Free Software Foundation, Inc.
+  origine/origin: https://tiswww.case.edu/php/chet/readline/rltop.html
+libreiserfscore0t64
+  versione/version: reiserfsprogs 1:3.6.27-7.1build1
+  licenza/licence: GPL-2
+  autori/authors: 1996-2004, Hans Reiser
+librsvg2-2
+  versione/version: librsvg 2.58.0+dfsg-1ubuntu0.1
+  licenza/licence: LGPL-2+, FSFAP, BSD-3-clause, Expat, Apache-2.0, and BSD-2-clause, and BSD-3-clause, and Expat, and Apache-2.0 or Expat or 0BSD, and Apache-2.0 or Boost-1.0, and Apache-2.0 or Expat, and Expat or Unlicense, and MPL-2.0, and Sun-permissive, and zlib, CC-zero-waive-1.0-us, OFL-1.1, Apache-2.0, MPL-2.0, Unlicense, BSD-2-clause, Sun-permissive, Boost-1.0, zlib, 0BSD
+  autori/authors: 2000 Eazel, Inc.
+  origine/origin: https://wiki.gnome.org/Projects/LibRsvg
+librsvg2-common
+  versione/version: librsvg 2.58.0+dfsg-1ubuntu0.1
+  licenza/licence: LGPL-2+, FSFAP, BSD-3-clause, Expat, Apache-2.0, and BSD-2-clause, and BSD-3-clause, and Expat, and Apache-2.0 or Expat or 0BSD, and Apache-2.0 or Boost-1.0, and Apache-2.0 or Expat, and Expat or Unlicense, and MPL-2.0, and Sun-permissive, and zlib, CC-zero-waive-1.0-us, OFL-1.1, Apache-2.0, MPL-2.0, Unlicense, BSD-2-clause, Sun-permissive, Boost-1.0, zlib, 0BSD
+  autori/authors: 2000 Eazel, Inc.
+  origine/origin: https://wiki.gnome.org/Projects/LibRsvg
+libsasl2-2
+  versione/version: cyrus-sasl2 2.1.28+dfsg1-5ubuntu3.2
+  licenza/licence: BSD-3-Clause-Attribution, BSD-3-clause, BSD-2-clause, GPL-3+, GPL-3, BSD-4-clause-UC, RSA-MD, BSD-3-Clause-Attribution and IBM-as-is, BSD-3-clause-JANET and BSD-3-Clause-Attribution, BSD-3-clause-PADL and MIT-OpenVision, MIT-OpenVision, OpenLDAP, FSFULLR and MIT-CMU, BSD-3-Clause-Attribution and MIT-Export, BSD-2-clause and MIT-CMU, BSD-2.2-clause, FSFULLR, MIT-Export, MIT-CMU, BSD-3-clause-JANET, BSD-3-clause-PADL, IBM-as-is
+  autori/authors: 1998-2003, Carnegie Mellon University
+  origine/origin: https://www.cyrusimap.org/sasl/
+libsasl2-modules-db
+  versione/version: cyrus-sasl2 2.1.28+dfsg1-5ubuntu3.2
+  licenza/licence: BSD-3-Clause-Attribution, BSD-3-clause, BSD-2-clause, GPL-3+, GPL-3, BSD-4-clause-UC, RSA-MD, BSD-3-Clause-Attribution and IBM-as-is, BSD-3-clause-JANET and BSD-3-Clause-Attribution, BSD-3-clause-PADL and MIT-OpenVision, MIT-OpenVision, OpenLDAP, FSFULLR and MIT-CMU, BSD-3-Clause-Attribution and MIT-Export, BSD-2-clause and MIT-CMU, BSD-2.2-clause, FSFULLR, MIT-Export, MIT-CMU, BSD-3-clause-JANET, BSD-3-clause-PADL, IBM-as-is
+  autori/authors: 1998-2003, Carnegie Mellon University
+  origine/origin: https://www.cyrusimap.org/sasl/
+libseccomp2
+  versione/version: libseccomp 2.5.5-1ubuntu3.1
+  licenza/licence: LGPL-2.1
+  autori/authors: 2012 Paul Moore <pmoore@redhat.com>
+  origine/origin: https://github.com/seccomp/libseccomp
+libselinux1
+  versione/version: libselinux 3.5-2ubuntu2.1
+  licenza/licence: public-domain, GPL-2
+  autori/authors: NSA
+  origine/origin: https://selinuxproject.org
+libsemanage-common
+  versione/version: libsemanage 3.5-1build5
+  licenza/licence: LGPL-2.1+, GPL-2
+  autori/authors: (C) 2004-2007, 2009 Tresys Technology, LLC
+  origine/origin: https://selinuxproject.org
+libsemanage2
+  versione/version: libsemanage 3.5-1build5
+  licenza/licence: LGPL-2.1+, GPL-2
+  autori/authors: (C) 2004-2007, 2009 Tresys Technology, LLC
+  origine/origin: https://selinuxproject.org
+libsensors-config
+  versione/version: lm-sensors 1:3.6.0-9build1
+  licenza/licence: LGPL-2.1, GPL-2
+  autori/authors: Copyright 1998, 1999 Adrian Baugh <adrian.baugh@keble.ox.ac.uk>
+  origine/origin: https://hwmon.wiki.kernel.org/lm_sensors
+libsensors5
+  versione/version: lm-sensors 1:3.6.0-9build1
+  licenza/licence: LGPL-2.1, GPL-2
+  autori/authors: Copyright 1998, 1999 Adrian Baugh <adrian.baugh@keble.ox.ac.uk>
+  origine/origin: https://hwmon.wiki.kernel.org/lm_sensors
+libsepol2
+  versione/version: libsepol 3.5-2build1
+  licenza/licence: LGPL-2.1+, Zlib, GPL-2, GPL-2+
+  autori/authors: libsepol is
+  origine/origin: https://selinuxproject.org
+libsharpyuv0
+  versione/version: libwebp 1.3.2-0.4build3
+  licenza/licence: BSD-3-Clause, Apache-2.0
+  autori/authors: 2010-2022 Google Inc.
+  origine/origin: https://developers.google.com/speed/webp/
+libsm6
+  versione/version: libsm 2:1.2.3-1build3
+  licenza/licence: MIT
+  autori/authors: 1993, 1998  The Open Group
+  origine/origin: https://www.x.org
+libsmartcols1
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+libspectre1
+  versione/version: libspectre 0.2.12-1build2
+  licenza/licence: GPL-2+
+  autori/authors: 2007, Albert Astals Cid <aacid@kde.org>
+  origine/origin: https://libspectre.freedesktop.org
+libsqlite3-0
+  versione/version: sqlite3 3.45.1-1ubuntu2.15
+  licenza/licence: public-domain, GPL-2+
+  autori/authors: D. Richard Hipp <drh@hwaci.com>
+  origine/origin: https://www.sqlite.org/
+libss2
+  versione/version: e2fsprogs 1.47.0-2.4~exp1ubuntu4.1
+  licenza/licence: GPL-2, LGPL-2, BSD-3-Clause, Apache-2, ISC, GPL or MIT-US-export, Kazlib, Latex2e, GPL-2+ with Texinfo exception
+  autori/authors: 1993-2018 Theodore Ts'o <tytso@mit.edu>
+  origine/origin: http://e2fsprogs.sourceforge.net
+libssl3t64
+  versione/version: openssl 3.0.13-0ubuntu3.18
+  licenza/licence: Apache-2.0, Artistic or GPL-1+, Artistic, GPL-1+
+  autori/authors: 1995-2020, The OpenSSL Project Authors
+  origine/origin: https://www.openssl.org/
+libstartup-notification0
+  versione/version: startup-notification 0.12-6build3
+  licenza/licence: part MIT, part LGPL, see below.
+  autori/authors: 2002 Red Hat, Inc.
+  origine/origin: https://www.freedesktop.org/wiki/Software/startup-notification/
+libstdc++6
+  versione/version: gcc-14 14.2.0-4ubuntu2~24.04.2
+  licenza/licence: GPL, GPL-3, GFDL-1.2, Artistic, LGPL
+  autori/authors: 1986-2024 Free Software Foundation, Inc.
+  origine/origin: http://gcc.gnu.org/
+libsystemd-shared
+  versione/version: systemd 255.4-1ubuntu8.19
+  licenza/licence: LGPL-2.1+, CC0-1.0, GPL-2 with Linux-syscall-note exception, Expat, public-domain, GPL-2+
+  autori/authors: 2008-2015 Kay Sievers <kay@vrfy.org>
+  origine/origin: https://www.freedesktop.org/wiki/Software/systemd
+libsystemd0
+  versione/version: systemd 255.4-1ubuntu8.19
+  licenza/licence: LGPL-2.1+, CC0-1.0, GPL-2 with Linux-syscall-note exception, Expat, public-domain, GPL-2+
+  autori/authors: 2008-2015 Kay Sievers <kay@vrfy.org>
+  origine/origin: https://www.freedesktop.org/wiki/Software/systemd
+libtalloc2
+  versione/version: talloc 2.4.2-1ubuntu0.1
+  licenza/licence: LGPL-3.0+, PostgreSQL, ISC, BSD-3, GPL-3.0+
+  autori/authors: 2004-2005 Andrew Tridgell <tridge@samba.org>
+  origine/origin: https://talloc.samba.org/
+libtasn1-6
+  versione/version: libtasn1-6 4.19.0-3ubuntu0.24.04.2
+  licenza/licence: LGPL, LGPL-2.1, GPL-3, GFDL-1.3
+  autori/authors: (library):
+  origine/origin: https://www.gnu.org/software/libtasn1/
+libthai-data
+  versione/version: libthai 0.1.29-2build1
+  licenza/licence: LGPL-2.1+, GPL-2+
+  autori/authors: 2001-2021 Theppitak Karoonboonyanan <theppitak@gmail.com>,
+  origine/origin: https://linux.thai.net/projects/libthai
+libthai0
+  versione/version: libthai 0.1.29-2build1
+  licenza/licence: LGPL-2.1+, GPL-2+
+  autori/authors: 2001-2021 Theppitak Karoonboonyanan <theppitak@gmail.com>,
+  origine/origin: https://linux.thai.net/projects/libthai
+libtiff6
+  versione/version: tiff 4.5.1+git230720-4ubuntu2.7
+  licenza/licence: Hylafax
+  autori/authors: 1988-1997 Sam Leffler
+  origine/origin: https://libtiff.gitlab.io/libtiff/
+libtinfo6
+  versione/version: ncurses 6.4+20240113-1ubuntu2.2
+  licenza/licence: MIT/X11, X11, BSD-3-clause
+  autori/authors: 1998-2017,2018 Free Software Foundation, Inc.
+  origine/origin: https://invisible-island.net/ncurses/
+libtirpc-common
+  versione/version: libtirpc 1.3.4+ds-1.1build1
+  licenza/licence: BSD-3-Clause, GPL-2, __AUTO_PERMISSIVE__, BSD-2-Clause, BSD-4-Clause, LGPL-2.1+, PERMISSIVE
+  autori/authors: 2005 Bull S.A
+  origine/origin: http://sourceforge.net/projects/libtirpc
+libtirpc3t64
+  versione/version: libtirpc 1.3.4+ds-1.1build1
+  licenza/licence: BSD-3-Clause, GPL-2, __AUTO_PERMISSIVE__, BSD-2-Clause, BSD-4-Clause, LGPL-2.1+, PERMISSIVE
+  autori/authors: 2005 Bull S.A
+  origine/origin: http://sourceforge.net/projects/libtirpc
+libudev1
+  versione/version: systemd 255.4-1ubuntu8.19
+  licenza/licence: LGPL-2.1+, CC0-1.0, GPL-2 with Linux-syscall-note exception, Expat, public-domain, GPL-2+
+  autori/authors: 2008-2015 Kay Sievers <kay@vrfy.org>
+  origine/origin: https://www.freedesktop.org/wiki/Software/systemd
+libunistring5
+  versione/version: libunistring 1.1-2build1.1
+  licenza/licence: LGPL-3+ or GPL-2+, FreeSoftware, GPL-3+ or GFDL-NIV-1.2+, GPL-3+, GPL-2+, GPL-2+ with distribution exception, GPL-2+ with distribution exception, Expat and GPL-2+, X11, LGPL-3+, GFDL-NIV-1.2+
+  autori/authors: 1995-2022 Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/libunistring/
+libunwind8
+  versione/version: libunwind 1.6.2-3build1.1
+  licenza/licence: Expat, GPL-2+
+  autori/authors: 2001-2005 Hewlett-Packard Co.
+  origine/origin: http://www.nongnu.org/libunwind
+liburcu8t64
+  versione/version: liburcu 0.14.0-3.1build1
+  licenza/licence: LGPL-2.1+, GPL-2+, GPL-3+, MIT~Boehm, LGPL-2.1, GPL-2, Expat, MIT-MINIMAL, FSFAP, GPL-2+ with Autoconf-2.0~Archive exception, GPL-3+ with Autoconf-2.0~Archive exception, BSD-2-clause, GPL-2 with Autoconf-data exception
+  autori/authors: 2009-2015, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+  origine/origin: https://liburcu.org/
+liburing2
+  versione/version: liburing 2.5-1build1
+  licenza/licence: MIT, LGPL-2.1+ or MIT, GPL-2 with Linux-syscall-note exception or MIT, GPL-2 with Linux-syscall-note exception, LGPL-2.1+
+  autori/authors: Copyright © 2019-2023 Jens Axboe <axboe@kernel.dk>
+  origine/origin: https://github.com/axboe/liburing
+libusb-1.0-0
+  versione/version: libusb-1.0 2:1.0.27-1
+  licenza/licence: LGPL-2.1, GPL-2
+  autori/authors: Copyright (C) 2001 Johannes Erdfelt <johannes@erdfelt.com>
+  origine/origin: http://www.libusb.info
+libuuid1
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+libvulkan1
+  versione/version: vulkan-loader 1.3.275.0-1build1
+  licenza/licence: Apache-2.0, MIT, MIT or Apache-2.0
+  autori/authors: 2015-2022 Valve Corporation
+  origine/origin: https://github.com/KhronosGroup/Vulkan-Loader
+libwacom-common
+  versione/version: libwacom 2.10.0-2
+  licenza/licence: MIT, permissive
+  autori/authors: 2011, Red Hat, Inc.
+libwacom9
+  versione/version: libwacom 2.10.0-2
+  licenza/licence: MIT, permissive
+  autori/authors: 2011, Red Hat, Inc.
+libwayland-client0
+  versione/version: wayland 1.22.0-2.1build1
+  licenza/licence: X11
+  autori/authors: © 2011 Cyril Brulebois <kibi@debian.org>
+  origine/origin: https://wayland.freedesktop.org/
+libwayland-cursor0
+  versione/version: wayland 1.22.0-2.1build1
+  licenza/licence: X11
+  autori/authors: © 2011 Cyril Brulebois <kibi@debian.org>
+  origine/origin: https://wayland.freedesktop.org/
+libwayland-egl1
+  versione/version: wayland 1.22.0-2.1build1
+  licenza/licence: X11
+  autori/authors: © 2011 Cyril Brulebois <kibi@debian.org>
+  origine/origin: https://wayland.freedesktop.org/
+libwbclient0
+  versione/version: samba 2:4.19.5+dfsg-4ubuntu9.12
+  licenza/licence: GPL-3.0+, BSD-3, MS-ADSL, GPL-3, LGPL-3.0+, PostgreSQL, ISC
+  autori/authors: 1992-2012 Andrew Tridgell and the Samba Team
+  origine/origin: https://www.samba.org
+libwebp7
+  versione/version: libwebp 1.3.2-0.4build3
+  licenza/licence: BSD-3-Clause, Apache-2.0
+  autori/authors: 2010-2022 Google Inc.
+  origine/origin: https://developers.google.com/speed/webp/
+libwebpdemux2
+  versione/version: libwebp 1.3.2-0.4build3
+  licenza/licence: BSD-3-Clause, Apache-2.0
+  autori/authors: 2010-2022 Google Inc.
+  origine/origin: https://developers.google.com/speed/webp/
+libwrap0
+  versione/version: tcp-wrappers 7.6.q-33
+  licenza/licence: TCP-wrappers, BSD-3-clause, SSH
+  autori/authors: Copyright 1995 by Wietse Venema.  All rights reserved.
+libx11-6
+  versione/version: libx11 2:1.8.7-1ubuntu0.1
+  licenza/licence: MIT
+  autori/authors: holders of new code should use this license statement where
+libx11-data
+  versione/version: libx11 2:1.8.7-1ubuntu0.1
+  licenza/licence: MIT
+  autori/authors: holders of new code should use this license statement where
+libx11-xcb1
+  versione/version: libx11 2:1.8.7-1ubuntu0.1
+  licenza/licence: MIT
+  autori/authors: holders of new code should use this license statement where
+libxau6
+  versione/version: libxau 1:1.0.9-1build6
+  licenza/licence: MIT
+  autori/authors: 1988, 1998  The Open Group
+libxaw7
+  versione/version: libxaw 2:1.0.14-1build2
+  licenza/licence: MIT
+  autori/authors: 1985-1990, 1994, 1998  The Open Group
+libxcb-dri3-0
+  versione/version: libxcb 1.15-1ubuntu2
+  licenza/licence: MIT
+  autori/authors: 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.
+  origine/origin: https://xcb.freedesktop.org
+libxcb-glx0
+  versione/version: libxcb 1.15-1ubuntu2
+  licenza/licence: MIT
+  autori/authors: 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.
+  origine/origin: https://xcb.freedesktop.org
+libxcb-present0
+  versione/version: libxcb 1.15-1ubuntu2
+  licenza/licence: MIT
+  autori/authors: 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.
+  origine/origin: https://xcb.freedesktop.org
+libxcb-randr0
+  versione/version: libxcb 1.15-1ubuntu2
+  licenza/licence: MIT
+  autori/authors: 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.
+  origine/origin: https://xcb.freedesktop.org
+libxcb-render0
+  versione/version: libxcb 1.15-1ubuntu2
+  licenza/licence: MIT
+  autori/authors: 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.
+  origine/origin: https://xcb.freedesktop.org
+libxcb-shm0
+  versione/version: libxcb 1.15-1ubuntu2
+  licenza/licence: MIT
+  autori/authors: 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.
+  origine/origin: https://xcb.freedesktop.org
+libxcb-sync1
+  versione/version: libxcb 1.15-1ubuntu2
+  licenza/licence: MIT
+  autori/authors: 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.
+  origine/origin: https://xcb.freedesktop.org
+libxcb-util1
+  versione/version: xcb-util 0.4.0-1build3
+  licenza/licence: MIT, GPL-2+
+  autori/authors: 2008-2009 Julien Danjou <julien@danjou.info>
+  origine/origin: http://xcb.freedesktop.org
+libxcb-xfixes0
+  versione/version: libxcb 1.15-1ubuntu2
+  licenza/licence: MIT
+  autori/authors: 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.
+  origine/origin: https://xcb.freedesktop.org
+libxcb1
+  versione/version: libxcb 1.15-1ubuntu2
+  licenza/licence: MIT
+  autori/authors: 2001-2006 Bart Massey, Jamey Sharp, and Josh Triplett.
+  origine/origin: https://xcb.freedesktop.org
+libxcomposite1
+  versione/version: libxcomposite 1:0.4.5-1build3
+  licenza/licence: MIT
+  autori/authors: © 2001,2003 Keith Packard
+libxcursor1
+  versione/version: libxcursor 1:1.2.1-1build1
+  licenza/licence: vedi copyright / see copyright
+  autori/authors: © 2001,2003 Keith Packard
+  origine/origin: https://www.x.org
+libxcvt0
+  versione/version: libxcvt 0.1.2-1build1
+  licenza/licence: MIT, NTP
+  autori/authors: 2005-2006 Luc Verhaegen
+libxdamage1
+  versione/version: libxdamage 1:1.1.6-1build1
+  licenza/licence: vedi copyright / see copyright
+  autori/authors: © 2001,2003 Keith Packard
+  origine/origin: https://www.x.org
+libxdmcp6
+  versione/version: libxdmcp 1:1.1.3-0ubuntu6
+  licenza/licence: MIT
+  autori/authors: 1989, 1998  The Open Group
+libxext6
+  versione/version: libxext 2:1.3.4-1build2
+  licenza/licence: MIT
+  autori/authors: 1986, 1987, 1988, 1989, 1994, 1998  The Open Group
+libxfixes3
+  versione/version: libxfixes 1:6.0.0-2build1
+  licenza/licence: MIT
+  autori/authors: © 2001,2003 Keith Packard
+libxfont2
+  versione/version: libxfont 1:2.0.6-1+deb13u1build0.24.04.2
+  licenza/licence: MIT, BSD
+  autori/authors: © 2007 Red Hat, Inc
+libxft2
+  versione/version: xft 2.3.6-1build1
+  licenza/licence: vedi copyright / see copyright
+  autori/authors: and license:
+libxi6
+  versione/version: libxi 2:1.8.1-1ubuntu0.2
+  licenza/licence: MIT
+  autori/authors: 1989, 1998  The Open Group
+  origine/origin: https://www.x.org/
+libxinerama1
+  versione/version: libxinerama 2:1.1.4-3build1
+  licenza/licence: MIT
+  autori/authors: 2007, Oracle and/or its affiliates. All rights reserved.
+libxkbcommon0
+  versione/version: libxkbcommon 1.6.0-1build1
+  licenza/licence: MIT
+  autori/authors: 1985, 1987, 1988, 1990, 1998  The Open Group
+  origine/origin: https://www.xkbcommon.org/
+libxkbfile1
+  versione/version: libxkbfile 1:1.1.0-1build4
+  licenza/licence: MIT
+  autori/authors: 1994-1996 by Silicon Graphics Computer Systems, Inc.
+libxml2
+  versione/version: libxml2 2.9.14+dfsg-1.3ubuntu3.10
+  licenza/licence: MIT-1, ISC
+  autori/authors: 1998-2017 Daniel Veillard <daniel@veillard.com>
+  origine/origin: http://xmlsoft.org
+libxmu6
+  versione/version: libxmu 2:1.1.3-3build2
+  licenza/licence: MIT
+  autori/authors: 1989, 1998  The Open Group
+libxmuu1
+  versione/version: libxmu 2:1.1.3-3build2
+  licenza/licence: MIT
+  autori/authors: 1989, 1998  The Open Group
+libxpm4
+  versione/version: libxpm 1:3.5.17-1ubuntu0.24.04.2
+  licenza/licence: MIT
+  autori/authors: 1989-95 GROUPE BULL
+  origine/origin: https://www.x.org
+libxrandr2
+  versione/version: libxrandr 2:1.5.2-2build1
+  licenza/licence: vedi copyright / see copyright
+  autori/authors: © 2000, Compaq Computer Corporation,
+libxrender1
+  versione/version: libxrender 1:0.9.10-1.1ubuntu0.1
+  licenza/licence: vedi copyright / see copyright
+  autori/authors: © 2001,2003 Keith Packard
+libxshmfence1
+  versione/version: libxshmfence 1.3-1build5
+  licenza/licence: vedi copyright / see copyright
+  autori/authors: © 2013 Keith Packard
+libxt6t64
+  versione/version: libxt 1:1.2.1-1.2build1
+  licenza/licence: MIT
+  autori/authors: © 2003,2019 Thomas E. Dickey
+libxtables12
+  versione/version: iptables 1.8.10-3ubuntu2
+  licenza/licence: GPL-2, Artistic, GPL-2+, custom
+  autori/authors: 2000-2002, the netfilter coreteam <coreteam@netfilter.org>
+  origine/origin: https://www.netfilter.org/
+libxxf86vm1
+  versione/version: libxxf86vm 1:1.1.4-1build4
+  licenza/licence: MIT
+  autori/authors: 1995  Kaleb S. KEITHLEY
+libxxhash0
+  versione/version: xxhash 0.8.2-2build1
+  licenza/licence: BSD-2-clause, GPL-2+, BSD-2-clause or GPL-2+
+  autori/authors: 2012-2014 Yann Collet
+  origine/origin: https://cyan4973.github.io/xxHash
+libzstd1
+  versione/version: libzstd 1.5.5+dfsg2-2ubuntu0.1
+  licenza/licence: BSD-3-clause or GPL-2, zlib, Expat, GPL-2, BSD-3-clause
+  autori/authors: Yann Collet
+  origine/origin: https://github.com/facebook/zstd
+linux-base
+  versione/version: linux-base 4.5ubuntu9+24.04.2
+  licenza/licence: GPL-2
+  autori/authors: 2010-2011 Ben Hutchings
+linux-firmware
+  versione/version: linux-firmware 20240318.git3b128b60.0ubuntu3.1
+  licenza/licence: GPL-2
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-amd-graphics
+  versione/version: linux-firmware-amd-graphics 20240318.git3b128b60-0ubuntu3.5
+  licenza/licence: GPL-2+, Redistributable-amdgpu, Redistributable-amdisp, Redistributable-radeon, MIT
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-amd-misc
+  versione/version: linux-firmware-amd-misc 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-amdnpu, Redistributable-amd_pmf
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-broadcom-wireless
+  versione/version: linux-firmware-broadcom-wireless 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-cypress, Redistributable-broadcom_bcm43xx
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-intel-graphics
+  versione/version: linux-firmware-intel-graphics 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-i915, Redistributable-ivsc, Redistributable-intel, Redistributable-ipu3_firmware, Redistributable-xe
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-intel-misc
+  versione/version: linux-firmware-intel-misc 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-fw_sst_0f28, Redistributable-dell, Redistributable-e100, Redistributable-hfi1_firmware, Redistributable-HP, Redistributable-adsp_sst, Redistributable-ice_enhanced, Redistributable-ice, Redistributable-IntcSST2, Redistributable-intel, Redistributable-qat_firmware, Redistributable-intel_vpu, Redistributable-ixp4xx, Redistributable-lenovo
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-intel-wireless
+  versione/version: linux-firmware-intel-wireless 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-iwlwifi_firmware, Redistributable-ibt_firmware, Redistributable-ipw2100, Redistributable-ipw2200
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-marvell-prestera
+  versione/version: linux-firmware-marvell-prestera 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-Marvell
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-marvell-wireless
+  versione/version: linux-firmware-marvell-wireless 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-NXP, Redistributable-Marvell, Redistributable-OLPC
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-mediatek
+  versione/version: linux-firmware-mediatek 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-mediatek, Redistributable-ralink_a_mediatek_company_firmware, Redistributable-ralink-firmware
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-mellanox-spectrum
+  versione/version: linux-firmware-mellanox-spectrum 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-mellanox
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-misc
+  versione/version: linux-firmware-misc 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-typhoon, Unknown, Redistributable-advansys, Redistributable-agere, Redistributable-airoha, Redistributable-amlogic, Redistributable-amphion_vpu, Redistributable-mali_csffw, Redistributable-Abilis, Redistributable-asihpi, Redistributable-atmel, Redistributable-bnx2, Redistributable-bnx2x, Redistributable-cadence, Redistributable-cavium, Redistributable-cirrus, GPL-2-or-MPL-1.1, GPL-3, Redistributable-cnm, Redistributable-ca0132, GPL-2-or-OpenIB-BSD, Redistributable-cxgb3, Redistributable-chelsio_firmware, Redistributable-nxp_mc_firmware, Redistributable-xc4000, Redistributable-xc5000, Redistributable-xc5000c, Redistributable-dib0700, Redistributable-it913x, Redistributable-drxk, Redistributable-echoaudio, Redistributable-emi26, Redistributable-ene_firmware, Redistributable-go7007, Redistributable-sensoray, Redistributable-sdma_firmware, Redistributable-inside-secure, Redistributable-kaweth, Redistributable-keyspan, Redistributable-cavium_liquidio, Redistributable-Lontium, Redistributable-amlogic_vdec, Redistributable-microchip, Redistributable-moxa, Redistributable-Marvell, Redistributable-multitech, Redistributable-myri10ge_firmware, Redistributable-nvidia, Redistributable-nxp, Redistributable-powervr, Redistributable-r8a779x_usb3, Redistributable-r8a779g_pcie_phy, Redistributable-rockchip, Redistributable-rp2, Redistributable-rsi, Redistributable-s5p-mfc, Redistributable-cw1200-sdd, Redistributable-alacritech, Redistributable-tehuti, Redistributable-ti-tspa, Redistributable-ti-connectivity, Redistributable-wl1251, Redistributable-tigon, Redistributable-telegent, Redistributable-montage, Redistributable-ueagle, Redistributable-ueagle-atm4-firmware, Redistributable-conexant, Redistributable-cx2341x, Redistributable-via_vt6656, Redistributable-exar, Redistributable-wf200, Redistributable-cw1200, Redistributable-zd1211
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-netronome
+  versione/version: linux-firmware-netronome 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-Netronome
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-nvidia-graphics
+  versione/version: linux-firmware-nvidia-graphics 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-nvidia
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-qlogic
+  versione/version: linux-firmware-qlogic 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-bfa, Redistributable-phanfw, Redistributable-qed, Redistributable-qla2xxx, Redistributable-qla1280, Unknown, Redistributable-ib_qib
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-qualcomm-graphics
+  versione/version: linux-firmware-qualcomm-graphics 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-qcom, Redistributable-qcom_yamato
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-qualcomm-misc
+  versione/version: linux-firmware-qualcomm-misc 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-qcom, Redistributable-linaro
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-qualcomm-wireless
+  versione/version: linux-firmware-qualcomm-wireless 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-atheros_firmware, Redistributable-QualcommAtheros_ar3k, Redistributable-QualcommAtheros_ath10k, Redistributable-qcom, Redistributable-open-ath9k-htc-firmware
+  autori/authors: 2026 Canonical Ltd.
+linux-firmware-realtek
+  versione/version: linux-firmware-realtek 20240318.git3b128b60-0ubuntu3.1
+  licenza/licence: GPL-2+, Redistributable-rt1320, Redistributable-r8169, Redistributable-rtlwifi_firmware
+  autori/authors: 2026 Canonical Ltd.
+linux-image-6.8.0-163-generic
+  versione/version: linux-signed 6.8.0-163.163
+  licenza/licence: GPL-2
+  autori/authors: vedi copyright / see copyright
+linux-image-generic
+  versione/version: linux-meta 6.8.0-163.163
+  licenza/licence: GPL
+  autori/authors: vedi copyright / see copyright
+linux-modules-6.8.0-163-generic
+  versione/version: linux 6.8.0-163.163
+  licenza/licence: GPL-2
+  autori/authors: vedi copyright / see copyright
+linux-modules-extra-6.8.0-163-generic
+  versione/version: linux 6.8.0-163.163
+  licenza/licence: GPL-2
+  autori/authors: vedi copyright / see copyright
+localechooser-data
+  versione/version: localechooser 2.89ubuntu6
+  licenza/licence: GPL
+  autori/authors: © 2001-2005 Tollef Fog Heen <tfheen@debian.org>
+locales
+  versione/version: glibc 2.39-0ubuntu8.14
+  licenza/licence: LGPL-2.1, GPL-2, GFDL-1.3
+  autori/authors: 1991-2015 Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/libc/libc.html
+login
+  versione/version: shadow 1:4.13+dfsg1-4ubuntu3.4
+  licenza/licence: BSD-3-clause, GPL-1, GPL-2+, public-domain
+  autori/authors: 1989-1994, Julianne Frances Haugh
+  origine/origin: https://github.com/shadow-maint/shadow
+logsave
+  versione/version: e2fsprogs 1.47.0-2.4~exp1ubuntu4.1
+  licenza/licence: GPL-2, LGPL-2, BSD-3-Clause, Apache-2, ISC, GPL or MIT-US-export, Kazlib, Latex2e, GPL-2+ with Texinfo exception
+  autori/authors: 1993-2018 Theodore Ts'o <tytso@mit.edu>
+  origine/origin: http://e2fsprogs.sourceforge.net
+lvm2
+  versione/version: lvm2 2.03.16-3ubuntu3.2
+  licenza/licence: GPL-2.0, LGPL-2.1, BSD-2-Clause, GPL-2.0+
+  autori/authors: 1994 X Consortium
+  origine/origin: https://sourceware.org/lvm2/
+lzma
+  versione/version: lzma 9.22-2.2
+  licenza/licence: MIT, BSD, public domain
+  autori/authors: 1999-2011 Igor Pavlov.
+  origine/origin: http://www.7-zip.org/sdk.html
+mawk
+  versione/version: mawk 1.3.4.20240123-1build1
+  licenza/licence: GPL-2.0-only, X11, CC-BY-3.0
+  autori/authors: 1996, Michael D. Brennan.
+  origine/origin: https://invisible-island.net/mawk/
+mdadm
+  versione/version: mdadm 4.3-1ubuntu2.1
+  licenza/licence: GPL-2+
+  autori/authors: 2001-2006 Neil Brown <neilb@suse.de>
+  origine/origin: https://raid.wiki.kernel.org
+media-types
+  versione/version: media-types 10.1.0
+  licenza/licence: ad-hoc
+  autori/authors: public-domain
+mesa-libgallium
+  versione/version: mesa 25.2.8-0ubuntu0.24.04.5
+  licenza/licence: MIT, GPL-2, GPL-2 or MIT, GPL-1+, BSD-3-google, Khronos, Apache-2.0, BSL, MLAA, SGI, BSD-2-clause, MIT OR Apache-2.0, (MIT OR Apache-2.0) AND Unicode-DFS-2016, Apache-2.0 OR MIT, GPL, Unicode-DFS-2016
+  autori/authors: 2005 Aapo Tahkola
+  origine/origin: https://mesa3d.org/
+mount
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+ncurses-base
+  versione/version: ncurses 6.4+20240113-1ubuntu2.2
+  licenza/licence: MIT/X11, X11, BSD-3-clause
+  autori/authors: 1998-2017,2018 Free Software Foundation, Inc.
+  origine/origin: https://invisible-island.net/ncurses/
+ncurses-bin
+  versione/version: ncurses 6.4+20240113-1ubuntu2.2
+  licenza/licence: MIT/X11, X11, BSD-3-clause
+  autori/authors: 1998-2017,2018 Free Software Foundation, Inc.
+  origine/origin: https://invisible-island.net/ncurses/
+netbase
+  versione/version: netbase 6.4
+  licenza/licence: GPL-2
+  autori/authors: Copyright (c) 1994-1998 Peter Tobias
+nfs-common
+  versione/version: nfs-utils 1:2.6.4-3ubuntu5.1
+  licenza/licence: GPL-2
+  autori/authors: 2009, Sun Microsystems, Inc.
+  origine/origin: https://linux-nfs.org/
+ntfs-3g
+  versione/version: ntfs-3g 1:2022.10.3-1.2ubuntu3.2
+  licenza/licence: GPL-2+, LGPL-2+
+  autori/authors: 2000-2014 ntfs-3g Development Team
+  origine/origin: https://github.com/tuxera/ntfs-3g/wiki
+nvme-cli
+  versione/version: nvme-cli 2.8-1ubuntu0.1
+  licenza/licence: GPL-2+, GPL-2, LGPL-2.1+
+  autori/authors: 2011-2024 Intel Corporation.
+  origine/origin: https://github.com/linux-nvme/nvme-cli
+openbox
+  versione/version: openbox 3.6.1-12build5
+  licenza/licence: GPL-2+, BSD-3-clause, GPL-3+
+  autori/authors: 2003, Ben Jansens
+  origine/origin: http://www.openbox.org
+openssl
+  versione/version: openssl 3.0.13-0ubuntu3.18
+  licenza/licence: Apache-2.0, Artistic or GPL-1+, Artistic, GPL-1+
+  autori/authors: 1995-2020, The OpenSSL Project Authors
+  origine/origin: https://www.openssl.org/
+partclone
+  versione/version: partclone 0.3.27+repack-2build2
+  licenza/licence: GPL-2+, FreeBSD-like
+  autori/authors: 2007-2015 Thomas Tsai <thomas@clonezilla.org>
+  origine/origin: http://partclone.org/
+parted
+  versione/version: parted 3.6-4ubuntu0.1
+  licenza/licence: GPL-3
+  autori/authors: 1998-2007  Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/parted
+passwd
+  versione/version: shadow 1:4.13+dfsg1-4ubuntu3.4
+  licenza/licence: BSD-3-clause, GPL-1, GPL-2+, public-domain
+  autori/authors: 1989-1994, Julianne Frances Haugh
+  origine/origin: https://github.com/shadow-maint/shadow
+pci.ids
+  versione/version: pci.ids 0.0~2024.03.31-1ubuntu0.1
+  licenza/licence: GPL-2+ or BSD-3-clause, GPL-2+, BSD-3-clause
+  autori/authors: Copyright © 1997-2024 Martin Mareš
+  origine/origin: https://pci-ids.ucw.cz/
+pciutils
+  versione/version: pciutils 1:3.10.0-2build1
+  licenza/licence: GPL-2+
+  autori/authors: Copyright © 1997-2023 Martin Mares <mj@ucw.cz>
+  origine/origin: https://mj.ucw.cz/sw/pciutils/
+perl-base
+  versione/version: perl 5.38.2-3.2ubuntu0.9
+  licenza/licence: GPL-1+ or Artistic, Expat, REGCOMP, and GPL-1+ or Artistic, GPL-3+-WITH-BISON-EXCEPTION, Unicode, GPL-1+ or Artistic, and Unicode, BZIP, ZLIB, Artistic, GPL-2+ or Artistic, Expat or GPL-1+ or Artistic, FSFAP, BSD-3-clause-with-weird-numbering, CC0-1.0, TEXT-TABS, GPL-1+ or Artistic, and BSD-4-clause-POWERDOG, GPL-1+ or Artistic, and BSD-3-clause-GENERIC, BSD-3-clause, SDBM-PUBLIC-DOMAIN, DONT-CHANGE-THE-GPL, GPL-1+ or Artistic or Artistic-dist, Artistic-dist, Artistic or GPL-1+ or Artistic-dist, GPL-1+ or Artistic, and Expat, LGPL-2.1, GPL-1+, GPL-2+, Artistic-2, BSD-4-clause-POWERDOG, BSD-3-clause-GENERIC, REGCOMP
+  autori/authors: Perl is Copyright (C) 1987-2023 by Larry Wall and others. All rights reserved.
+  origine/origin: http://dev.perl.org/perl5/
+poppler-data
+  versione/version: poppler-data 0.4.12-1
+  licenza/licence: BSD-3-cluase, MIT, GPL-2, AGPL-3+
+  autori/authors: 1990-2018, Adobe Systems Incorporated.
+  origine/origin: https://poppler.freedesktop.org/
+procps
+  versione/version: procps 2:4.0.4-4ubuntu3.3
+  licenza/licence: LGPL-2.1+, LGPL-2.0+, GPL-2.0+
+  autori/authors: 1998-2004 Albert Cahalan
+  origine/origin: https://gitlab.com/procps-ng/procps
+python3
+  versione/version: python3-defaults 3.12.3-0ubuntu2.1
+  licenza/licence: MIT
+  autori/authors: notice (as found in LICENSE in the original source).
+  origine/origin: https://www.python.org/
+python3-cairo
+  versione/version: pycairo 1.25.1-2build2
+  licenza/licence: LGPL-2.1
+  autori/authors: s are as follows:
+  origine/origin: https://cairographics.org/pycairo/
+python3-gi
+  versione/version: pygobject 3.48.2-1
+  licenza/licence: LGPL-2.1+, Expat
+  autori/authors: 1998-2003 James Henstridge
+  origine/origin: https://pygobject.readthedocs.io/
+python3-gi-cairo
+  versione/version: pygobject 3.48.2-1
+  licenza/licence: LGPL-2.1+, Expat
+  autori/authors: 1998-2003 James Henstridge
+  origine/origin: https://pygobject.readthedocs.io/
+python3-hivex
+  versione/version: hivex 1.3.23-1build7
+  licenza/licence: LGPL-2, GPL-2, GPL-3
+  autori/authors: 2009-2010 Red Hat Inc.
+  origine/origin: http://libguestfs.org/
+python3-minimal
+  versione/version: python3-defaults 3.12.3-0ubuntu2.1
+  licenza/licence: MIT
+  autori/authors: notice (as found in LICENSE in the original source).
+  origine/origin: https://www.python.org/
+python3.12
+  versione/version: python3.12 3.12.3-1ubuntu0.19
+  licenza/licence: Redistribution and use in source and binary forms, with or without, By obtaining, using, and/or copying this software and/or its, Permission to use, copy, modify, and distribute this software and, This software is provided 'as-is', without any express or implied, Permission  is  hereby granted,  free  of charge,  to  any person, Permission is hereby granted, free of charge, to any person obtaining, Permission to use, copy, modify, and distribute this software and its, This software is provided as-is, without express or implied, Permission to use, copy, modify, and distribute this software for any, * Permission to use this software in any way is granted without
+  autori/authors: 2001,
+python3.12-minimal
+  versione/version: python3.12 3.12.3-1ubuntu0.19
+  licenza/licence: Redistribution and use in source and binary forms, with or without, By obtaining, using, and/or copying this software and/or its, Permission to use, copy, modify, and distribute this software and, This software is provided 'as-is', without any express or implied, Permission  is  hereby granted,  free  of charge,  to  any person, Permission is hereby granted, free of charge, to any person obtaining, Permission to use, copy, modify, and distribute this software and its, This software is provided as-is, without express or implied, Permission to use, copy, modify, and distribute this software for any, * Permission to use this software in any way is granted without
+  autori/authors: 2001,
+qemu-utils
+  versione/version: qemu 1:8.2.2+ds-0ubuntu1.20
+  licenza/licence: GPL-2, LGPL-2
+  autori/authors: Copyright (C) 1982, 1986, 1988-1994 The Regents of the University of California
+  origine/origin: http://www.qemu.org/
+readline-common
+  versione/version: readline 8.2-4build1
+  licenza/licence: GPL-3+, GPL-2+, GFDL-NIV-1.3+, ISC-no-attribution, GPL-3
+  autori/authors: Copyright (C) 1987-2022 Free Software Foundation, Inc.
+  origine/origin: https://tiswww.case.edu/php/chet/readline/rltop.html
+reiserfsprogs
+  versione/version: reiserfsprogs 1:3.6.27-7.1build1
+  licenza/licence: GPL-2
+  autori/authors: 1996-2004, Hans Reiser
+rpcbind
+  versione/version: rpcbind 1.2.6-7ubuntu2
+  licenza/licence: BSD-3-Clause, MIT, PERMISSIVE, GPL-2.0+, BSD-4-clause, BSD-4-Clause
+  autori/authors: 2005 - 2019 Bull S.A.
+  origine/origin: http://sourceforge.net/projects/rpcbind/
+sed
+  versione/version: sed 4.9-2ubuntu0.24.04.1
+  licenza/licence: GPL-3+, X11, GFDL-NIV-1.3+, GPL-3+ and ISC, ISC, BSD-4-clause-UC, BSL-1, pcre
+  autori/authors: 1989-2020 Free Software Foundation, Inc.
+  origine/origin: https://www.gnu.org/software/sed/
+sensible-utils
+  versione/version: sensible-utils 0.0.22
+  licenza/licence: GPL-2+, All-permissive, configure, installsh, BSD-2-clause
+  autori/authors: 2002-2009, Clint Adams <schizo@debian.org>
+shared-mime-info
+  versione/version: shared-mime-info 2.4-4
+  licenza/licence: GPL
+  autori/authors: Copyright (C) 2002, 2003 Thomas Leonard.
+  origine/origin: https://freedesktop.org/wiki/Software/shared-mime-info
+smartmontools
+  versione/version: smartmontools 7.4-2build1
+  licenza/licence: GPL-2+, GPL-2, LGPL-2.1+, Expat-like, BSD-2-Clause, BSD-2-Clause and GPL-2+
+  autori/authors: 2004-2023 Christian Franke
+  origine/origin: https://www.smartmontools.org/
+sudo
+  versione/version: sudo 1.9.15p5-3ubuntu5.24.04.6
+  licenza/licence: ISC, other, public-domain, BSD-3-Clause, BSD-2-Clause, Zlib, GPL-2+
+  autori/authors: 1994-1996, 1998-2023  Todd C. Miller <Todd.Miller@sudo.ws>
+  origine/origin: https://www.sudo.ws/
+systemd
+  versione/version: systemd 255.4-1ubuntu8.19
+  licenza/licence: LGPL-2.1+, CC0-1.0, GPL-2 with Linux-syscall-note exception, Expat, public-domain, GPL-2+
+  autori/authors: 2008-2015 Kay Sievers <kay@vrfy.org>
+  origine/origin: https://www.freedesktop.org/wiki/Software/systemd
+systemd-dev
+  versione/version: systemd 255.4-1ubuntu8.19
+  licenza/licence: LGPL-2.1+, CC0-1.0, GPL-2 with Linux-syscall-note exception, Expat, public-domain, GPL-2+
+  autori/authors: 2008-2015 Kay Sievers <kay@vrfy.org>
+  origine/origin: https://www.freedesktop.org/wiki/Software/systemd
+systemd-sysv
+  versione/version: systemd 255.4-1ubuntu8.19
+  licenza/licence: LGPL-2.1+, CC0-1.0, GPL-2 with Linux-syscall-note exception, Expat, public-domain, GPL-2+
+  autori/authors: 2008-2015 Kay Sievers <kay@vrfy.org>
+  origine/origin: https://www.freedesktop.org/wiki/Software/systemd
+sysvinit-utils
+  versione/version: sysvinit 3.08-6ubuntu3
+  licenza/licence: GPL-2.0+, LGPL-2.1+, GPL-3.0, GPL-2.0
+  autori/authors: 1989, 1991 Free Software Foundation, Inc.
+  origine/origin: https://github.com/slicer69/sysvinit
+tar
+  versione/version: tar 1.35+dfsg-3ubuntu0.5
+  licenza/licence: GPL-3+, GPL-3+ with Bison exception, LGPL-2.1+, LGPL-3+, GPL-2+
+  autori/authors: Copyright (C) 1988, 1992, 1993, 1994, 1995, 1996, 1997, 1999, 2000,
+  origine/origin: https://www.gnu.org/software/tar/
+tzdata
+  versione/version: tzdata 2026f-0ubuntu0.24.04.1
+  licenza/licence: public-domain, ICU
+  autori/authors: The Internet Assigned Numbers Authority (IANA)
+  origine/origin: https://www.iana.org/time-zones
+ubuntu-keyring
+  versione/version: ubuntu-keyring 2023.11.28.1
+  licenza/licence: GPL
+  autori/authors: 2004 Michael Vogt <michael.vogt@canonical.com> based on the debian-keyring package maintai
+ubuntu-mono
+  versione/version: ubuntu-themes 24.04-0ubuntu1
+  licenza/licence: CC-BY-SA-3.0, GPL-3
+  autori/authors: 2004-2012, Canonical Ltd.
+  origine/origin: https://launchpad.net/ubuntu-themes
+ucf
+  versione/version: ucf 3.0043+nmu1
+  licenza/licence: GPL-2
+  autori/authors: 2002, 2003, 2003, 2004, 2005, 2006, 2015 Manoj Srivastava <srivasta@debian.org>
+udev
+  versione/version: systemd 255.4-1ubuntu8.19
+  licenza/licence: LGPL-2.1+, CC0-1.0, GPL-2 with Linux-syscall-note exception, Expat, public-domain, GPL-2+
+  autori/authors: 2008-2015 Kay Sievers <kay@vrfy.org>
+  origine/origin: https://www.freedesktop.org/wiki/Software/systemd
+usbutils
+  versione/version: usbutils 1:017-3build1
+  licenza/licence: GPL-2
+  autori/authors: Copyright 2011 (c) Greg Kroah-Hartman <gregkh@suse.de>
+  origine/origin: https://github.com/gregkh/usbutils
+user-setup
+  versione/version: user-setup 1.95ubuntu1
+  licenza/licence: GPL-2
+  autori/authors: vedi copyright / see copyright
+util-linux
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+uuid-runtime
+  versione/version: util-linux 2.39.3-9ubuntu6.7
+  licenza/licence: GPL-2+, GPL-2, GPL-3+, public-domain, BSD-4-clause, MIT, BSD-3-clause, BSLA, LGPL-2+, LGPL-2.1+, LGPL, LGPL-3+
+  autori/authors: Michal Luscon <mluscon@redhat.com>
+  origine/origin: https://www.kernel.org/pub/linux/utils/util-linux/
+wireless-regdb
+  versione/version: wireless-regdb 2026.05.30-0ubuntu1~24.04.1
+  licenza/licence: ISC
+  autori/authors: 2008, Luis R. Rodriguez <mcgrof@gmail.com>
+  origine/origin: https://wireless.wiki.kernel.org/en/developers/regulatory/wireless-regdb
+x11-common
+  versione/version: xorg 1:7.7+23ubuntu3
+  licenza/licence: GPL
+  autori/authors: 2004-2005 Canonical Ltd.
+  origine/origin: https://www.x.org/
+x11-xkb-utils
+  versione/version: x11-xkb-utils 7.7+8build2
+  licenza/licence: MIT
+  autori/authors: 1996 by Silicon Graphics Computer Systems, Inc.
+x11-xserver-utils
+  versione/version: x11-xserver-utils 7.7+10build2
+  licenza/licence: MIT
+  autori/authors: 1989, 1998  The Open Group
+xauth
+  versione/version: xauth 1:1.1.2-1build1
+  licenza/licence: MIT
+  autori/authors: 1989,1998  The Open Group
+xfonts-encodings
+  versione/version: xfonts-encodings 1:1.0.5-0ubuntu2
+  licenza/licence: public domain, Unicode
+  autori/authors: vedi copyright / see copyright
+xfonts-utils
+  versione/version: xfonts-utils 1:7.7+6build3
+  licenza/licence: MIT, BSD, Unicode
+  autori/authors: 1991, 1993, 1998  The Open Group
+xfsprogs
+  versione/version: xfsprogs 6.6.0-1ubuntu2.1
+  licenza/licence: GPL-2, LGPL-2.1, GPL-3+ with autoconf exception
+  autori/authors: 1995-2013 Silicon Graphics, Inc.
+  origine/origin: https://xfs.wiki.kernel.org/
+xinit
+  versione/version: xinit 1.4.1-0ubuntu5
+  licenza/licence: MIT
+  autori/authors: 1986, 1998  The Open Group
+xkb-data
+  versione/version: xkeyboard-config 2.41-2ubuntu1.1
+  licenza/licence: MIT
+  autori/authors: 1996 by Joseph Moss
+  origine/origin: https://www.freedesktop.org/Software/XKeyboardConfig
+xserver-common
+  versione/version: xorg-server 2:21.1.12-1ubuntu1.9
+  licenza/licence: MIT, BSD
+  autori/authors: holders of new code should use this license statement where
+  origine/origin: https://www.x.org/
+xserver-xorg-core
+  versione/version: xorg-server 2:21.1.12-1ubuntu1.9
+  licenza/licence: MIT, BSD
+  autori/authors: holders of new code should use this license statement where
+  origine/origin: https://www.x.org/
+xserver-xorg-input-libinput
+  versione/version: xserver-xorg-input-libinput 1.4.0-1ubuntu24.04.1
+  licenza/licence: MIT, xorg
+  autori/authors: 2013-2014 Red Hat, Inc.
+  origine/origin: https://www.x.org
+xserver-xorg-video-fbdev
+  versione/version: xserver-xorg-video-fbdev 1:0.5.0-2build2
+  licenza/licence: MIT
+  autori/authors: 1994-2003 The XFree86 Project, Inc.  All Rights Reserved.
+xserver-xorg-video-vesa
+  versione/version: xserver-xorg-video-vesa 1:2.6.0-1ubuntu0.1
+  licenza/licence: MIT
+  autori/authors: 2000 by Conectiva S.A. (http://www.conectiva.com)
+zlib1g
+  versione/version: zlib 1:1.3.dfsg-3.1ubuntu2.3
+  licenza/licence: Zlib
+  autori/authors: 1995-2013 Jean-loup Gailly and Mark Adler
+  origine/origin: http://zlib.net/
+zstd
+  versione/version: libzstd 1.5.5+dfsg2-2ubuntu0.1
+  licenza/licence: BSD-3-clause or GPL-2, zlib, Expat, GPL-2, BSD-3-clause
+  autori/authors: Yann Collet
+  origine/origin: https://github.com/facebook/zstd

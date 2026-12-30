@@ -1,0 +1,69 @@
+## À quoi il sert
+<p>Wolmuti Clone démarre depuis une clé USB ou un DVD, à la place du système installé, et copie un disque entier ou des partitions sur un autre disque. Le nouveau disque démarre comme l'ancien.</p>
+<ul><li>Disques SATA, NVMe, USB et SAS/SCSI. Les RAID logiciels de Linux apparaissent comme un seul disque ; les RAID Intel (RST, VROC) sont prévus mais pas encore testés ; les contrôleurs RAID matériels montrent leurs volumes.</li>
+<li>Copie rapide des seules données pour NTFS, FAT, exFAT, ext2/3/4, XFS, Btrfs, F2FS, HFS+ et d'autres. Tout le reste, y compris APFS et les partitions chiffrées, est copié secteur par secteur.</li>
+<li>Le nouveau disque peut être plus grand et, si les données tiennent, aussi plus petit.</li>
+<li>Secteurs défectueux : choisissez avant de démarrer s'il faut les ignorer et continuer. À la fin, vous voyez quels fichiers ont été touchés.</li></ul>
+<div class=nota><b>Version BÊTA, gratuite et sans garantie.</b> Jusqu'ici elle a été testée sur des machines virtuelles. Avant de cloner, sauvegardez vos données importantes avec un autre outil et n'effacez pas l'ancien disque tant que vous n'avez pas vérifié que le nouveau fonctionne.</div>
+
+## Préparer la clé USB
+<p>Il faut une clé d'au moins 1 Go. <b>Son contenu sera effacé.</b></p>
+<table><tr><th>Windows</th><td>Ouvrez Rufus, choisissez la clé et le fichier ISO, puis démarrez l'écriture. Quand le mode est demandé, choisissez l'écriture en mode <b>Image DD</b>.</td></tr>
+<tr><th>Windows, Mac, Linux</th><td>Vous pouvez aussi utiliser balenaEtcher : choisissez le fichier, la clé et appuyez sur Flash.</td></tr>
+<tr><th>Linux</th><td><code>sudo dd if=WolmutiClone_%V_x64.iso of=/dev/sdX bs=4M status=progress conv=fsync</code><br>Remplacez <code>sdX</code> par la clé, après l'avoir bien vérifiée avec <code>lsblk</code>.</td></tr></table>
+<p>Pour vérifier que le fichier est intact, comparez son empreinte SHA-256 avec celle du fichier <code>SHA256.txt</code>. Sous Windows : <code>certutil -hashfile WolmutiClone_%V_x64.iso SHA256</code>.</p>
+
+## Démarrer l'ordinateur
+<ol><li>Éteignez l'ordinateur et branchez la clé et le nouveau disque.</li>
+<li>Allumez-le et appuyez aussitôt sur la touche du menu de démarrage : en général F12, F11, F9, F8 ou Échap.</li>
+<li>Choisissez la clé. Le programme fonctionne avec BIOS, UEFI et Secure Boot.</li></ol>
+<table><tr><th>Wolmuti Clone</th><td>Le démarrage normal : choisissez English, Italiano, Français, Português ou Español. Sans choix, il démarre en anglais.</td></tr>
+<tr><th>Autres options : tout en mémoire</th><td>Charge tout en mémoire vive : vous pouvez ensuite retirer la clé. Il faut au moins 4 Go de mémoire.</td></tr>
+<tr><th>Affichage compatible</th><td>Si l'écran reste noir ou s'affiche mal.</td></tr>
+<tr><th>Texte seul</th><td>Clone et répare le démarrage au clavier uniquement. Les images s'utilisent depuis l'interface graphique.</td></tr></table>
+<p>Avant de cloner Windows, éteignez-le complètement : depuis l'invite de commandes, <code>shutdown /s /t 0</code>. S'il était en veille prolongée, le programme vous avertit.</p><p>Sur la première page, lisez les conditions et cochez les deux cases : une pour les accepter, une pour approuver les clauses indiquées. La langue se change en bas à droite, à tout moment. Si l'ordinateur est relié au réseau par câble, une statistique anonyme est envoyée à wolmuti.com, sans aucune donnée sur vous ni sur vos disques : décochez la case pour ne pas l'envoyer.</p>
+
+## Cloner un disque
+<img src="{standard}"><ol><li>Dans le menu de gauche, restez sur <b>[[clone]]</b>. Choisissez le disque à copier dans le premier cadre et le nouveau dans le second.</li>
+<li>Vérifiez les options sous les deux cadres. Celles déjà actives conviennent presque toujours.</li>
+<li>Appuyez sur <b>[[start_copying]]</b> et confirmez. <b>Le nouveau disque sera effacé.</b> Si le disque à copier est vide et que le nouveau contient des données, le programme s'arrête et propose de les inverser.</li></ol>
+<table><tr><th>[[ignore_and_continue]]</th><td>Saute les secteurs illisibles, copie tout le reste et dresse la liste des fichiers touchés.</td></tr>
+<tr><th>[[stop]]</th><td>S'arrête à la première erreur de lecture.</td></tr>
+<tr><th>[[make_bootable]]</th><td>Répare le démarrage et prépare Windows aux contrôleurs SATA et NVMe.</td></tr>
+<tr><th>[[fit_partitions]]</th><td>Les agrandit ou les réduit selon le nouveau disque.</td></tr>
+<tr><th>[[used_space_only]]</th><td>Ne copie que les données. Décochez l'option pour une copie identique, secteur par secteur.</td></tr>
+<tr><th>[[check_at_the_end]]</th><td>Relit les données copiées et les compare à l'original.</td></tr></table>
+
+## Pendant la copie et à la fin
+<img src="{copia-avanzata}"><p>Vous pouvez mettre en pause ou interrompre. Si vous interrompez, le nouveau disque reste incomplet et ne doit pas être utilisé ; l'ancien ne change pas, car il est seulement lu.</p>
+<img src="{esito}"><p><b>[[save_the_report]]</b> écrit sur un disque USB la liste des opérations et des fichiers endommagés.</p>
+<div class=nota><b>Avant de redémarrer, débranchez l'un des deux disques.</b> Ils ont les mêmes identifiants et, branchés ensemble, ils peuvent perturber le système. Au premier démarrage, vérifiez que le nouveau disque est choisi dans le BIOS.</div>
+
+## Vue avancée et thème
+<img src="{avanzata}"><p>Le bouton <b>[[advanced]]</b> ouvre la console technique ; <b>[[standard]]</b> revient à l'écran simple. Vous y trouvez en plus :</p>
+<ul><li><b>[[partitions]]</b> : copie une seule partition sur une autre.</li><li><b>[[retry_3_times_then_continue]]</b> : insiste sur les secteurs difficiles. C'est plus lent et cela fatigue le disque.</li>
+<li><b>[[new_disk_identifiers]]</b> : pour garder les deux disques branchés ensemble.</li><li><b>[[shut_down_when_done]]</b>.</li></ul>
+<p>Le bouton avec la lune passe du thème clair au thème sombre. Au démarrage, le thème est toujours clair.</p><img src="{avanzata-scura}">
+
+## Fichiers image
+<img src="{crea}"><p><b>[[create_image]]</b> enregistre le disque dans un fichier, sur un disque USB formaté en NTFS, exFAT ou ext4, ou dans un dossier réseau de Windows ou d'un NAS (avec un câble réseau). <b>[[restore]]</b> remet le fichier sur un disque, avec les mêmes options que la copie.</p><img src="{ripristina}">
+
+## Réparation du démarrage et santé des disques
+<p><b>[[fix_boot]]</b> répare un disque déjà cloné qui ne démarre pas. Vos fichiers ne sont pas touchés.</p><p><b>[[health]]</b> lit les données SMART : heures d'utilisation, température et secteurs défectueux.</p><img src="{salute}">
+<div class=nota>Si le disque fait des bruits étranges ou si les données sont précieuses, n'insistez pas : chaque lecture peut aggraver son état. Adressez-vous d'abord à un laboratoire de récupération de données.</div>
+
+## Limites à connaître
+<table><tr><th>Mac</th><td>Les Mac à puce Apple (M1 et suivants) ne peuvent pas démarrer Wolmuti Clone. Sur les Mac Intel à puce T2, il faut autoriser le démarrage depuis des disques externes, et le disque interne reste chiffré.</td></tr>
+<tr><th>Windows 7 sur NVMe</th><td>Il n'a pas de pilote NVMe : installez d'abord la mise à jour Microsoft KB2990941, puis clonez.</td></tr>
+<tr><th>Disques chiffrés</th><td>BitLocker, FileVault et LUKS sont copiés en entier, sans changement de taille. Gardez la clé de récupération à portée de main.</td></tr>
+<tr><th>Secteurs de 512 et 4096 octets</th><td>Si les deux disques utilisent des secteurs logiques différents, la copie ne démarre pas.</td></tr>
+<tr><th>RAID AMD</th><td>Les RAID créés dans le BIOS AMD (RAIDXpert) ne sont pas reconnus.</td></tr>
+<tr><th>LVM</th><td>Il est copié en entier ; ses volumes internes s'agrandissent ensuite à la main.</td></tr>
+<tr><th>Licences</th><td>Un système cloné sur un autre ordinateur peut demander une nouvelle activation.</td></tr></table>
+
+## En cas de problème
+<table><tr><th>Le disque n'apparaît pas</th><td>Appuyez sur [[refresh]]. S'il est NVMe, essayez dans le BIOS de passer le contrôleur de RAID/RST à AHCI. Sur un PC avec Windows, lisez d'abord comment préparer le système, sinon il pourrait ne plus démarrer.</td></tr>
+<tr><th>Le clone ne démarre pas</th><td>Débranchez l'ancien disque, choisissez le nouveau dans le BIOS et gardez le même mode (UEFI ou Legacy) qu'avant. Essayez ensuite [[fix_boot]].</td></tr>
+<tr><th>La clé ne démarre pas</th><td>Réécrivez-la en mode DD ou essayez un autre port USB.</td></tr></table>
+<p>Pour obtenir de l'aide, écrivez à <b>support@wolmuti.com</b> et joignez le rapport enregistré. Site : <b>wolmuti.com</b></p>
+<p class=pic>Les conditions complètes se lisent au démarrage et dans le fichier LICENZA-LICENSE.txt de l'ISO. Les composants tiers, énumérés dans COMPONENTI.txt, restent soumis à leurs licences.</p>

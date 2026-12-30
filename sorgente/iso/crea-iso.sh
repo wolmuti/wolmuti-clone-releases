@@ -1,5 +1,5 @@
 #!/bin/bash
-# Crea la ISO avviabile di Universal Clone (BIOS, UEFI e Secure Boot). Da root, su Ubuntu.
+# Crea la ISO avviabile di Wolmuti Clone (BIOS, UEFI e Secure Boot). Da root, su Ubuntu.
 # Servono: debootstrap squashfs-tools xorriso mtools grub-pc-bin grub-common shim-signed grub-efi-amd64-signed dosfstools
 # Uso: crea-iso.sh base | iso
 set -euo pipefail
@@ -18,16 +18,24 @@ base() {
   printf 'path-exclude=/usr/share/doc/*\npath-include=/usr/share/doc/*/copyright\npath-exclude=/usr/share/man/*\n' > "$R/etc/dpkg/dpkg.cfg.d/leggero"
   monta
   dentro apt-get update -q
+  dentro apt-get dist-upgrade -yq   # debootstrap parte dai pacchetti del 2024: qui arrivano le correzioni di sicurezza
   dentro apt-get install -yq --no-install-recommends $(grep -v '^#' "$QUI/pacchetti.txt")
   dentro apt-get clean
 }
 
 iso() {
   monta
-  mkdir -p "$R/opt/universal-clone" "$R/var/crash"; cp -r "$QUI"/../motore/*.py "$QUI/../VERSIONE" "$QUI/../grafica" "$QUI/../legal" "$R/opt/universal-clone/"
+  mkdir -p "$R/opt/universal-clone" "$R/var/crash"; rm -rf "$R/opt/universal-clone/"*; cp -r "$QUI"/../motore/*.py "$QUI/../motore/lingue" "$QUI/../VERSIONE" "$QUI/../grafica" "$QUI/../legal" "$R/opt/universal-clone/"
   # Preparate ora, le cache accorciano il primo avvio.
   dentro python3 -m compileall -q /opt/universal-clone; dentro fc-cache -f
-  sed -i 's/^# *\(it_IT.UTF-8\|en_GB.UTF-8\)/\1/' "$R/etc/locale.gen"; dentro locale-gen > /dev/null
+  sed -i 's/^# *\(it_IT.UTF-8\|en_GB.UTF-8\|fr_FR.UTF-8\|pt_PT.UTF-8\|es_ES.UTF-8\)/\1/' "$R/etc/locale.gen"; dentro locale-gen > /dev/null
+  # Tastiere della console, per la modalità testo: kbd di Ubuntu non le porta con sé.
+  local k; mkdir -p "$R/opt/universal-clone/tastiere"
+  for k in it us fr pt es; do
+    dentro ckbcomp -model pc105 $k 2>/dev/null | sed 's/\btrademark\b/VoidSymbol/g; /keycode -1/d' > "$R/opt/universal-clone/tastiere/$k.kmap"
+    dentro loadkeys -u -b /opt/universal-clone/tastiere/$k.kmap > /dev/null 2>&1 || { echo "tastiera $k non valida"; exit 1; }
+  done
+  python3 -I "$QUI/componenti.py" "$R" > "$R/opt/universal-clone/COMPONENTI.txt"
   cp -r "$QUI/file/." "$R/"; chmod 755 "$R"/usr/local/bin/*
   echo universal-clone > "$R/etc/hostname"
   # Mai montare, assemblare in scrittura o attivare da soli i dischi del PC: decide l'utente.
@@ -56,11 +64,7 @@ iso() {
   cp "$(ls "$R"/boot/vmlinuz-* | tail -1)" "$I/casper/vmlinuz"; cp "$(ls "$R"/boot/initrd.img-* | tail -1)" "$I/casper/initrd"
   mksquashfs "$R" "$I/casper/filesystem.squashfs" ${COMPRESSIONE:--comp xz -Xbcj x86 -b 1M} -noappend -no-progress -e boot -wildcards -e 'usr/share/man/*' 'usr/share/locale/*' > /dev/null
   du -sx --block-size=1 "$R" | cut -f1 > "$I/casper/filesystem.size"
-  # Licenze: l'elenco dei componenti con la versione; i testi sono in /usr/share/doc/*/copyright.
-  { echo "Componenti di terze parti / Third-party components"
-    echo "Ubuntu 24.04 LTS. Sorgenti / Source code: https://launchpad.net/ubuntu/+source/NOME/VERSIONE"
-    echo "Licenze / Licences: /usr/share/doc/PACCHETTO/copyright, /usr/share/common-licenses"; echo
-    dpkg-query --admindir="$R/var/lib/dpkg" -W -f '${binary:Package}\t${source:Package} ${source:Version}\n'; } > "$I/COMPONENTI.txt"
+  cp "$R/opt/universal-clone/COMPONENTI.txt" "$I/"
   avvio
 }
 
@@ -69,12 +73,21 @@ avvio() {
   voce() { v+="menuentry \"$1\" { linux /casper/vmlinuz $C $2 ---
 initrd /casper/initrd }
 "; }
-  cp "$QUI"/../legal/*.txt "$I/"
-  voce "Universal Clone (Italiano)" "uclone.lingua=it"
-  voce "Universal Clone (English)" "uclone.lingua=en"
-  voce "Tutto in memoria: poi si toglie la chiavetta / Load to RAM" "uclone.lingua=it toram"
-  voce "Grafica compatibile / Safe graphics" "uclone.lingua=it nomodeset"
-  voce "Solo testo / Text only" "uclone.lingua=it uclone.testo nomodeset"
+  (cd "$QUI/../legal" && for v in it en fr pt es; do cat $v.txt; printf '\n%s\n\n' "========================================"; done) > "$I/LICENZA-LICENSE.txt"
+  # Il computer non dice al menu che lingua usa: senza scelta si parte in inglese, come il sito.
+  voce "Wolmuti Clone - English" "uclone.lingua=en"
+  voce "Wolmuti Clone - Italiano" "uclone.lingua=it"
+  voce "Wolmuti Clone - Français" "uclone.lingua=fr"
+  voce "Wolmuti Clone - Português" "uclone.lingua=pt"
+  voce "Wolmuti Clone - Español" "uclone.lingua=es"
+  altre() { v+="submenu \"$2\" {
+"; voce "$3" "uclone.lingua=$1 toram"; voce "$4" "uclone.lingua=$1 nomodeset"; voce "$5" "uclone.lingua=$1 uclone.testo nomodeset"; v+="}
+"; }
+  altre en "More options" "Load to RAM, then remove the USB stick" "Safe graphics" "Text only"
+  altre it "Altre opzioni" "Tutto in memoria, poi si toglie la chiavetta" "Grafica compatibile" "Solo testo"
+  altre fr "Autres options" "Tout en mémoire, puis retirer la clé USB" "Affichage compatible" "Texte seul"
+  altre pt "Outras opções" "Tudo na memória, depois retira-se a pen USB" "Gráficos compatíveis" "Só texto"
+  altre es "Otras opciones" "Todo en memoria, luego se retira la memoria USB" "Gráficos compatibles" "Solo texto"
   { echo 'set timeout=10
 set default=0
 if loadfont /boot/grub/fonts/unicode.pf2; then set gfxmode=1280x800,1024x768,auto; set gfxpayload=keep; insmod all_video; insmod gfxterm; terminal_output gfxterm; fi
@@ -89,7 +102,7 @@ set menu_color_highlight=black/light-cyan'; echo "$v"; } > "$I/boot/grub/grub.cf
   printf 'search --no-floppy --set=root --label UNIVERSAL_CLONE\nset prefix=($root)/boot/grub\nconfigfile /boot/grub/grub.cfg\n' > "$LAVORO/bios.cfg"
   grub-mkstandalone -O i386-pc -o "$LAVORO/core.img" --install-modules="$M memdisk tar" --modules="$M" --locales="" --fonts="" "boot/grub/grub.cfg=$LAVORO/bios.cfg"
   cat /usr/lib/grub/i386-pc/cdboot.img "$LAVORO/core.img" > "$I/boot/grub/bios.img"
-  local out="${USCITA:-$LAVORO}/UniversalClone_$VERSIONE.iso"
+  local out="${USCITA:-$LAVORO}/WolmutiClone_${VERSIONE}_x64.iso"
   xorriso -as mkisofs -quiet -iso-level 3 -full-iso9660-filenames -volid UNIVERSAL_CLONE \
     -eltorito-boot boot/grub/bios.img -no-emul-boot -boot-load-size 4 -boot-info-table --eltorito-catalog boot/grub/boot.cat \
     --grub2-boot-info --grub2-mbr /usr/lib/grub/i386-pc/boot_hybrid.img \

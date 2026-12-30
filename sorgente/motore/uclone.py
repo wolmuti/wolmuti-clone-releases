@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Universal Clone by wolmuti: motore di clonazione, senza interfaccia.
+"""Wolmuti Clone: motore di clonazione, senza interfaccia.
 
 Uso:  uclone.py dischi
       uclone.py clona ORIGINE DESTINAZIONE [opzioni]
@@ -9,29 +9,27 @@ L'origine viene sempre e solo letta.
 """
 import argparse, json, mmap, os, re, shutil, signal, struct, subprocess, sys, tempfile, time
 
+import lingue
+from lingue import t
+
 MIB = 1024 * 1024
-LINGUA = "it"
-
-
-def t(it, en):
-    return it if LINGUA == "it" else en
 
 
 def emetti(tipo, **dati):
     print(json.dumps({"tipo": tipo, **dati}, ensure_ascii=False), flush=True)
 
 
-def avviso(it, en):
-    emetti("avviso", testo=t(it, en))
+def avviso(chiave, **valori):
+    emetti("avviso", testo=t(chiave, **valori))
 
 
-def passo(it, en):
-    emetti("passo", testo=t(it, en))
+def passo(chiave, **valori):
+    emetti("passo", testo=t(chiave, **valori))
 
 
 class Errore(Exception):
-    def __init__(self, it, en):
-        super().__init__(t(it, en))
+    def __init__(self, chiave, **valori):
+        super().__init__(t(chiave, **valori))
 
 
 def esegui(*cmd, ok=(0,), ingresso=None):
@@ -40,7 +38,7 @@ def esegui(*cmd, ok=(0,), ingresso=None):
                        text=True, errors="replace", env={**os.environ, "LC_ALL": "C.UTF-8"})
     if ok is not None and r.returncode not in ok:
         coda = " ".join(r.stdout.strip().splitlines()[-3:])
-        raise Errore(f"{cmd[0]} non è riuscito: {coda}", f"{cmd[0]} failed: {coda}")
+        raise Errore("failed", cmd=cmd[0], coda=coda)
     return r.stdout
 
 
@@ -197,23 +195,20 @@ def pianifica(tab, settori_dest, settore, adatta):
     if delta == 0 or (delta > 0 and not candidati):
         return parti
     if not candidati:
-        raise Errore("Il nuovo disco è più piccolo e nessuna partizione si può restringere.",
-                     "The new disk is smaller and no partition can be shrunk.")
+        raise Errore("the_new_disk_is_smaller_and")
     if estesa:
         # Con le partizioni logiche si tocca solo l'ultima, che non fa scorrere le altre.
         candidati = [p for p in candidati if p["start"] == max(v["start"] for v in vere)]
         if not candidati:
             if delta > 0:
                 return parti
-            raise Errore("Con le partizioni logiche si può restringere solo l'ultima.",
-                         "With logical partitions only the last one can be shrunk.")
+            raise Errore("with_logical_partitions_only_the_last")
     p = candidati[0]
     p["nuovo_size"] = (p["size"] + delta) // passo_ * passo_
     if delta < 0:
         serve = minimo(p["node"], p["fs"])
         if serve is None or p["nuovo_size"] * settore < serve:
-            raise Errore("I dati non entrano nel nuovo disco." if serve else f"Non riesco a restringere {p['node']}: il file system va prima controllato.",
-                         "The data does not fit on the new disk." if serve else f"Cannot shrink {p['node']}: its file system needs a check first.")
+            raise Errore("the_data_does_not_fit_on_new") if serve else Errore("cannot_shrink", node=p["node"])
     for q in parti:
         if q is estesa and p["n"] >= 5:
             q["nuovo_size"] = p["nuovo_start"] + p["nuovo_size"] - q["start"]
@@ -234,7 +229,7 @@ def scrivi_tabella(tab, parti, dest, nuovi_id):
             if not nuovi_id and p.get("uuid"):
                 c.append(f"uuid={p['uuid']}")
             if p.get("name"):
-                c.append('name="' + p["name"].replace('"', "'") + '"')
+                c.append('name="' + re.sub(r"[\x00-\x1f\x7f]", " ", p["name"]).replace('"', "'") + '"')
             if p.get("attrs"):
                 c.append(f'attrs="{p["attrs"]}"')
         elif p.get("bootable"):
@@ -251,7 +246,7 @@ def scrivi_tabella(tab, parti, dest, nuovi_id):
                 break
             time.sleep(0.1)
         else:
-            raise Errore(f"La partizione {p['dest']} non è comparsa.", f"Partition {p['dest']} did not appear.")
+            raise Errore("partition_did_not_appear", dest=p['dest'])
 
 
 def rileggi(disco):
@@ -291,8 +286,7 @@ def dominio(dev, fs, lavoro, nome):
         if shutil.which(prog) and prova(prog, "-D", *extra, "-q", "-L", os.path.join(lavoro, "partclone.log"), "-s", dev, "-O", f):
             if any(s == "+" for _, _, s in leggi_mappa(f)):
                 return f
-    avviso(f"{dev}: non riesco a leggere quali blocchi sono usati, la copio per intero.",
-           f"{dev}: cannot read which blocks are used, copying all of it.")
+    avviso("cannot_read_which_blocks_are_used", dev=dev)
     return None
 
 
@@ -330,11 +324,9 @@ class Copia:
         zone = leggi_mappa(mappa)
         male = [(i, n) for i, n, s in zone if s in "-*/"]
         if self.opz.errori == "fermati" and (male or p.returncode):
-            raise Errore(f"Settore illeggibile su {da}: copia fermata, come richiesto.",
-                         f"Unreadable sector on {da}: copy stopped, as requested.")
+            raise Errore("unreadable_sector_on_copy_stopped_as", da=da)
         if p.returncode not in (0, 1) or not zone:
-            raise Errore(f"La copia di {da} si è interrotta: {p.stderr.read().strip()[-300:]}",
-                         f"Copying {da} was interrupted: {p.stderr.read().strip()[-300:]}")
+            raise Errore("copying_was_interrupted", da=da, strip=p.stderr.read().strip()[-300:])
         self.fatti += byte
         self.saltati += sum(-(-n // self.opz.settore) for _, n in male)
         self._stato(nome, 0, mappa)
@@ -411,8 +403,7 @@ def confronta(da, a, mappa, dom, limite=None):
         os.close(f)
         os.close(g)
     if illeggibili:
-        avviso(f"{da}: {illeggibili // 1024} KiB copiati non si rileggono più dall'origine e non sono stati controllati.",
-               f"{da}: {illeggibili // 1024} KiB that were copied can no longer be read from the source and were not checked.")
+        avviso("kib_that_were_copied_can_no", da=da, illeggibili=illeggibili // 1024)
     return diversi
 
 
@@ -461,7 +452,7 @@ def ridimensiona(dev, fs, byte=None):
     elif fs in ("btrfs", "xfs"):
         with Montata(dev, fs) as m:
             if not m:
-                raise Errore(f"{dev} non si monta.", f"{dev} does not mount.")
+                raise Errore("does_not_mount", dev=dev)
             if fs == "btrfs":
                 esegui("btrfs", "filesystem", "resize", str(byte) if byte else "max", m)
             else:
@@ -508,7 +499,7 @@ def copia_ultimo_settore(da, a, byte, settore):
             g.seek(byte - settore)
             g.write(f.read(settore))
     except OSError:
-        avviso(f"{da}: la copia di riserva del settore di avvio non si legge.", f"{da}: the backup boot sector is not readable.")
+        avviso("the_backup_boot_sector_is_not", da=da)
 
 
 def correggi_inizio(dev, fs, settore_inizio):
@@ -611,8 +602,7 @@ def ripara_windows(punto):
             toccati.append(nome)
     h.commit(None)
     if not {"stornvme"} & set(toccati):
-        avviso("Questo Windows non ha il driver NVMe (tipico di Windows 7): da un disco NVMe non partirà finché non lo installi.",
-               "This Windows has no NVMe driver (typical of Windows 7): it will not start from an NVMe disk until you install it.")
+        avviso("this_windows_has_no_nvme_driver")
     return True
 
 
@@ -624,8 +614,7 @@ def ripara_linux(punto, parti, vecchio):
     fstab = os.path.join(radici[0], "etc/fstab")
     if parti[0]["dest"].startswith("/dev/nvme") and not (vecchio or "/dev/nvme").startswith("/dev/nvme") \
             and os.path.isdir(os.path.join(radici[0], "etc/dracut.conf.d")):
-        avviso("Passi a un disco NVMe: se questo Linux non parte, scegli la voce «rescue» nel suo menu e rigenera l'avvio con: dracut -f --regenerate-all",
-               "You are moving to an NVMe disk: if this Linux does not start, pick its \"rescue\" menu entry and rebuild with: dracut -f --regenerate-all")
+        avviso("you_are_moving_to_an_nvme")
     testo = nuovo = open(fstab, errors="surrogateescape").read()
     for p in parti:
         u = subprocess.run(["blkid", "-p", "-s", "UUID", "-o", "value", p["dest"]], stdout=subprocess.PIPE, text=True).stdout.strip()
@@ -634,7 +623,7 @@ def ripara_linux(punto, parti, vecchio):
     if nuovo != testo:
         shutil.copy2(fstab, fstab + ".uclone")
         open(fstab, "w", errors="surrogateescape").write(nuovo)
-        avviso("In /etc/fstab ho sostituito i nomi dei dischi con gli UUID.", "Replaced disk names with UUIDs in /etc/fstab.")
+        avviso("replaced_disk_names_with_uuids_in")
     return True
 
 
@@ -647,8 +636,7 @@ def ripara_avvio(disco, parti, vecchio=None):
         with Montata(p["dest"], fs) as m:
             if not m:
                 if fs == "ntfs":
-                    avviso(f"{p['dest']}: NTFS non scrivibile, forse Windows è ibernato o ha l'avvio rapido attivo. I driver di avvio non sono stati sistemati.",
-                           f"{p['dest']}: NTFS is not writable, Windows may be hibernated or have fast startup on. Boot drivers were not adjusted.")
+                    avviso("ntfs_is_not_writable_windows_may", dest=p['dest'])
                 continue
             if fs == "vfat" and ripara_efi(m):
                 trovati.append("EFI")
@@ -667,35 +655,43 @@ def dimensione(dev):
     return int(esegui("blockdev", "--getsize64", dev))
 
 
+def impronta(dev):
+    """Numero di serie e dimensione del disco che contiene dev: il nome /dev/sdX cambia se si scollega e ricollega un disco."""
+    n = lsblk(dev)[0]
+    d = lsblk("/dev/" + n["pkname"])[0] if n["type"] == "part" and n["pkname"] else n
+    return f"{d['serial'] or ''}:{d['size']}"
+
+
 def controlla(orig, dest, opz):
+    for d, attesa in ((orig, opz.impronta_origine), (dest, opz.impronta_destinazione)):
+        if attesa and (not os.path.exists(d) or impronta(d) != attesa):
+            raise Errore("the_disks_have_changed")
     for d in (orig, dest):
         if not os.path.exists(d):
-            raise Errore(f"{d} non esiste.", f"{d} does not exist.")
+            raise Errore("does_not_exist", d=d)
     if os.path.realpath(orig) == os.path.realpath(dest):
-        raise Errore("Origine e destinazione sono lo stesso disco.", "Source and destination are the same disk.")
+        raise Errore("source_and_destination_are_the_same")
     if os.path.realpath(dest) == disco_di_avvio():
-        raise Errore("La destinazione è il supporto da cui è partito Universal Clone.", "The destination is the medium Universal Clone started from.")
+        raise Errore("the_destination_is_the_medium_universal")
     no, nd = lsblk(orig)[0], lsblk(dest)[0]
     if no["type"] == "part" or nd["type"] == "part":
         if no["type"] != nd["type"]:
-            raise Errore("Scegli due dischi oppure due partizioni.", "Choose two disks or two partitions.")
+            raise Errore("choose_two_disks_or_two_partitions")
         if no["pkname"] == nd["pkname"] and no["path"] == nd["path"]:
-            raise Errore("Origine e destinazione coincidono.", "Source and destination are the same.")
+            raise Errore("source_and_destination_are_the_same_2")
     for n in (no, nd):
         if montati(n):
-            raise Errore(f"{n['path']} è in uso: smonta prima le sue partizioni.", f"{n['path']} is in use: unmount its partitions first.")
+            raise Errore("is_in_use_unmount_its_partitions", n=n['path'])
     if nd["ro"]:
-        raise Errore("La destinazione è protetta da scrittura.", "The destination is write-protected.")
+        raise Errore("the_destination_is_write_protected")
     so, sd = int(no["log-sec"]), int(nd["log-sec"])
     if so != sd:
-        raise Errore(f"I due dischi usano settori diversi ({so} e {sd} byte): il clone non si avvierebbe.",
-                     f"The two disks use different sector sizes ({so} and {sd} bytes): the clone would not boot.")
+        raise Errore("the_two_disks_use_different_sector", so=so, sd=sd)
     opz.settore = so
     figli = [f["path"] for f in nd.get("children", []) if f["type"] != "part"] + \
             [g["path"] for f in nd.get("children", []) for g in f.get("children", [])]
     if figli:
-        raise Errore(f"La destinazione fa parte di un RAID o di un volume attivo ({', '.join(figli)}).",
-                     f"The destination belongs to an active RAID or volume ({', '.join(figli)}).")
+        raise Errore("the_destination_belongs_to_an_active", figli=', '.join(figli))
     return no["type"] == "part"
 
 
@@ -708,11 +704,9 @@ def ha_contenuto(dev):
 def clona(orig, dest, opz):
     partizione = controlla(orig, dest, opz)
     if not opz.anche_vuoto and not ha_contenuto(orig) and ha_contenuto(dest):
-        raise Errore("L'origine è vuota e la destinazione contiene dati: forse sono scambiate. Se è quello che vuoi, aggiungi --anche-vuoto.",
-                     "The source is empty and the destination contains data: they may be swapped. If this is what you want, add --anche-vuoto.")
+        raise Errore("the_source_is_empty_and_the")
     if not opz.conferma:
-        raise Errore("Manca la conferma: tutto ciò che c'è sulla destinazione verrà cancellato. Aggiungi --conferma.",
-                     "Confirmation missing: everything on the destination will be erased. Add --conferma.")
+        raise Errore("confirmation_missing_everything_on_the_destination")
     lavoro = tempfile.mkdtemp(prefix="uclone-lavoro-")
     c = Copia(opz, lavoro)
     grande_o, grande_d = dimensione(orig), dimensione(dest)
@@ -721,18 +715,17 @@ def clona(orig, dest, opz):
 
     if partizione or (opz.modo == "settori" and not opz.solo) or not tab or not tab.get("partitions"):
         if grande_d < grande_o:
-            raise Errore("La destinazione è più piccola: per questa copia deve essere almeno uguale.",
-                         "The destination is smaller: this copy needs it at least as large.")
+            raise Errore("the_destination_is_smaller_this_copy")
         fs = lsblk(orig)[0]["fstype"]
-        passo("Leggo l'origine", "Reading the source")
+        passo("reading_the_source")
         dom = dominio(orig, fs, lavoro, "tutto") if opz.modo != "settori" and (partizione or not tab) else None
         c.totale = sum(n for _, n, s in leggi_mappa(dom) if s == "+") if dom else grande_o
-        passo("Copio tutto", "Copying everything")
+        passo("copying_everything")
         esegui("wipefs", "-a", "-f", dest)
         mappa, male = c.zona(orig, dest, "tutto", c.totale, dom)
         esegui("sync")
         if opz.verifica:
-            passo("Controllo la copia", "Checking the copy")
+            passo("checking_the_copy")
             esito["diversi"] = confronta(orig, dest, mappa, dom)
         if not partizione:
             if tab and tab["label"] == "gpt" and grande_d > grande_o:
@@ -746,12 +739,12 @@ def clona(orig, dest, opz):
                 if suoi:
                     esito["file"][p["dest"]] = file_colpiti(p["dest"], p["fs"], suoi, opz.settore)
             if opz.avviabile:
-                passo("Sistemo l'avvio", "Fixing the boot")
+                passo("fixing_the_boot")
                 esito["avvio"] = ripara_avvio(dest, parti, orig)
         elif male:
             esito["file"][dest] = file_colpiti(dest, fs, male, opz.settore)
         elif opz.adatta and grande_d > grande_o and fs in CRESCE:
-            passo("Allargo il file system", "Growing the file system")
+            passo("growing_the_file_system")
             ridimensiona(dest, fs)
     else:
         if opz.solo:
@@ -759,13 +752,12 @@ def clona(orig, dest, opz):
             logiche = any(n >= 5 for n in volute) and tab["label"] == "dos"
             tab["partitions"] = [p for p in tab["partitions"] if p["n"] in volute or (logiche and p["type"] in ESTESE)]
             if not tab["partitions"]:
-                raise Errore("Nessuna partizione scelta.", "No partition chosen.")
+                raise Errore("no_partition_chosen")
         parti = pianifica(tab, grande_d // opz.settore, opz.settore, opz.adatta)
         lavori = [p for p in parti if p["type"] not in ESTESE]
         if len(lavori) and max(p["nuovo_start"] + p["nuovo_size"] for p in lavori) * opz.settore > grande_d:
-            raise Errore("Le partizioni non entrano nel nuovo disco: attiva «Adatta le partizioni».",
-                         "The partitions do not fit on the new disk: turn on \"Fit partitions\".")
-        passo("Leggo quali blocchi sono usati", "Reading which blocks are used")
+            raise Errore("the_partitions_do_not_fit_on")
+        passo("reading_which_blocks_are_used")
         for p in lavori:
             p["dom"] = dominio(p["node"], p["fs"], lavoro, f"p{p['n']}") if p["fs"] != "swap" and opz.modo == "usato" else None
             tutti = p["size"] * opz.settore
@@ -773,7 +765,7 @@ def clona(orig, dest, opz):
             p["byte"] = 0 if p["fs"] == "swap" else \
                 sum(min(n, max(p["taglio"] - i, 0)) for i, n, s in leggi_mappa(p["dom"]) if s == "+") if p["dom"] else min(tutti, p["taglio"])
         c.totale = sum(p["byte"] for p in lavori)
-        passo("Creo le partizioni", "Creating the partitions")
+        passo("creating_the_partitions")
         scrivi_tabella(tab, parti, dest, opz.nuovi_id)
         # Codice di avvio: 440 byte dell'MBR e, senza GPT, lo spazio prima della prima partizione (GRUB lo usa).
         # Un settore illeggibile qui non deve fermare tutto.
@@ -786,49 +778,46 @@ def clona(orig, dest, opz):
                     fine = min(min(p["start"] for p in parti) * opz.settore, 2 * MIB)
                     g.write(f.read(fine - 4096)) if fine > 4096 else None
             except OSError:
-                avviso("Il codice di avvio del disco non si legge del tutto.", "The disk boot code is not fully readable.")
+                avviso("the_disk_boot_code_is_not")
         for p in lavori:
             nome = f"p{p['n']}"
             if p["fs"] == "swap":
                 u = lsblk(p["node"])[0]
                 esegui("mkswap", *(["-U", u["uuid"]] if u["uuid"] else []), *(["-L", u["label"]] if u["label"] else []), p["dest"])
                 continue
-            passo(f"Copio la partizione {p['n']} ({p['fs'] or '?'})", f"Copying partition {p['n']} ({p['fs'] or '?'})")
+            passo("copying_partition", n=p['n'], fs=p['fs'] or '?')
             limite = p["taglio"] if p["nuovo_size"] < p["size"] else None
             p["mappa"], p["male"] = c.zona(p["node"], p["dest"], nome, p["byte"], p["dom"], limite)
             esegui("sync")
             if p["fs"] == "ntfs" and not limite:
                 copia_ultimo_settore(p["node"], p["dest"], p["size"] * opz.settore, opz.settore)
             if opz.verifica:
-                passo(f"Controllo la partizione {p['n']}", f"Checking partition {p['n']}")
+                passo("checking_partition", n=p['n'])
                 esito["diversi"] += confronta(p["node"], p["dest"], p["mappa"], p["dom"], limite)
             if limite:
-                passo(f"Restringo la partizione {p['n']}", f"Shrinking partition {p['n']}")
+                passo("shrinking_partition", n=p['n'])
                 restringi(p, opz, lavoro)
             if p["male"] and not limite:
                 esito["file"][p["dest"]] = file_colpiti(p["dest"], p["fs"], p["male"], opz.settore)
             if p["nuovo_size"] > p["size"]:
-                passo(f"Allargo la partizione {p['n']}", f"Growing partition {p['n']}")
+                passo("growing_partition", n=p['n'])
                 try:
                     ridimensiona(p["dest"], p["fs"])
                     esito["cresciute"].append(p["dest"])
                 except Errore as e:
-                    avviso(f"{p['dest']}: copiata, ma il file system resta della misura originale ({e}).",
-                           f"{p['dest']}: copied, but its file system keeps the original size ({e}).")
+                    avviso("copied_but_its_file_system_keeps", dest=p['dest'], e=e)
             if p["nuovo_start"] != p["start"] and p["fs"] in ("ntfs", "vfat"):
                 correggi_inizio(p["dest"], p["fs"], p["nuovo_start"])
         esegui("sync")
         if opz.avviabile:
-            passo("Sistemo l'avvio", "Fixing the boot")
+            passo("fixing_the_boot")
             esito["avvio"] = ripara_avvio(dest, lavori, orig)
     esegui("sync")
     shutil.rmtree(lavoro, ignore_errors=True)
     if opz.verifica and esito["diversi"]:
-        raise Errore(f"Controllo fallito: {esito['diversi']} byte diversi dall'origine. Non usare il clone.",
-                     f"Check failed: {esito['diversi']} bytes differ from the source. Do not use the clone.")
+        raise Errore("check_failed_bytes_differ_from_the", diversi=esito['diversi'])
     if not opz.nuovi_id and not opz.immagine:
-        avviso("Prima di riavviare scollega uno dei due dischi: hanno gli stessi identificativi.",
-               "Unplug one of the two disks before restarting: they share the same identifiers.")
+        avviso("unplug_one_of_the_two_disks")
     emetti("fine", copiati=c.fatti, saltati=c.saltati, secondi=int(time.time() - c.inizio), verificato=opz.verifica, **esito)
 
 
@@ -862,8 +851,7 @@ class Luogo:
                 os.unlink(chiavi.name)
         if not punto:
             self.m.__exit__()
-            raise Errore(f"Non riesco ad aprire {self.dove}" + (" in scrittura." if self.scrivi else "."),
-                         f"Cannot open {self.dove}" + (" for writing." if self.scrivi else "."))
+            raise Errore("cannot_open_for_writing" if self.scrivi else "cannot_open", dove=self.dove)
         return punto
 
     def __exit__(self, *_):
@@ -880,7 +868,7 @@ class Immagine:
         prova("modprobe", "nbd", "max_part=63")
         libero = next((n for n in sorted(os.listdir("/sys/block")) if n.startswith("nbd") and not os.path.exists(f"/sys/block/{n}/pid")), None)
         if not libero:
-            raise Errore("Il modulo per le immagini non è disponibile.", "The image module is not available.")
+            raise Errore("the_image_module_is_not_available")
         self.dev = "/dev/" + libero
         esegui("qemu-nbd", "-c", self.dev, "-f", "qcow2", *(["--discard=unmap", "--detect-zeroes=unmap"] if self.scrivi else ["-r"]), self.file)
         for _ in range(50):
@@ -897,14 +885,14 @@ class Immagine:
 
 def crea_immagine(orig, luogo, nome, opz):
     if not re.fullmatch(r"[\w .()-]{1,100}", nome) or nome.startswith("."):
-        raise Errore("Il nome del file non è valido.", "The file name is not valid.")
+        raise Errore("the_file_name_is_not_valid")
     disco = lsblk(orig)[0]
     if luogo.startswith("/dev/") and (lsblk(luogo)[0]["pkname"] or "") == disco["name"]:
-        raise Errore("Salva l'immagine su un disco diverso da quello che copi.", "Save the image on a disk other than the one you copy.")
+        raise Errore("save_the_image_on_a_disk")
     with Luogo(luogo, True) as punto:
         file = os.path.join(punto, nome if nome.endswith(".qcow2") else nome + ".qcow2")
         if os.path.exists(file):
-            raise Errore("Esiste già un file con questo nome.", "A file with this name already exists.")
+            raise Errore("a_file_with_this_name_already")
         opz.adatta = opz.avviabile = opz.nuovi_id = False
         opz.immagine = opz.conferma = True
         try:
@@ -921,7 +909,7 @@ def ripristina_immagine(luogo, file, dest, opz):
     with Luogo(luogo, False) as punto:
         intero = os.path.realpath(os.path.join(punto, file))
         if not intero.startswith(os.path.realpath(punto) + "/"):
-            raise Errore("Il file non è in quella cartella.", "The file is not in that folder.")
+            raise Errore("the_file_is_not_in_that")
         with Immagine(intero, False) as dev:
             opz.immagine = True
             clona(dev, dest, opz)
@@ -963,10 +951,10 @@ def luoghi(rete):
 
 def salva_rapporto(dove):
     with Luogo(dove, True) as punto:
-        nome = time.strftime("UniversalClone-%Y%m%d-%H%M%S.txt")
+        nome = time.strftime("WolmutiClone-%Y%m%d-%H%M%S.txt")
         with open(os.path.join(punto, nome), "w", encoding="utf-8") as f:
             f.write(sys.stdin.read())
-    emetti("salvato", testo=t(f"Rapporto salvato: {nome}", f"Report saved: {nome}"))
+    emetti("salvato", testo=t("report_saved", nome=nome))
 
 
 def collega_rete():
@@ -1014,14 +1002,15 @@ def opzioni_copia(k):
     k.add_argument("--nuovi-id", action="store_true")
     k.add_argument("--solo", help="numeri delle partizioni da copiare, separati da virgole")
     k.add_argument("--conferma", action="store_true")
+    k.add_argument("--impronta-origine", help="SERIE:BYTE del disco scelto: se ora è un altro, non si parte")
+    k.add_argument("--impronta-destinazione")
     k.add_argument("--anche-vuoto", action="store_true", help="copia un'origine vuota sopra una destinazione con dati")
     k.set_defaults(immagine=False)
 
 
 def principale():
-    global LINGUA
-    a = argparse.ArgumentParser(description="Universal Clone by wolmuti (BETA)")
-    a.add_argument("--lingua", choices=("it", "en"), default="it")
+    a = argparse.ArgumentParser(description="Wolmuti Clone (BETA)")
+    a.add_argument("--lingua", choices=tuple(lingue.LINGUE), default="en")
     s = a.add_subparsers(dest="comando", required=True)
     s.add_parser("dischi")
     k = s.add_parser("clona")
@@ -1048,9 +1037,9 @@ def principale():
     r = s.add_parser("ripara")
     r.add_argument("disco")
     o = a.parse_args()
-    LINGUA = o.lingua
+    lingue.usa(o.lingua)
     if os.geteuid():
-        raise Errore("Servono i permessi di amministratore.", "Administrator rights are needed.")
+        raise Errore("administrator_rights_are_needed")
     if o.comando == "dischi":
         emetti("dischi", dischi=dischi())
     elif o.comando == "clona":
@@ -1070,7 +1059,7 @@ def principale():
     else:
         tab = leggi_tabella(o.disco)
         if not tab:
-            raise Errore("Nessuna tabella delle partizioni.", "No partition table.")
+            raise Errore("no_partition_table")
         ripara_avvio(o.disco, [{**p, "dest": p["node"]} for p in tab.get("partitions", [])])
 
 
@@ -1083,8 +1072,8 @@ if __name__ == "__main__":
         emetti("errore", testo=str(e))
         sys.exit(1)
     except OSError as e:
-        emetti("errore", testo=t(f"Errore di lettura o scrittura: {e}", f"Read or write error: {e}"))
+        emetti("errore", testo=t("read_or_write_error", e=e))
         sys.exit(1)
     except KeyboardInterrupt:
-        emetti("errore", testo=t("Interrotto.", "Interrupted."))
+        emetti("errore", testo=t("interrupted"))
         sys.exit(130)
