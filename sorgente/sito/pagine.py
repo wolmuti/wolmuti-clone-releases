@@ -50,8 +50,14 @@ CSS = """.wc{--t:#0B1F3A;--g:#4F5B70;--l:#DCE3EC;--s:#E6F2FC;--b:#1C74BD;--c:#15
 .wc .sch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.wc figure{margin:0}.wc .sch img{display:block;width:100%;height:auto;border:1px solid var(--l);border-radius:12px}.wc figcaption{color:var(--g);font-size:15px;margin-top:8px}
 .wc details{border-bottom:1px solid var(--l)}.wc details:first-of-type{border-top:1px solid var(--l)}.wc summary{padding:14px 0;font-weight:700;cursor:pointer}.wc details>*:not(summary){margin-bottom:16px;max-width:75ch}.wc code{font-size:13px;overflow-wrap:anywhere}
 .wc .vid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wc .wc-play{position:relative;display:block;width:100%;padding:0;border:0;border-radius:12px;overflow:hidden;background:#0B1F3A;cursor:pointer}.wc .wc-play img{display:block;width:100%;height:auto}.wc .wc-play svg{position:absolute;right:16px;bottom:16px}.wc .wc-play:hover circle{fill:var(--c)}.wc video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0B1F3A}
-.wc dialog{border:0;border-radius:12px;padding:0;width:min(1280px,96vw,calc((94vh - 64px)*1.6));max-width:none;max-height:none;color:var(--t);background:#fff}.wc dialog::backdrop{background:#0B1F3Acc}.wc .cima{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px 10px 20px}.wc .scena{position:relative;aspect-ratio:16/10;background:#F3F5F8;overflow:hidden}.wc .scena img{position:absolute;inset:0;width:100%;height:100%}.wc .scena button{position:absolute;padding:0;border:0;border-radius:8px;background:#5BB8FF33;box-shadow:0 0 0 2px #1C74BD88;cursor:pointer}.wc .scena button:hover{background:#5BB8FF66}
-.wc [hidden]{display:none!important}@media(max-width:700px){.wc .sch,.wc .vid,.wc .fatti{grid-template-columns:minmax(0,1fr)}.wc .box{padding:18px}.wc .btn{display:block;width:100%;text-align:center}.wc .prova span{flex-basis:100%}.wc .cima .btn{width:auto}}"""
+.wc-dm{border:0;padding:0;margin:auto;width:min(1280px,96vw);height:min(900px,94vh);height:min(900px,94dvh);max-width:none;max-height:none;border-radius:12px;background:#F4F7FB;color:#0B1F3A;overflow:hidden;font-family:Inter,sans-serif}.wc-dm[open]{display:flex;flex-direction:column}.wc-dm::backdrop{background:rgba(5,14,28,.8)}.wc-dm button{font-family:inherit;cursor:pointer}.wc-dm button:focus-visible,.wc-dm select:focus-visible{outline:3px solid #2B95E5;outline-offset:2px}.wc-dm-h{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#0B1F3A;color:#fff;padding:6px 8px 6px 18px}.wc-dm-h strong{font:800 17px/1.25 Montserrat,sans-serif}.wc-dm-x{width:44px;height:44px;flex:none;border:0;border-radius:8px;background:transparent;color:#fff;font-size:28px;line-height:1}.wc-dm-x:hover{background:#23416B}.wc-dm-b{flex:1;min-height:0;display:flex}
+.wc-dm-l{position:relative;width:230px;flex:none;overflow:auto;padding:12px;box-sizing:border-box;background:#fff;border-right:1px solid #DCE3EC}.wc-dm-l button{display:block;width:100%;min-height:40px;text-align:left;border:0;border-radius:8px;background:transparent;color:#0B1F3A;font-size:15px;line-height:1.3;padding:8px 10px}.wc-dm-l button:hover{background:#EEF3F9}.wc-dm-l button[aria-current]{background:#E6F2FC;color:#155C96;font-weight:700}.wc-dm-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px;padding:14px 18px;box-sizing:border-box}.wc-dm-r{display:none;gap:8px;flex:none}.wc-dm-g{flex:none;min-height:44px;padding:0 14px;border:1.5px solid #8A94A6;border-radius:8px;background:#fff;color:#155C96;font-size:15px;font-weight:700}.wc-dm-s{flex:1;min-width:0;width:100%;min-height:44px;border:1.5px solid #8A94A6;border-radius:8px;background:#fff;color:#0B1F3A;font:600 16px Inter,sans-serif;padding:0 10px}.wc-dm-q{flex:1;min-height:0;overflow:auto;border-radius:8px}
+.wc-dm-st{position:relative;min-width:0;margin:0 auto;line-height:0;box-shadow:0 0 0 1px #DCE3EC}.wc-dm-st img{display:block;width:100%;height:auto;border-radius:0}.wc-dm-z{position:absolute;padding:0;border:0;border-radius:6px;background:transparent;-webkit-tap-highlight-color:transparent}.wc-dm-z:hover{background:rgba(43,149,229,.18);box-shadow:0 0 0 2px #2B95E5}.is-on .wc-dm-z{animation:wcdm 2.4s ease-out}@keyframes wcdm{0%,60%{background:rgba(43,149,229,.22);box-shadow:0 0 0 2px #2B95E5}100%{background:rgba(43,149,229,0);box-shadow:0 0 0 2px rgba(43,149,229,0)}}.wc-dm-p{display:flex;align-items:center;justify-content:space-between;gap:16px}.wc-dm-t b{font:700 17px/1.3 Montserrat,sans-serif}.wc-dm-t p{margin:3px 0 0;font-size:16px;line-height:1.4}.wc-dm-n{display:flex;align-items:center;gap:10px;flex:none}.wc-dm-n button{min-height:44px;padding:8px 16px;border:1.5px solid #8A94A6;border-radius:8px;background:#fff;color:#0B1F3A;font-size:15px;font-weight:700}.wc-dm-n button.is-p{background:#1C74BD;border-color:#1C74BD;color:#fff}.wc-dm-n span{font-size:14px;color:#4F5B70;white-space:nowrap;min-width:48px;text-align:center}.wc-dm-m small{font-size:13px;line-height:1.4;color:#4F5B70}
+@media(max-width:900px){.wc-dm{width:100vw;height:100vh;height:100dvh;border-radius:0}
+.wc-dm-l{display:none}.wc-dm-r{display:flex}.wc-dm-m{padding:10px 12px}.wc-dm-p{flex-direction:column;align-items:stretch;gap:10px}.wc-dm-t{min-height:88px}.wc-dm-n{justify-content:space-between}}
+@media(max-width:900px) and (max-height:520px){.wc-dm-t p,.wc-dm-m small{display:none}.wc-dm-t{min-height:0}.wc-dm-p{flex-direction:row;align-items:center}}
+@media(prefers-reduced-motion:reduce){.is-on .wc-dm-z{animation:none;box-shadow:0 0 0 2px #2B95E5}}
+.wc [hidden]{display:none!important}@media(max-width:700px){.wc .sch,.wc .vid,.wc .fatti{grid-template-columns:minmax(0,1fr)}.wc .box{padding:18px}.wc .btn{display:block;width:100%;text-align:center}.wc .prova span{flex-basis:100%}}"""
 JS = """(function () {
 var w = document.getElementById('wc'), d = JSON.parse(document.getElementById('wc-dati').textContent), $ = function (x) { return w.querySelector(x); };
 var u = navigator.userAgent, tocco = navigator.maxTouchPoints > 1, mac = /Mac/.test(u), tel = /Android|iPhone|iPad|iPod/i.test(u) || (mac ? tocco : false);
@@ -82,15 +88,45 @@ attivo = false;
 });
 });
 w.querySelectorAll('.wc-play').forEach(function (p) { p.addEventListener('click', function () { var v = document.createElement('video'); v.controls = true; v.playsInline = true; v.src = p.dataset.v; v.setAttribute('aria-label', p.getAttribute('aria-label')); p.replaceWith(v); v.focus(); v.play(); }); });
-var g = $('dialog'), scena = $('.scena'), ora = 0;
-function mostra(n) {
-clearTimeout(ora); scena.replaceChildren(); var i = new Image(); i.src = d.demo + n + '.webp'; i.alt = ''; scena.appendChild(i);
-d.zone[n].forEach(function (z) { var k = document.createElement('button'); k.type = 'button'; k.setAttribute('aria-label', z[0]); k.style.cssText = 'left:' + z[2] / 12.8 + '%;top:' + z[3] / 8 + '%;width:' + z[4] / 12.8 + '%;height:' + z[5] / 8 + '%'; k.addEventListener('click', function () { mostra(z[1]); }); scena.appendChild(k); });
-if (/^copia/.test(n)) ora = setTimeout(function () { mostra('esito'); }, 6000);
+var S = d.demo, P = S.l, ix = {}, n = 0, b = $('#wc-demo'), g, im, st, q, ti, ca, co, li, se, zb, grande = false, aperto = false;
+S.s.forEach(function (s, i) { ix[s.k] = i; });
+function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+function bt(c, x, f) { var e = el('button', c, x); e.type = 'button'; e.addEventListener('click', f); return e; }
+function lampo() { st.classList.remove('is-on'); void st.offsetWidth; st.classList.add('is-on'); }
+function crea() {
+g = el('dialog', 'wc-dm'); g.lang = w.lang; g.setAttribute('aria-label', P.titolo);
+var h = el('div', 'wc-dm-h'), x = bt('wc-dm-x', '×', chiudi), corpo = el('div', 'wc-dm-b'), m = el('div', 'wc-dm-m'), r = el('div', 'wc-dm-r'), p = el('div', 'wc-dm-p'), tx = el('div', 'wc-dm-t'), na = el('div', 'wc-dm-n'), x0 = null;
+x.setAttribute('aria-label', P.chiudi); h.append(el('strong', '', P.titolo), x);
+li = el('nav', 'wc-dm-l'); li.setAttribute('aria-label', P.schermate); se = el('select', 'wc-dm-s'); se.setAttribute('aria-label', P.schermate);
+S.s.forEach(function (s, i) { var o = el('option', '', (i + 1) + '. ' + s.t); o.value = i; se.append(o); li.append(bt('', (i + 1) + '. ' + s.t, function () { vai(i); })); });
+se.addEventListener('change', function () { vai(Number(se.value)); });
+q = el('div', 'wc-dm-q'); st = el('div', 'wc-dm-st'); im = el('img'); im.decoding = 'async'; st.append(im); q.append(st);
+st.addEventListener('click', function (e) { if (e.target === im) lampo(); });
+ti = el('b'); ca = el('p'); tx.append(ti, ca); tx.setAttribute('aria-live', 'polite'); co = el('span');
+na.append(bt('', '← ' + P.prima, function () { vai(n - 1); }), co, bt('is-p', P.dopo + ' →', function () { vai(n + 1); })); p.append(tx, na);
+zb = bt('wc-dm-g', '', function () { grande = !grande; zoom(); }); r.append(se, zb); m.append(r, q, p, el('small', '', P.nota)); corpo.append(li, m); g.append(h, corpo); document.body.append(g);
+g.addEventListener('cancel', function (e) { e.preventDefault(); chiudi(); });
+g.addEventListener('close', function () { if (aperto) chiudi(); });
+g.addEventListener('click', function (e) { if (e.target === g) chiudi(); });
+g.addEventListener('keydown', function (e) { if (e.target === se) return; if (e.key === 'ArrowRight') vai(n + 1); if (e.key === 'ArrowLeft') vai(n - 1); });
+q.addEventListener('touchstart', function (e) { x0 = e.touches.length !== 1 ? null : q.scrollWidth > q.clientWidth + 2 ? null : [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+q.addEventListener('touchend', function (e) { if (!x0) return; var a = e.changedTouches[0].clientX - x0[0], y = e.changedTouches[0].clientY - x0[1]; x0 = null; if (Math.abs(a) > Math.max(60, 2 * Math.abs(y))) vai(a > 0 ? n - 1 : n + 1); }, { passive: true });
 }
-$('#wc-demo').addEventListener('click', function () { g.showModal(); mostra('condizioni'); });
-$('#wc-chiudi').addEventListener('click', function () { g.close(); });
-g.addEventListener('close', function () { clearTimeout(ora); });
+function vai(i) {
+n = (i + S.s.length) % S.s.length; var s = S.s[n];
+im.width = 1280; im.height = 800; im.src = S.u + s.k + '.webp'; im.alt = s.t + '. ' + s.c; st.style.maxWidth = '1280px'; ti.textContent = s.t; ca.textContent = s.c; co.textContent = (n + 1) + ' / ' + S.s.length; se.value = n;
+Array.from(li.children).forEach(function (e, j) { if (j === n) { e.setAttribute('aria-current', 'true'); if (li.scrollHeight > li.clientHeight) li.scrollTop = e.offsetTop - li.clientHeight / 2; } else { e.removeAttribute('aria-current'); } });
+st.querySelectorAll('button').forEach(function (e) { e.remove(); });
+s.z.forEach(function (z) { var k = bt('wc-dm-z', '', function () { vai(ix[z[1]]); }); k.style.cssText = 'left:' + z[2] / 12.8 + '%;top:' + z[3] / 8 + '%;width:' + z[4] / 12.8 + '%;height:' + z[5] / 8 + '%'; k.title = z[0]; k.setAttribute('aria-label', z[0]); st.append(k); });
+zoom(); q.scrollTop = 0; q.scrollLeft = 0; lampo(); new Image().src = S.u + S.s[(n + 1) % S.s.length].k + '.webp';
+}
+function zoom() { st.style.width = grande ? Math.min(1000, Math.max(760, Math.round(q.clientHeight * 1.6))) + 'px' : ''; st.style.margin = grande ? '0' : ''; zb.textContent = grande ? P.intera : P.zoom; }
+function apri(da) { if (!g) crea(); if (aperto) return; aperto = true; grande = false; g.showModal(); vai(0); document.documentElement.style.overflow = 'hidden'; if (!da) history.pushState(Object.assign({}, history.state, { wcDemo: 1 }), '', '#demo'); }
+function via() { if (!aperto) return; aperto = false; g.close(); document.documentElement.style.overflow = ''; b.focus(); }
+function chiudi() { if (history.state ? history.state.wcDemo : false) { history.back(); } else { via(); if (location.hash === '#demo') history.replaceState(null, '', location.pathname + location.search); } }
+b.addEventListener('click', function () { apri(false); });
+window.addEventListener('popstate', function () { var h = location.hash === '#demo'; if (h) { apri(true); } else { via(); } });
+if (location.hash === '#demo') apri(true);
 })();"""
 assert "&&" not in JS and "<" not in JS
 
@@ -104,7 +140,8 @@ for l, T in TESTI.items():
     for n, s in enumerate(("standard", "copia-avanzata", "esito"), 1):
         subprocess.run(["convert", f"{figure}/{l}/{s}.png", "-quality", "86", f"{uscita}/immagini/wolmuti-clone-{V}-{l}-{n}.webp"], check=True)
     parole = json.load(open(f"{Q}/../motore/lingue/{l}.json"))
-    dati = dict(T["js"], iso=[{k: x[k] for k in ("nome", "base", "sha", "byte")} for x in ISO], demo=f"{RAW}/main/v{V}/schermate/{l}/", zone=zone(l))
+    z = zone(l); assert set(z) == set(T["demo_s"]), "schermate della demo senza testo"
+    dati = dict(T["js"], iso=[{k: x[k] for k in ("nome", "base", "sha", "byte")} for x in ISO], demo={"u": f"{RAW}/main/v{V}/schermate/{l}/", "l": T["demo_l"], "s": [{"k": k, "t": t, "c": c, "z": z[k]} for k, (t, c) in T["demo_s"].items()]})
     foto = "".join(f'<figure><img src="{IMG}wolmuti-clone-{V}-{l}-{n}.webp" width="1280" height="800" loading="lazy" alt="{c}"><figcaption>{c}</figcaption></figure>' for n, c in enumerate(T["f"], 1))
     est = lambda nome, testo: f'<a href="{BLOB}/{nome}" target="_blank" rel="noopener">{testo}</a>'
     video = "".join(f'<figure><button type="button" class="wc-play" data-v="{IMG}wolmuti-clone-{V}-{l}-{n}.mp4" aria-label="{t}"><img src="{IMG}wolmuti-clone-{V}-{l}-{n}.webp" width="1280" height="720" loading="lazy" alt=""><svg viewBox="0 0 72 72" width="72" height="72" aria-hidden="true"><circle cx="36" cy="36" r="34" fill="#1C74BD" stroke="#fff" stroke-width="3"/><path d="M29 23l22 13-22 13z" fill="#fff"/></svg></button><figcaption>{t}</figcaption></figure>' for n, t in (("presentazione", T["video_p"]), ("come-iniziare", T["video_c"])))
@@ -118,7 +155,7 @@ for l, T in TESTI.items():
 <div class="wc" id="wc" lang="{l}">
 <section><h1>Wolmuti Clone <span class="beta">BETA</span></h1><p class="ver">{T['ver']} {V}</p><p class="lead">{T['lead']}</p>
 <dl class="fatti"><div><dt>{T['su']}</dt><dd>{T['su_v']}</dd></div><div><dt>{T['lin']}</dt><dd>{T['lin_v']}</dd></div><div><dt>{T['no']}</dt><dd>{T['no_v']}</dd></div></dl>
-<div class="prova"><button type="button" class="btn s" id="wc-demo">{T['demo']}</button><span>{T['demo_n']}</span></div></section>
+<div class="prova"><button type="button" class="btn s" id="wc-demo" aria-haspopup="dialog">{T['demo']}</button><span>{T['demo_n']}</span></div></section>
 <p class="av">{T['beta']}</p>
 <section><h2>{T['video_t']}</h2><div class="vid">{video}</div><p class="nota">{T['video_n']}</p></section>
 <section><h2>{T['scarica']}</h2><div class="box"><h3>{T['iso_t']}</h3><p style="margin:8px 0 18px">{T['iso']}</p><p class="av n-tel" style="margin-bottom:18px" hidden>{T['tel']}</p><p class="av n-arm" style="margin-bottom:18px" hidden>{T['arm']}</p><p class="av n-mac" style="margin-bottom:18px" hidden>{T['mac']}</p>
@@ -133,7 +170,6 @@ for l, T in TESTI.items():
 <details><summary>{T['M']}</summary><p>{parole['trademarks']}</p></details>
 <details><summary>{T['Z']}</summary><p><strong>{dov}?</strong>{sic}</p></details>
 <details><summary>{T['H']}</summary><p>{T['H_v'].replace('support@wolmuti.com', '<a href="mailto:support@wolmuti.com">support@wolmuti.com</a>')}</p></details></section>
-<dialog aria-label="{T['demo']}"><div class="cima"><span>{T['demo_a']}</span><button type="button" class="btn s" id="wc-chiudi">{T['demo_x']}</button></div><div class="scena"></div></dialog>
 <script type="application/json" id="wc-dati">{json.dumps(dati, ensure_ascii=False).replace('<', chr(92) + 'u003c').replace('&', chr(92) + 'u0026')}</script>
 </div>
 <script>

@@ -16,8 +16,6 @@
   "ver": "versione",
   "demo": "Prova la demo",
   "demo_n": "Le schermate vere, nel browser, senza installare nulla. Si caricano da GitHub quando premi.",
-  "demo_x": "Chiudi",
-  "demo_a": "Premi un pulsante della schermata",
   "su": "Funziona su",
   "su_v": "PC con processore Intel o AMD a 64 bit, Mac Intel e computer ARM a 64 bit con avvio UEFI. Copia dischi di Windows 7 o successivo, Linux e macOS",
   "lin": "Lingue",
@@ -51,7 +49,83 @@
   "video_t": "Video",
   "video_p": "Presentazione",
   "video_c": "Come iniziare",
-  "video_n": "Senza audio, con le spiegazioni scritte. Partono solo quando premi."
+  "video_n": "Senza audio, con le spiegazioni scritte. Partono solo quando premi.",
+  "demo_l": {
+   "chiudi": "Chiudi la demo",
+   "schermate": "Schermate",
+   "zoom": "Ingrandisci",
+   "intera": "Intera",
+   "prima": "Indietro",
+   "dopo": "Avanti",
+   "nota": "Schermate vere con dati inventati. Clicca sulle zone azzurre, come nel programma: non si installa e non si invia nulla.",
+   "titolo": "Demo: Wolmuti Clone"
+  },
+  "demo_s": {
+   "condizioni": [
+    "Prima di cominciare",
+    "Leggi le condizioni e accettale. La statistica anonima si può togliere."
+   ],
+   "standard": [
+    "Clona",
+    "Scegli a sinistra il disco da copiare e a destra quello nuovo, poi che cosa fare con i settori danneggiati."
+   ],
+   "conferma": [
+    "Conferma",
+    "Rileggi quale disco verrà cancellato prima di partire."
+   ],
+   "copia": [
+    "Copia in corso",
+    "Vedi avanzamento, velocità, tempo rimasto e settori saltati."
+   ],
+   "esito": [
+    "Clone pronto",
+    "Alla fine vedi quali file sono stati colpiti dai settori illeggibili."
+   ],
+   "avanzata": [
+    "Vista Avanzata",
+    "Tutti i dischi, le partizioni e le opzioni in una sola schermata."
+   ],
+   "copia-avanzata": [
+    "Copia, vista Avanzata",
+    "La mappa mostra che cosa è copiato, che cosa è stato saltato e che cosa manca."
+   ],
+   "crea": [
+    "Crea immagine",
+    "Salvi un disco in un file, su un disco USB o in una cartella di rete."
+   ],
+   "ripristina": [
+    "Ripristina",
+    "Riporti un'immagine salvata su un disco. Quello che c'è sul disco viene cancellato."
+   ],
+   "ripara": [
+    "Ripara avvio",
+    "Sistemi l'avvio di un disco clonato che non parte, senza toccare i tuoi file."
+   ],
+   "salute": [
+    "Salute dischi",
+    "Vedi settori danneggiati, ore di lavoro, temperatura e usura di ogni disco."
+   ],
+   "guida": [
+    "Guida e video",
+    "I passi per iniziare, l'assistenza, la licenza e i componenti di altri."
+   ],
+   "guida-avanzata": [
+    "Guida, vista Avanzata",
+    "La stessa guida, con il menu della vista Avanzata."
+   ],
+   "componenti": [
+    "Componenti di altri",
+    "L'elenco dei componenti è in un file sulla chiavetta."
+   ],
+   "standard-scura": [
+    "Tema scuro",
+    "Il pulsante con la luna passa dal tema chiaro a quello scuro."
+   ],
+   "avanzata-scura": [
+    "Avanzata, tema scuro",
+    "Anche la vista Avanzata ha il tema scuro."
+   ]
+  }
  },
  "en": {
   "lead": "Clone disks and partitions by starting the computer from a USB stick, even if the system no longer boots. It copies SATA, NVMe and USB disks and Linux software RAID, with Windows 7 or later, Linux and Intel Macs, to a larger or smaller disk, and makes the new disk bootable. Before starting, choose whether to ignore bad sectors and continue: at the end you see which files were affected. It checks disk health, fixes boot, and creates and restores images on a USB disk or network folder. It stops you if you are about to copy an empty disk onto a full one.",
@@ -70,8 +144,6 @@
   "ver": "version",
   "demo": "Try the demo",
   "demo_n": "The real screens, in your browser, with nothing to install. They load from GitHub when you press.",
-  "demo_x": "Close",
-  "demo_a": "Press a button on the screen",
   "su": "Works on",
   "su_v": "PCs with a 64-bit Intel or AMD processor, Intel Macs and 64-bit ARM computers with UEFI boot. Copies disks with Windows 7 or later, Linux and macOS",
   "lin": "Languages",
@@ -105,7 +177,83 @@
   "video_t": "Videos",
   "video_p": "Presentation",
   "video_c": "Getting started",
-  "video_n": "No sound, with written explanations. They only play when you press."
+  "video_n": "No sound, with written explanations. They only play when you press.",
+  "demo_l": {
+   "chiudi": "Close the demo",
+   "schermate": "Screens",
+   "zoom": "Enlarge",
+   "intera": "Fit",
+   "prima": "Back",
+   "dopo": "Next",
+   "nota": "Real screens with made-up data. Click the blue areas, as in the program: nothing is installed or sent.",
+   "titolo": "Demo: Wolmuti Clone"
+  },
+  "demo_s": {
+   "condizioni": [
+    "Before you start",
+    "Read the terms and accept them. You can turn off the anonymous statistic."
+   ],
+   "standard": [
+    "Clone",
+    "Choose the disk to copy on the left and the new one on the right, then what to do with bad sectors."
+   ],
+   "conferma": [
+    "Confirm",
+    "Check which disk will be erased before you start."
+   ],
+   "copia": [
+    "Copy in progress",
+    "See progress, speed, time left and skipped sectors."
+   ],
+   "esito": [
+    "Clone ready",
+    "At the end you see which files were affected by unreadable sectors."
+   ],
+   "avanzata": [
+    "Advanced view",
+    "All disks, partitions and options on one screen."
+   ],
+   "copia-avanzata": [
+    "Copy, Advanced view",
+    "The map shows what has been copied, what was skipped and what is left."
+   ],
+   "crea": [
+    "Create image",
+    "Save a disk to a file, on a USB disk or in a network folder."
+   ],
+   "ripristina": [
+    "Restore",
+    "Put a saved image back on a disk. What is on that disk is erased."
+   ],
+   "ripara": [
+    "Fix boot",
+    "Repair a cloned disk that does not start, without touching your files."
+   ],
+   "salute": [
+    "Disk health",
+    "See bad sectors, hours of use, temperature and wear for each disk."
+   ],
+   "guida": [
+    "Guide and videos",
+    "The first steps, support, the licence and third-party components."
+   ],
+   "guida-avanzata": [
+    "Guide, Advanced view",
+    "The same guide, with the menu of the Advanced view."
+   ],
+   "componenti": [
+    "Third-party components",
+    "The list of components is in a file on the USB stick."
+   ],
+   "standard-scura": [
+    "Dark theme",
+    "The moon button switches between the light and dark themes."
+   ],
+   "avanzata-scura": [
+    "Advanced, dark theme",
+    "The Advanced view has a dark theme too."
+   ]
+  }
  },
  "fr": {
   "lead": "Clonez disques et partitions en démarrant l’ordinateur depuis une clé USB, même si le système ne démarre plus. Il copie les disques SATA, NVMe et USB et le RAID logiciel Linux, avec Windows 7 ou ultérieur, Linux et Mac Intel, vers un disque plus grand ou plus petit, et rend le nouveau disque amorçable. Avant de commencer, choisissez d’ignorer ou non les secteurs défectueux et de continuer : à la fin, vous voyez quels fichiers ont été touchés. Il vérifie l’état des disques, répare le démarrage, et crée et restaure des images sur un disque USB ou un dossier réseau. Il vous arrête si vous allez copier un disque vide sur un disque plein.",
@@ -124,8 +272,6 @@
   "ver": "version",
   "demo": "Essayer la démo",
   "demo_n": "Les vrais écrans, dans le navigateur, sans rien installer. Ils se chargent depuis GitHub quand vous appuyez.",
-  "demo_x": "Fermer",
-  "demo_a": "Appuyez sur un bouton de l’écran",
   "su": "Fonctionne sur",
   "su_v": "PC à processeur Intel ou AMD 64 bits, Mac Intel et ordinateurs ARM 64 bits à démarrage UEFI. Copie les disques de Windows 7 ou ultérieur, Linux et macOS",
   "lin": "Langues",
@@ -159,7 +305,83 @@
   "video_t": "Vidéos",
   "video_p": "Présentation",
   "video_c": "Pour commencer",
-  "video_n": "Sans son, avec des explications écrites. Elles ne démarrent que lorsque vous cliquez."
+  "video_n": "Sans son, avec des explications écrites. Elles ne démarrent que lorsque vous cliquez.",
+  "demo_l": {
+   "chiudi": "Fermer la démo",
+   "schermate": "Écrans",
+   "zoom": "Agrandir",
+   "intera": "Entier",
+   "prima": "Retour",
+   "dopo": "Suivant",
+   "nota": "Écrans réels avec des données inventées. Cliquez sur les zones bleues, comme dans le programme : rien n’est installé ni envoyé.",
+   "titolo": "Démo : Wolmuti Clone"
+  },
+  "demo_s": {
+   "condizioni": [
+    "Avant de commencer",
+    "Lisez les conditions et acceptez-les. La statistique anonyme peut être désactivée."
+   ],
+   "standard": [
+    "Cloner",
+    "Choisissez à gauche le disque à copier et à droite le nouveau, puis que faire des secteurs défectueux."
+   ],
+   "conferma": [
+    "Confirmation",
+    "Vérifiez quel disque sera effacé avant de démarrer."
+   ],
+   "copia": [
+    "Copie en cours",
+    "Vous voyez l’avancement, la vitesse, le temps restant et les secteurs ignorés."
+   ],
+   "esito": [
+    "Clone prêt",
+    "À la fin, vous voyez quels fichiers ont été touchés par les secteurs illisibles."
+   ],
+   "avanzata": [
+    "Vue avancée",
+    "Tous les disques, les partitions et les options sur un seul écran."
+   ],
+   "copia-avanzata": [
+    "Copie, vue avancée",
+    "La carte montre ce qui est copié, ce qui a été ignoré et ce qui reste."
+   ],
+   "crea": [
+    "Créer une image",
+    "Enregistrez un disque dans un fichier, sur un disque USB ou dans un dossier réseau."
+   ],
+   "ripristina": [
+    "Restaurer",
+    "Remettez une image enregistrée sur un disque. Le contenu de ce disque est effacé."
+   ],
+   "ripara": [
+    "Réparer démarrage",
+    "Réparez un disque cloné qui ne démarre pas, sans toucher à vos fichiers."
+   ],
+   "salute": [
+    "Santé des disques",
+    "Vous voyez les secteurs défectueux, les heures d’utilisation, la température et l’usure de chaque disque."
+   ],
+   "guida": [
+    "Guide et vidéos",
+    "Les premiers pas, l’assistance, la licence et les composants tiers."
+   ],
+   "guida-avanzata": [
+    "Guide, vue avancée",
+    "Le même guide, avec le menu de la vue Avancée."
+   ],
+   "componenti": [
+    "Composants tiers",
+    "La liste des composants est dans un fichier sur la clé USB."
+   ],
+   "standard-scura": [
+    "Thème sombre",
+    "Le bouton avec la lune passe du thème clair au thème sombre."
+   ],
+   "avanzata-scura": [
+    "Avancée, thème sombre",
+    "La vue avancée a elle aussi un thème sombre."
+   ]
+  }
  },
  "pt": {
   "lead": "Clone discos e partições arrancando o computador a partir de uma pen USB, mesmo que o sistema já não arranque. Copia discos SATA, NVMe e USB e RAID por software Linux, com Windows 7 ou posterior, Linux e Mac Intel, para um disco maior ou menor, e torna o novo disco arrancável. Antes de começar, escolha se quer ignorar os setores danificados e continuar: no fim vê quais os ficheiros afetados. Verifica a saúde dos discos, repara o arranque e cria e restaura imagens num disco USB ou numa pasta de rede. Impede-o de continuar se estiver prestes a copiar um disco vazio para um cheio.",
@@ -178,8 +400,6 @@
   "ver": "versão",
   "demo": "Experimentar a demo",
   "demo_n": "Os ecrãs verdadeiros, no navegador, sem instalar nada. São carregados do GitHub quando premir.",
-  "demo_x": "Fechar",
-  "demo_a": "Prima um botão do ecrã",
   "su": "Funciona em",
   "su_v": "PC com processador Intel ou AMD de 64 bits, Mac Intel e computadores ARM de 64 bits com arranque UEFI. Copia discos do Windows 7 ou posterior, Linux e macOS",
   "lin": "Idiomas",
@@ -213,7 +433,83 @@
   "video_t": "Vídeos",
   "video_p": "Apresentação",
   "video_c": "Como começar",
-  "video_n": "Sem som, com explicações escritas. Só começam quando prime."
+  "video_n": "Sem som, com explicações escritas. Só começam quando prime.",
+  "demo_l": {
+   "chiudi": "Fechar a demo",
+   "schermate": "Ecrãs",
+   "zoom": "Ampliar",
+   "intera": "Inteiro",
+   "prima": "Anterior",
+   "dopo": "Seguinte",
+   "nota": "Ecrãs reais com dados inventados. Clique nas zonas azuis, como no programa: nada é instalado nem enviado.",
+   "titolo": "Demo: Wolmuti Clone"
+  },
+  "demo_s": {
+   "condizioni": [
+    "Antes de começar",
+    "Leia as condições e aceite-as. A estatística anónima pode ser desativada."
+   ],
+   "standard": [
+    "Clonar",
+    "Escolha à esquerda o disco a copiar e à direita o novo, depois o que fazer com os setores danificados."
+   ],
+   "conferma": [
+    "Confirmação",
+    "Verifique que disco será apagado antes de começar."
+   ],
+   "copia": [
+    "Cópia em curso",
+    "Vê o progresso, a velocidade, o tempo restante e os setores ignorados."
+   ],
+   "esito": [
+    "Clone pronto",
+    "No fim vê que ficheiros foram afetados pelos setores ilegíveis."
+   ],
+   "avanzata": [
+    "Vista avançada",
+    "Todos os discos, partições e opções num único ecrã."
+   ],
+   "copia-avanzata": [
+    "Cópia, vista avançada",
+    "O mapa mostra o que foi copiado, o que foi ignorado e o que falta."
+   ],
+   "crea": [
+    "Criar imagem",
+    "Guarde um disco num ficheiro, num disco USB ou numa pasta de rede."
+   ],
+   "ripristina": [
+    "Restaurar",
+    "Reponha num disco uma imagem guardada. O conteúdo desse disco é apagado."
+   ],
+   "ripara": [
+    "Reparar arranque",
+    "Repare um disco clonado que não arranca, sem tocar nos seus ficheiros."
+   ],
+   "salute": [
+    "Saúde dos discos",
+    "Vê setores danificados, horas de uso, temperatura e desgaste de cada disco."
+   ],
+   "guida": [
+    "Guia e vídeos",
+    "Os primeiros passos, a assistência, a licença e os componentes de terceiros."
+   ],
+   "guida-avanzata": [
+    "Guia, vista avançada",
+    "O mesmo guia, com o menu da vista Avançada."
+   ],
+   "componenti": [
+    "Componentes de terceiros",
+    "A lista dos componentes está num ficheiro na pen USB."
+   ],
+   "standard-scura": [
+    "Tema escuro",
+    "O botão com a lua muda do tema claro para o escuro."
+   ],
+   "avanzata-scura": [
+    "Avançada, tema escuro",
+    "A vista avançada também tem tema escuro."
+   ]
+  }
  },
  "es": {
   "lead": "Clona discos y particiones arrancando el ordenador desde una memoria USB, aunque el sistema ya no arranque. Copia discos SATA, NVMe y USB y RAID por software de Linux, con Windows 7 o posterior, Linux y Mac Intel, a un disco más grande o más pequeño, y hace que el nuevo disco sea arrancable. Antes de empezar, elige si ignorar los sectores dañados y continuar: al final ves qué archivos se han visto afectados. Comprueba el estado de los discos, repara el arranque y crea y restaura imágenes en un disco USB o en una carpeta de red. Te detiene si vas a copiar un disco vacío sobre uno lleno.",
@@ -232,8 +528,6 @@
   "ver": "versión",
   "demo": "Probar la demo",
   "demo_n": "Las pantallas reales, en el navegador, sin instalar nada. Se cargan desde GitHub cuando pulsas.",
-  "demo_x": "Cerrar",
-  "demo_a": "Pulsa un botón de la pantalla",
   "su": "Funciona en",
   "su_v": "PC con procesador Intel o AMD de 64 bits, Mac Intel y ordenadores ARM de 64 bits con arranque UEFI. Copia discos de Windows 7 o posterior, Linux y macOS",
   "lin": "Idiomas",
@@ -267,6 +561,82 @@
   "video_t": "Vídeos",
   "video_p": "Presentación",
   "video_c": "Cómo empezar",
-  "video_n": "Sin sonido, con explicaciones escritas. Solo empiezan cuando pulsas."
+  "video_n": "Sin sonido, con explicaciones escritas. Solo empiezan cuando pulsas.",
+  "demo_l": {
+   "chiudi": "Cerrar la demo",
+   "schermate": "Pantallas",
+   "zoom": "Ampliar",
+   "intera": "Entera",
+   "prima": "Atrás",
+   "dopo": "Siguiente",
+   "nota": "Pantallas reales con datos inventados. Haz clic en las zonas azules, como en el programa: no se instala ni se envía nada.",
+   "titolo": "Demo: Wolmuti Clone"
+  },
+  "demo_s": {
+   "condizioni": [
+    "Antes de empezar",
+    "Lee las condiciones y acéptalas. La estadística anónima se puede desactivar."
+   ],
+   "standard": [
+    "Clonar",
+    "Elige a la izquierda el disco que quieres copiar y a la derecha el nuevo, y luego qué hacer con los sectores dañados."
+   ],
+   "conferma": [
+    "Confirmación",
+    "Comprueba qué disco se borrará antes de empezar."
+   ],
+   "copia": [
+    "Copia en curso",
+    "Ves el avance, la velocidad, el tiempo restante y los sectores omitidos."
+   ],
+   "esito": [
+    "Clon listo",
+    "Al final ves qué archivos se vieron afectados por los sectores ilegibles."
+   ],
+   "avanzata": [
+    "Vista Avanzada",
+    "Todos los discos, particiones y opciones en una sola pantalla."
+   ],
+   "copia-avanzata": [
+    "Copia, vista Avanzada",
+    "El mapa muestra lo que se ha copiado, lo que se ha omitido y lo que falta."
+   ],
+   "crea": [
+    "Crear imagen",
+    "Guarda un disco en un archivo, en un disco USB o en una carpeta de red."
+   ],
+   "ripristina": [
+    "Restaurar",
+    "Devuelve a un disco una imagen guardada. El contenido de ese disco se borra."
+   ],
+   "ripara": [
+    "Reparar arranque",
+    "Repara un disco clonado que no arranca, sin tocar tus archivos."
+   ],
+   "salute": [
+    "Salud de discos",
+    "Ves los sectores dañados, las horas de uso, la temperatura y el desgaste de cada disco."
+   ],
+   "guida": [
+    "Guía y vídeos",
+    "Los primeros pasos, la asistencia, la licencia y los componentes de terceros."
+   ],
+   "guida-avanzata": [
+    "Guía, vista Avanzada",
+    "La misma guía, con el menú de la vista Avanzada."
+   ],
+   "componenti": [
+    "Componentes de terceros",
+    "La lista de componentes está en un archivo de la memoria USB."
+   ],
+   "standard-scura": [
+    "Tema oscuro",
+    "El botón con la luna cambia del tema claro al oscuro."
+   ],
+   "avanzata-scura": [
+    "Avanzada, tema oscuro",
+    "La vista Avanzada también tiene tema oscuro."
+   ]
+  }
  }
 }
